@@ -184,10 +184,16 @@
 /* ENTREGAS:CSS-FIM */
 
 /* ENTRADA:CSS-INICIO */
-/* tema claro: o motor do topo (topo_site) deriva sozinho das cores escuras — sem regra clara aqui */
-.entrada-caixa { display: flex; align-items: stretch; gap: 0; border: 1px solid #444; padding: 0; }
-.entrada-col { flex: 0 0 112px; display: flex; flex-direction: column; align-items: center;
+/* tema claro: o motor do topo (topo_site) deriva sozinho das cores escuras; so o destaque tem regra
+   clara propria, para garantir AA (PRE-site-mensagem-principal-destaque-fique-ligado-fe1-2026-12-02) */
+.sub, .entrada-caixa { display: flex; align-items: stretch; gap: 0; border: 1px solid #444; padding: 0; }
+.sub { margin-bottom: 22px; }
+.sub .marcas, .entrada-col { flex: 0 0 112px; display: flex; flex-direction: column; align-items: center;
   justify-content: center; gap: 14px; margin: 0; padding: 14px 8px; background: #1d1d1d; border-right: 1px solid #444; }
+.sub > section { flex: 1 1 auto; min-width: 0; padding: 14px 20px; }
+.sub .sucesso { margin-top: 22px; }
+.sub .termo-chave { color: #E07B39; font-weight: 700; }
+html[data-tema="claro"] .sub .termo-chave { color: #A0470F; }
 .entrada-corpo { flex: 1 1 auto; min-width: 0; padding: 14px 20px; background: #161616; }
 .entrada-entregas { margin: 0 0 44px; }
 .entrada-corpo .entregas { border: 0; border-radius: 0; padding: 0; margin: 0; background: none; }
@@ -198,9 +204,9 @@
 .entrada-corpo .entregas .ent-msg { color: #E07B39; }
 .entrada-entregas:has(#minhasEntregas[hidden]):has(#blocoAcessos[style*="none"]) { display: none; }
 @media (max-width: 560px) {
-  .entrada-caixa { flex-direction: column; align-items: stretch; }
-  .entrada-col { flex: 0 0 auto; flex-direction: row; border-right: 0; border-bottom: 1px solid #444; }
-  .entrada-corpo { padding: 14px 16px; }
+  .sub, .entrada-caixa { flex-direction: column; align-items: stretch; }
+  .sub .marcas, .entrada-col { flex: 0 0 auto; flex-direction: row; border-right: 0; border-bottom: 1px solid #444; }
+  .sub > section, .entrada-corpo { padding: 14px 16px; }
 }
 /* ENTRADA:CSS-FIM */
 
@@ -806,9 +812,7 @@ body > header { padding-top: 54px !important; }
     </figure>
     <section>
       <h2 class="intro-t">Trilhas de Aprendizagem</h2>
-      <p>Trilhas de Aprendizagem são percursos de estudo construídos para orientar, apoiar e avaliar a sua caminhada pelo mundo da Física.</p>
-      <p>Nas <strong>abas da lateral esquerda</strong> estão, nesta ordem: o site (endereço, QR code, projeto e ineditismo), o método de estudo, a música para estudar, as três etapas com as suas trilhas, os documentos do curso e da disciplina e os créditos. No alto, os ícones levam ao início, ao Fique ligado (presença, dúvidas e sugestões, monitoria e avaliação das Etapas), ao cronômetro das sessões, ao tamanho da letra, ao modo claro ou escuro, à instalação do site e ao seu estilo de aprendizagem.</p>
-      <p>Escolha uma trilha e explore os objetos de aprendizagem <strong>na ordem numerada</strong>, sem pular nenhum — a ordem segue como o cérebro aprende. Se pulou, volte.</p>
+      <p>Trilhas de Aprendizagem são <strong class="termo-chave">percursos de estudo</strong> construídos para tornar o seu aprendizado em Física a melhor experiência possível, no <strong class="termo-chave">desenvolvimento equilibrado</strong> do seu <strong class="termo-chave">pensamento quantitativo</strong> e do seu <strong class="termo-chave">pensamento qualitativo</strong>. Em cada trilha, os <strong class="termo-chave">objetos de aprendizagem</strong> estão distribuídos no <strong class="termo-chave">Pré-Laboratório</strong>, no <strong class="termo-chave">Laboratório</strong> e no <strong class="termo-chave">Pós-Laboratório</strong> para apoiar a sua caminhada pelo mundo da Física.</p>
       <p class="sucesso">Sucesso no seu estudo.</p>
     </section>
   </div>

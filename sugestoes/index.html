@@ -260,6 +260,18 @@
   document.addEventListener('DOMContentLoaded', function () { varrer(); document.body.appendChild(el); });
 })();</script>
 <!-- TOPO-FE1-CABECA:FIM -->
+<!-- DESTAQUE-FL:INICIO -->
+<style data-fe1="destaque-fl">
+.fl-destaque { color: #E07B39; font-weight: 700; }
+html[data-tema="claro"] .fl-destaque { color: #A0470F; }
+.fl-caixa { margin: 0 0 1rem; padding: .8rem 1rem; border-left: 4px solid #E07B39;
+  background: rgba(224,123,57,.12); border-radius: 0 6px 6px 0; line-height: 1.55;
+  font-size: .95rem; overflow-wrap: break-word; }
+.fl-caixa .fl-rotulo { display: block; font-weight: 700; color: #E07B39; margin-bottom: .3rem; }
+html[data-tema="claro"] .fl-caixa { border-left-color: #A0470F; background: rgba(160,71,15,.08); }
+html[data-tema="claro"] .fl-caixa .fl-rotulo { color: #A0470F; }
+</style>
+<!-- DESTAQUE-FL:FIM -->
 <!-- VISUAL:INICIO --><style id="visual-fe1" data-fe1-tema="fixo">
 @media screen {
 :root { --fe1-sans: 'Segoe UI', Arial, sans-serif; --fe1-mono: 'Courier New', Courier, monospace; }
@@ -471,7 +483,7 @@ body > header { padding-top: 54px !important; }
   <div class="cartao">
     <p class="intro">Achou um erro, teve uma ideia ou algo ficou confuso — no site ou na bancada? Conte para a equipe —
     cada sugestão é lida e ajuda a melhorar as Trilhas para todo mundo.
-    Você pode <strong>escrever</strong> ou, se preferir, <strong>gravar um áudio</strong> de até 2 minutos.</p>
+    Você pode <strong class="fl-destaque">escrever</strong> ou, se preferir, <strong class="fl-destaque">gravar um áudio</strong> de até 2 minutos.</p>
   </div>
 
   <div class="cartao" id="cartaoForm">
@@ -561,7 +573,7 @@ body > header { padding-top: 54px !important; }
     <div class="erro" id="formErro" hidden></div>
     <div class="ok-box" id="formOk" hidden></div>
 
-    <div class="nota">A sugestão vai direto para a equipe do projeto. Não digite senha nem dados
+    <div class="nota">A sugestão vai direto para a equipe do projeto. <strong class="fl-destaque">Não digite senha</strong> nem dados
     pessoais além do necessário — o contato é opcional e só é usado para responder você.</div>
   </div>
 

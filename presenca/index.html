@@ -254,6 +254,18 @@
   document.addEventListener('DOMContentLoaded', function () { varrer(); document.body.appendChild(el); });
 })();</script>
 <!-- TOPO-FE1-CABECA:FIM -->
+<!-- DESTAQUE-FL:INICIO -->
+<style data-fe1="destaque-fl">
+.fl-destaque { color: #E07B39; font-weight: 700; }
+html[data-tema="claro"] .fl-destaque { color: #A0470F; }
+.fl-caixa { margin: 0 0 1rem; padding: .8rem 1rem; border-left: 4px solid #E07B39;
+  background: rgba(224,123,57,.12); border-radius: 0 6px 6px 0; line-height: 1.55;
+  font-size: .95rem; overflow-wrap: break-word; }
+.fl-caixa .fl-rotulo { display: block; font-weight: 700; color: #E07B39; margin-bottom: .3rem; }
+html[data-tema="claro"] .fl-caixa { border-left-color: #A0470F; background: rgba(160,71,15,.08); }
+html[data-tema="claro"] .fl-caixa .fl-rotulo { color: #A0470F; }
+</style>
+<!-- DESTAQUE-FL:FIM -->
 <!-- VISUAL:INICIO --><style id="visual-fe1" data-fe1-tema="fixo">
 @media screen {
 :root { --fe1-sans: 'Segoe UI', Arial, sans-serif; --fe1-mono: 'Courier New', Courier, monospace; }
@@ -461,6 +473,9 @@ body > header { padding-top: 54px !important; }
 </header>
 
 <main>
+<!-- FL-CAIXA:INICIO -->
+<div class="fl-caixa" role="note"><span class="fl-rotulo">Fique ligado</span>Registre a sua presen&ccedil;a <strong class="fl-destaque">durante a aula do seu grupo</strong>, com o celular no <strong class="fl-destaque">Wi-Fi do IFMG</strong>, digitando s&oacute; o seu Registro Acad&ecirc;mico (RA), de 7 d&iacute;gitos. Fora do hor&aacute;rio ou da rede do campus, o registro &eacute; recusado.</div>
+<!-- FL-CAIXA:FIM -->
 
   <!-- PASSO 1: IDENTIFICACAO -->
   <div class="cartao" id="cartaoLogin">
@@ -476,7 +491,7 @@ body > header { padding-top: 54px !important; }
       <button class="btn" onclick="confirmarAluno()">Sou eu</button>
       <button class="btn btn-sec" onclick="negarAluno()">N&atilde;o sou eu</button>
     </div>
-    <div class="nota">Nunca digite aqui a sua senha do SUAP &mdash; este sistema n&atilde;o pede senha.</div>
+    <div class="nota"><strong class="fl-destaque">Nunca digite aqui a sua senha do SUAP</strong> &mdash; este sistema n&atilde;o pede senha.</div>
   </div>
 
   <!-- PASSO 2: PRESENCA -->
@@ -490,8 +505,8 @@ body > header { padding-top: 54px !important; }
       <span id="alunoLinha"></span>
       <a href="#" onclick="trocarAluno(); return false;">trocar estudante</a>
     </div>
-    <div class="nota">A presen&ccedil;a s&oacute; pode ser registrada <strong>durante a aula do seu grupo</strong>, com o celular
-    conectado ao <strong>Wi-Fi do IFMG</strong>. Fora da rede do campus o registro &eacute; recusado.</div>
+    <div class="nota">A presen&ccedil;a s&oacute; pode ser registrada <strong class="fl-destaque">durante a aula do seu grupo</strong>, com o celular
+    conectado ao <strong class="fl-destaque">Wi-Fi do IFMG</strong>. Fora da rede do campus o registro &eacute; recusado.</div>
   </div>
 
 </main>
