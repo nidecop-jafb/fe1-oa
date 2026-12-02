@@ -1707,6 +1707,106 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fe1-topo, .fe1-m
     O botão abre uma <strong>janela nova</strong> só com a folha e já chama a impressão. Em "Salvar como PDF", o navegador sugere o nome correto: <strong>FE-T0E-RC-v2-estudante</strong>.<br>
     A calculadora e o prompt ficam só na tela; no papel, você escreve à mão.
   </div>
+<!-- RC-ARQUIVO:INICIO -->
+<style>
+.rca { margin: 22px auto 4px; max-width: 560px; text-align: left; border: 1px solid var(--aco, #7FB2D6); padding: 14px 16px; }
+.rca h3 { margin: 0 0 6px; font-size: 1rem; color: #E07B39; }
+.rca p { margin: 6px 0; font-size: .85rem; line-height: 1.5; }
+.rca label { display: block; font-size: .8rem; margin: 10px 0 4px; }
+.rca input[type=text] { width: 100%; box-sizing: border-box; padding: 8px 10px; font: inherit; font-size: .95rem;
+  background: transparent; color: inherit; border: 1px solid var(--cinza, #888); }
+.rca input[type=file] { width: 100%; box-sizing: border-box; font-size: .85rem; }
+.rca .rca-lista { font-size: .8rem; color: var(--cinza, #888); margin-top: 6px; word-break: break-word; }
+.rca .rca-msg { font-size: .85rem; margin-top: 10px; word-break: break-word; }
+.rca .rca-msg.ok { color: #4CAF7D; } .rca .rca-msg.falha { color: #E05252; }
+.rca .btn[disabled] { opacity: .5; cursor: default; }
+.rca a { color: #7FB2D6; } html[data-tema="claro"] .rca a { color: #2F6E99; }
+.rca .hp { position: absolute; left: -9999px; top: -9999px; }
+</style>
+<div class="rca" id="rca">
+  <h3>Enviar meu relatório</h3>
+  <p>Escreveu as 4 páginas à mão? Fotografe cada página (de cima, com boa luz) ou junte tudo num PDF e envie aqui.
+  O professor corrige e a nota aparece na <a href="../../retorno/">Ficha de Retorno</a>.</p>
+  <label for="rcaRa">Seu RA (7 dígitos)</label>
+  <input type="text" id="rcaRa" inputmode="numeric" maxlength="7" autocomplete="off">
+  <label for="rcaArq">Fotos das páginas (até 6) ou 1 PDF (até 8 MB)</label>
+  <input type="file" id="rcaArq" accept="image/*,application/pdf" multiple>
+  <input type="text" class="hp" id="rcaHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="rca-lista" id="rcaLista"></div>
+  <button class="btn" type="button" id="rcaEnviar">Enviar meu relatório</button>
+  <div class="rca-msg" id="rcaMsg" role="status"></div>
+</div>
+<script src="../../coleta-config.js"></script>
+<script>
+(function () {
+  var TRILHA = 'T0E', VERSAO = 'v2';
+  var URL_ = (window.COLETA && window.COLETA.url) || '';
+  var $ = function (id) { return document.getElementById(id); };
+  var ra = $('rcaRa'), arq = $('rcaArq'), bt = $('rcaEnviar'), msg = $('rcaMsg'), lista = $('rcaLista');
+  function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function so7(v) { return String(v || '').replace(/\D/g, '').slice(0, 7); }
+  var salvo = ls('fe1_aluno_ra');
+  if (!salvo) { try { var o = JSON.parse(ls('ifmg_fe1_aluno') || 'null'); salvo = o && o.ra ? so7(o.ra) : ''; } catch (e) {} }
+  ra.value = so7(salvo);
+  ra.addEventListener('input', function () { ra.value = so7(ra.value); });
+  function aviso(t, c) { msg.textContent = t; msg.className = 'rca-msg' + (c ? ' ' + c : ''); }
+  if (!URL_) { bt.disabled = true; aviso('Envio indisponível agora. Entregue a folha impressa ao professor.', 'falha'); return; }
+  arq.addEventListener('change', function () {
+    var fs = Array.prototype.slice.call(arq.files || []);
+    lista.textContent = fs.length ? fs.map(function (f) { return f.name; }).join(' · ') : '';
+    aviso('');
+  });
+  function lerB64(f) {
+    return new Promise(function (ok, erro) {
+      var r = new FileReader();
+      r.onload = function () { ok(String(r.result).split(',')[1]); };
+      r.onerror = erro; r.readAsDataURL(f);
+    });
+  }
+  function reduzir(f) {
+    return new Promise(function (ok, erro) {
+      var img = new Image(), u = URL.createObjectURL(f);
+      img.onload = function () {
+        var M = 1600, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, M / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u);
+        ok({ mime: 'image/jpeg', b64: c.toDataURL('image/jpeg', 0.75).split(',')[1] });
+      };
+      img.onerror = function () { URL.revokeObjectURL(u); erro(new Error('foto')); };
+      img.src = u;
+    });
+  }
+  bt.addEventListener('click', function () {
+    var r = so7(ra.value), fs = Array.prototype.slice.call(arq.files || []);
+    if (r.length !== 7) { aviso('Digite o RA com 7 dígitos.', 'falha'); return; }
+    if (!fs.length) { aviso('Escolha as fotos ou o PDF do relatório.', 'falha'); return; }
+    var pdfs = fs.filter(function (f) { return f.type === 'application/pdf'; });
+    if (pdfs.length && fs.length > 1) { aviso('Envie 1 PDF ou até 6 fotos, não os dois.', 'falha'); return; }
+    if (!pdfs.length && fs.length > 6) { aviso('No máximo 6 fotos.', 'falha'); return; }
+    if (pdfs.length && pdfs[0].size > 8 * 1024 * 1024) { aviso('PDF grande demais: até 8 MB.', 'falha'); return; }
+    bt.disabled = true; aviso('Preparando os arquivos…');
+    Promise.all(fs.map(function (f) {
+      return f.type === 'application/pdf' ? lerB64(f).then(function (b) { return { mime: f.type, b64: b }; }) : reduzir(f);
+    })).then(function (arquivos) {
+      aviso('Enviando… não feche a página.');
+      return fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ tipo_msg: 'RC_ARQUIVO', ra: r, trilha: TRILHA, versao: VERSAO,
+          hp: $('rcaHp').value, timestamp: new Date().toISOString(), arquivos: arquivos }) });
+    }).then(function (res) { return res.json(); }).then(function (d) {
+      if (!d.ok) { aviso(d.erro || 'O envio falhou. Tente de novo.', 'falha'); bt.disabled = false; return; }
+      try { localStorage.setItem('fe1_aluno_ra', r); } catch (e) {}
+      aviso('Relatório recebido (' + d.paginas + ' arquivo' + (d.paginas > 1 ? 's' : '') + '). Comprovante: ' + d.comprovante +
+            '. Guarde este código.', 'ok');
+      arq.value = ''; lista.textContent = ''; bt.disabled = false;
+    }).catch(function () {
+      aviso('Não consegui enviar. Confira a internet e tente de novo; se não der, entregue a folha impressa.', 'falha');
+      bt.disabled = false;
+    });
+  });
+})();
+</script>
+<!-- RC-ARQUIVO:FIM -->
 </div>
 
 </div><!-- .folha -->
