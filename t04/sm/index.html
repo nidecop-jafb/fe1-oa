@@ -506,10 +506,11 @@ body :is(code, pre, kbd, samp, input[type="number"], .fe1-num, .badge, .selo:not
 <div class="sim">
   <div class="sim-head"><span class="sim-num">SIM 2</span><span class="sim-titulo">A alavanca de um braço: o dinamômetro reto e oblíquo</span></div>
   <div class="sim-body">
-    <p class="exp">É a Estação 2 do RB: o eixo fica na ponta da direita (gancho 6) e o dinamômetro segura a ponta da
-    esquerda (gancho 6 da esquerda), a 12 ganchos do eixo. O peso da haste age no centro dela, a 6 ganchos do eixo, e
-    também precisa ser segurado. Mude a carga, o gancho e o ângulo θ entre o dinamômetro e a haste: a haste fica
-    sempre nivelada, e o dinamômetro mostra quanto precisa puxar.</p>
+    <p class="exp">É a simulação da Estação 2 do RB: o eixo fica na ponta da direita (gancho 6) e o dinamômetro segura
+    a ponta da esquerda (gancho 6 da esquerda), a 12 ganchos (34,8 cm) do eixo. Você tem 10 corpos de prova. A haste com
+    ganchos pesa 1,75 N e o peso dela age no centro, a 6 ganchos (17,4 cm) do eixo, e também precisa ser segurado; cada
+    corpo de prova pesa 0,48 N e dois ganchos vizinhos ficam a 2,9 cm um do outro.<br>Mude a carga, o gancho e o ângulo
+    θ entre o dinamômetro e a haste: a haste fica sempre nivelada, e o dinamômetro mostra quanto precisa puxar.</p>
     <div class="lab">
       <div class="cena">
         <svg id="s2svg" class="palco" viewBox="0 0 720 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Alavanca de um braço com eixo na ponta direita e dinamômetro na ponta esquerda"></svg>
@@ -519,7 +520,7 @@ body :is(code, pre, kbd, samp, input[type="number"], .fe1-num, .badge, .selo:not
       <aside class="ctrl" aria-label="Controles da SIM 2">
         <h4>Carga</h4>
         <div class="rotulo"><span>Corpos de prova</span><b id="s2n_v"></b></div>
-        <input type="range" id="s2n" min="1" max="8" step="1" value="4" aria-label="Corpos de prova">
+        <input type="range" id="s2n" min="1" max="10" step="1" value="4" aria-label="Corpos de prova">
         <div class="rotulo" style="margin-top:8px"><span>Gancho da carga</span></div>
         <select id="s2g" aria-label="Gancho da carga"></select>
         <h4>Dinamômetro</h4>
@@ -578,7 +579,7 @@ body :is(code, pre, kbd, samp, input[type="number"], .fe1-num, .badge, .selo:not
   <h3>Os valores da bancada</h3>
   <table><thead><tr><th>Grandeza</th><th>Valor</th><th>Onde aparece</th></tr></thead><tbody>
     <tr><td>Peso da haste com ganchos</td><td>1,75 N</td><td>SIM 1: sobre o eixo (não gira). SIM 2: no centro, a 17,4 cm do eixo.</td></tr>
-    <tr><td>Peso de um corpo de prova</td><td>0,48 N</td><td>SIM 1 (até 10 corpos) e SIM 2 (até 8)</td></tr>
+    <tr><td>Peso de um corpo de prova</td><td>0,48 N</td><td>SIM 1 e SIM 2 (até 10 corpos)</td></tr>
     <tr><td>Distância entre ganchos vizinhos</td><td>2,9 cm</td><td>6 ganchos de cada lado: até 17,4 cm do centro</td></tr>
     <tr><td>Braço do dinamômetro (SIM 2)</td><td>34,8 cm</td><td>do gancho 6 da esquerda ao eixo</td></tr>
   </tbody></table>
@@ -706,9 +707,10 @@ function haste(par, p, x1, x2, y) {   /* haste com ganchos em perspectiva: face 
   el(par, 'polygon', { points: x1 + ',' + (y - 7) + ' ' + x2 + ',' + (y - 7) + ' ' + (x2 + 8) + ',' + (y - 14) + ' ' + (x1 + 8) + ',' + (y - 14), fill: '#F2F4F6', opacity: .85 });
   el(par, 'rect', { x: x1, y: y - 7, width: x2 - x1, height: 14, rx: 2, fill: 'url(#' + p + 'Barra)', stroke: '#2A2D31' });
 }
-function corpos(svg, p, x, y, n) {   /* n corpos de prova (cilindros de latão) pendurados em x, a partir de y */
+function corpos(svg, p, x, y, n, passo) {
+  passo = passo || 24;   /* n corpos de prova (cilindros de latão) pendurados em x, a partir de y */
   for (var k = 0; k < n; k++) {
-    var yy = y + k * 24;
+    var yy = y + k * passo;
     el(svg, 'line', { x1: x, y1: yy, x2: x, y2: yy + 5, stroke: '#CFCFCF', 'stroke-width': 1.6 });
     el(svg, 'ellipse', { cx: x, cy: yy + 21, rx: 11, ry: 3.5, fill: '#5E4412' });
     el(svg, 'rect', { x: x - 11, y: yy + 7, width: 22, height: 14, fill: 'url(#' + p + 'Latao)' });
@@ -873,7 +875,7 @@ function s2desenha() {
   document.getElementById('s2n_v').textContent = n;
   document.getElementById('s2t_v').textContent = th + '°';
   Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (b) { b.classList.toggle('on', +b.dataset.t === th); });
-  var t = th * Math.PI / 180, ya = 200, x0 = 200, P = 36, xe = x0 + 2 * NG * P, yM = 392;
+  var t = th * Math.PI / 180, ya = 180, x0 = 200, P = 36, xe = x0 + 2 * NG * P, yM = 392;
   var dC = (NG - g) * ESP, dH = NG * ESP, dD = 2 * NG * ESP;
   var tC = n * P_CP * dC, tH = P_H * dH, F = (tC + tH) / (dD * Math.sin(t)), Fl = Math.round(F / 0.05) * 0.05;
   mesa(svg, 's2', yM);
@@ -891,7 +893,7 @@ function s2desenha() {
   /* carga */
   var xc = x0 + (g + NG) * P;
   gancho(svg, xc, ya + 7);
-  corpos(svg, 's2', xc, ya + 16, n);
+  corpos(svg, 's2', xc, ya + 16, n, 21);
   /* dinamômetro: do gancho 6 da esquerda, para cima e para a esquerda, a um ângulo θ da haste */
   var ux = -Math.cos(t), uy = -Math.sin(t), L = 150;
   el(svg, 'line', { x1: x0, y1: ya, x2: x0 + 24 * ux, y2: ya + 24 * uy, stroke: '#CFCFCF', 'stroke-width': 1.8 });
