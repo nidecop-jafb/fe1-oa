@@ -373,6 +373,97 @@ body { background: var(--fundo); color: var(--texto); line-height: 1.6; }
 .desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
 .desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
 </style>
+<!-- OA-NAV-CSS:INICIO -->
+<style>
+/* ABAS:CSS-INICIO */
+/* ==== ABAS LATERAIS (padrao dos TT digitais) ==== */
+.aba-toggle { position: fixed; left: 0; z-index: 998; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #999; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; }
+.aba-toggle:hover { color: #E07B39; }
+#abaSiteT { top: 56px; }
+#abaMetodoT { top: 120px; }
+#abaMusicaT { top: 208px; }
+#abaEtapa1T { top: 296px; }
+#abaEtapa2T { top: 396px; }
+#abaEtapa3T { top: 496px; }
+#abaDocumentosT { top: 596px; }
+#abaCreditosT { top: 732px; }
+.aba-painel { position: fixed; top: 0; left: 0; z-index: 997; width: 380px; max-width: 88vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-painel.open { transform: translateX(0); }
+.aba-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #E07B39; border-bottom: 1px solid #444; padding-bottom: 8px; margin-bottom: 14px; }
+.aba-painel p { margin-bottom: 11px; }
+.aba-painel strong { color: #E07B39; font-weight: normal; }
+.aba-painel em { color: #ddd; }
+.aba-painel a.aba-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
+.aba-painel a.aba-btn:hover { border-color: #E07B39; color: #E07B39; }
+.aba-painel .aba-nota { font-size: .8rem; color: #888; }
+.aba-painel ol { margin: 0 0 14px 0; padding-left: 22px; }
+.aba-painel ol li { margin-bottom: 7px; font-size: .88rem; }
+.aba-painel ul.apoio { list-style: none; margin: 0 0 14px 0; padding-left: 22px; border-left: 1px dashed #444; }
+.aba-painel ul.apoio li { margin-bottom: 7px; font-size: .88rem; }
+#abaMetodo b { color: #E07B39; }
+#abaMusica b { color: #E07B39; }
+.aba-painel .parada-t { font-family: 'Courier New', monospace; font-size: .82rem; letter-spacing: 1px; color: #7FB2D6; font-weight: 700; margin: 20px 0 6px; }
+.aba-painel .parada-n { font-size: 1.05rem; text-transform: uppercase; }
+.aba-painel .parada-q { text-transform: lowercase; }
+.aba-painel .parada-porque { color: #ddd; font-size: .88rem; margin-bottom: 11px; }
+.aba-painel .aba-sec { font-family: 'Courier New', monospace; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #7FB2D6; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 20px 0 12px; }
+.aba-painel .aba-tags { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+.aba-painel .aba-tag { background: #7FB2D6; color: #14120d; font-weight: 700; font-size: .72rem; padding: 4px 10px; text-transform: uppercase; letter-spacing: 1px; }
+.aba-painel b { color: #7FB2D6; font-weight: 700; }
+.aba-painel .aba-cargo { font-family: 'Courier New', monospace; font-size: .8rem; font-weight: 700; letter-spacing: 1px; color: #7FB2D6; border-bottom: 1px solid #444; padding-bottom: 3px; margin: 14px 0 4px; }
+.aba-painel .aba-nome { margin-bottom: 0; color: #ddd; }
+.aba-painel .regra { border: 1px solid #E07B39; padding: 12px 14px; margin: 14px 0 4px; font-size: .88rem; }
+.aba-painel .rcp-ramo { border-left: 3px solid #E07B39; padding: 2px 0 2px 12px; margin: 0 0 14px; }
+.aba-painel .rcp-qual { border-left-color: #7FB2D6; }
+.aba-painel .rcp-t { font-family: 'Courier New', monospace; font-size: .82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #E07B39; margin: 0 0 2px; }
+.aba-painel .rcp-qual .rcp-t { color: #7FB2D6; }
+.aba-painel .rcp-l { font-size: .82rem; color: #aaa; font-style: italic; margin: 0 0 8px; }
+.aba-painel .rcp-ramo ol { margin-bottom: 4px; }
+.aba-painel .rcp-c { font-size: .88rem; }
+.aba-painel .rcp-f { font-size: .88rem; color: #ddd; font-style: italic; }
+@media (max-width: 800px) {
+  /* gutter: as abas fixas nao cobrem o conteudo em tela estreita */
+  .wrap { padding-left: 46px; }
+  .aba-toggle { font-size: .6rem; padding: 6px 6px; }
+}
+/* painel Site no molde da Oficina IA (FE1, 2026-10-18) */
+#abaSite { font-size: 1rem; }
+#abaSite .site-end { font-family: 'Courier New', monospace; font-size: .95rem; color: #7FB2D6; background: #26272c; border-left: 3px solid #E07B39; padding: 10px 12px; }
+#abaSite .site-end span { white-space: nowrap; }
+#abaSite .fis-intro { color: #e8e8e8; font-size: 1.05rem; }
+#abaSite .qr-box { display: flex; flex-direction: column; align-items: center; text-align: center; background: #26272c; padding: 16px 12px 10px; margin: 18px 0 14px; }
+#abaSite .qr-box img { width: 200px; height: 200px; max-width: 100%; background: white; padding: 8px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+#abaSite .qr-box p { color: #aaa; font-size: .9rem; margin: 10px 0 0; }
+#abaSite a.aba-btn { text-align: center; font-weight: 700; padding: 13px 14px; }
+#abaSite a.aba-btn.sug { background: #E07B39; border-color: #E07B39; color: #fff; }
+#abaSite a.aba-btn.sug:hover { background: #EC9157; color: #fff; }
+  .aba-painel .etapa-tr { margin: 0 0 12px; }
+  .aba-painel .etapa-tr a.aba-btn { margin: 0; }
+  .aba-painel .etapa-tr .prep { display: block; padding: 11px 14px; border: 1px dashed #444; color: #9a9a9a; font-size: .88rem; }
+  .aba-painel .etapa-tr .prep em { display: block; font-size: .78rem; color: #7f7f7f; margin-top: 4px; font-style: normal; }
+/* ABAS:CSS-FIM */
+
+/* OA-NAV: o trilho nos OAs de tela (PRE-site-abas-icones-oas-digitais-fe1-2026-12-10) */
+.fe1-abas-btn { display: none; }
+/* OA sem <header> direto no body (RM, RC, SM): a barra de icones nao cobre o titulo */
+body:not(:has(> header)) { padding-top: 52px; }
+@media (min-width: 561px) and (max-width: 900px) {
+  body { padding-left: 34px; }   /* as linguetas fixas nao cobrem o OA */
+}
+@media (max-width: 560px) {
+  /* recolhido num botao: as linguetas saem da tela (sem display:none, para o JS medir e empilhar) */
+  .aba-toggle { transform: translateX(-110%); transition: transform .2s; }
+  body.fe1-abas-on .aba-toggle { transform: none; }
+  .aba-painel { width: 88vw; }
+  .fe1-abas-btn { display: flex; align-items: center; justify-content: center; position: fixed; top: 8px; left: 8px;
+    z-index: 999; width: 36px; height: 36px; padding: 0; background: #1a1b1f; border: 1px solid #444; color: #ccc;
+    font: 700 1.1rem 'Courier New', monospace; cursor: pointer; }
+  body.fe1-abas-on .fe1-abas-btn { color: #E07B39; border-color: #E07B39; }
+  [data-tema="claro"] .fe1-abas-btn { background: #fff; color: #333; border-color: #bbb; }
+}
+@media print { .aba-toggle, .aba-painel, .fe1-abas-btn, .fe1-topo, .fe1-estilo { display: none !important; } }
+</style>
+<!-- OA-NAV-CSS:FIM -->
 <!-- TOPO-FE1-CABECA:INICIO -->
 <script data-fe1-tema="fixo">(function () {
   var h = document.documentElement, t, l;
@@ -590,97 +681,6 @@ body :is(code, pre, kbd, samp, input[type="number"], .fe1-num, .badge, .selo:not
   else marcar();
 })();
 </script><!-- VISUAL:FIM -->
-<!-- OA-NAV-CSS:INICIO -->
-<style>
-/* ABAS:CSS-INICIO */
-/* ==== ABAS LATERAIS (padrao dos TT digitais) ==== */
-.aba-toggle { position: fixed; left: 0; z-index: 998; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #999; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; }
-.aba-toggle:hover { color: #E07B39; }
-#abaSiteT { top: 56px; }
-#abaMetodoT { top: 120px; }
-#abaMusicaT { top: 208px; }
-#abaEtapa1T { top: 296px; }
-#abaEtapa2T { top: 396px; }
-#abaEtapa3T { top: 496px; }
-#abaDocumentosT { top: 596px; }
-#abaCreditosT { top: 732px; }
-.aba-painel { position: fixed; top: 0; left: 0; z-index: 997; width: 380px; max-width: 88vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
-.aba-painel.open { transform: translateX(0); }
-.aba-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #E07B39; border-bottom: 1px solid #444; padding-bottom: 8px; margin-bottom: 14px; }
-.aba-painel p { margin-bottom: 11px; }
-.aba-painel strong { color: #E07B39; font-weight: normal; }
-.aba-painel em { color: #ddd; }
-.aba-painel a.aba-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
-.aba-painel a.aba-btn:hover { border-color: #E07B39; color: #E07B39; }
-.aba-painel .aba-nota { font-size: .8rem; color: #888; }
-.aba-painel ol { margin: 0 0 14px 0; padding-left: 22px; }
-.aba-painel ol li { margin-bottom: 7px; font-size: .88rem; }
-.aba-painel ul.apoio { list-style: none; margin: 0 0 14px 0; padding-left: 22px; border-left: 1px dashed #444; }
-.aba-painel ul.apoio li { margin-bottom: 7px; font-size: .88rem; }
-#abaMetodo b { color: #E07B39; }
-#abaMusica b { color: #E07B39; }
-.aba-painel .parada-t { font-family: 'Courier New', monospace; font-size: .82rem; letter-spacing: 1px; color: #7FB2D6; font-weight: 700; margin: 20px 0 6px; }
-.aba-painel .parada-n { font-size: 1.05rem; text-transform: uppercase; }
-.aba-painel .parada-q { text-transform: lowercase; }
-.aba-painel .parada-porque { color: #ddd; font-size: .88rem; margin-bottom: 11px; }
-.aba-painel .aba-sec { font-family: 'Courier New', monospace; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #7FB2D6; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 20px 0 12px; }
-.aba-painel .aba-tags { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
-.aba-painel .aba-tag { background: #7FB2D6; color: #14120d; font-weight: 700; font-size: .72rem; padding: 4px 10px; text-transform: uppercase; letter-spacing: 1px; }
-.aba-painel b { color: #7FB2D6; font-weight: 700; }
-.aba-painel .aba-cargo { font-family: 'Courier New', monospace; font-size: .8rem; font-weight: 700; letter-spacing: 1px; color: #7FB2D6; border-bottom: 1px solid #444; padding-bottom: 3px; margin: 14px 0 4px; }
-.aba-painel .aba-nome { margin-bottom: 0; color: #ddd; }
-.aba-painel .regra { border: 1px solid #E07B39; padding: 12px 14px; margin: 14px 0 4px; font-size: .88rem; }
-.aba-painel .rcp-ramo { border-left: 3px solid #E07B39; padding: 2px 0 2px 12px; margin: 0 0 14px; }
-.aba-painel .rcp-qual { border-left-color: #7FB2D6; }
-.aba-painel .rcp-t { font-family: 'Courier New', monospace; font-size: .82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #E07B39; margin: 0 0 2px; }
-.aba-painel .rcp-qual .rcp-t { color: #7FB2D6; }
-.aba-painel .rcp-l { font-size: .82rem; color: #aaa; font-style: italic; margin: 0 0 8px; }
-.aba-painel .rcp-ramo ol { margin-bottom: 4px; }
-.aba-painel .rcp-c { font-size: .88rem; }
-.aba-painel .rcp-f { font-size: .88rem; color: #ddd; font-style: italic; }
-@media (max-width: 800px) {
-  /* gutter: as abas fixas nao cobrem o conteudo em tela estreita */
-  .wrap { padding-left: 46px; }
-  .aba-toggle { font-size: .6rem; padding: 6px 6px; }
-}
-/* painel Site no molde da Oficina IA (FE1, 2026-10-18) */
-#abaSite { font-size: 1rem; }
-#abaSite .site-end { font-family: 'Courier New', monospace; font-size: .95rem; color: #7FB2D6; background: #26272c; border-left: 3px solid #E07B39; padding: 10px 12px; }
-#abaSite .site-end span { white-space: nowrap; }
-#abaSite .fis-intro { color: #e8e8e8; font-size: 1.05rem; }
-#abaSite .qr-box { display: flex; flex-direction: column; align-items: center; text-align: center; background: #26272c; padding: 16px 12px 10px; margin: 18px 0 14px; }
-#abaSite .qr-box img { width: 200px; height: 200px; max-width: 100%; background: white; padding: 8px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
-#abaSite .qr-box p { color: #aaa; font-size: .9rem; margin: 10px 0 0; }
-#abaSite a.aba-btn { text-align: center; font-weight: 700; padding: 13px 14px; }
-#abaSite a.aba-btn.sug { background: #E07B39; border-color: #E07B39; color: #fff; }
-#abaSite a.aba-btn.sug:hover { background: #EC9157; color: #fff; }
-  .aba-painel .etapa-tr { margin: 0 0 12px; }
-  .aba-painel .etapa-tr a.aba-btn { margin: 0; }
-  .aba-painel .etapa-tr .prep { display: block; padding: 11px 14px; border: 1px dashed #444; color: #9a9a9a; font-size: .88rem; }
-  .aba-painel .etapa-tr .prep em { display: block; font-size: .78rem; color: #7f7f7f; margin-top: 4px; font-style: normal; }
-/* ABAS:CSS-FIM */
-
-/* OA-NAV: o trilho nos OAs de tela (PRE-site-abas-icones-oas-digitais-fe1-2026-12-10) */
-.fe1-abas-btn { display: none; }
-/* OA sem <header> direto no body (RM, RC, SM): a barra de icones nao cobre o titulo */
-body:not(:has(> header)) { padding-top: 52px; }
-@media (min-width: 561px) and (max-width: 900px) {
-  body { padding-left: 34px; }   /* as linguetas fixas nao cobrem o OA */
-}
-@media (max-width: 560px) {
-  /* recolhido num botao: as linguetas saem da tela (sem display:none, para o JS medir e empilhar) */
-  .aba-toggle { transform: translateX(-110%); transition: transform .2s; }
-  body.fe1-abas-on .aba-toggle { transform: none; }
-  .aba-painel { width: 88vw; }
-  .fe1-abas-btn { display: flex; align-items: center; justify-content: center; position: fixed; top: 8px; left: 8px;
-    z-index: 999; width: 36px; height: 36px; padding: 0; background: #1a1b1f; border: 1px solid #444; color: #ccc;
-    font: 700 1.1rem 'Courier New', monospace; cursor: pointer; }
-  body.fe1-abas-on .fe1-abas-btn { color: #E07B39; border-color: #E07B39; }
-  [data-tema="claro"] .fe1-abas-btn { background: #fff; color: #333; border-color: #bbb; }
-}
-@media print { .aba-toggle, .aba-painel, .fe1-abas-btn, .fe1-topo, .fe1-estilo { display: none !important; } }
-</style>
-<!-- OA-NAV-CSS:FIM -->
 </head>
 <body data-pagina="t0a:cd">
 <!-- TOPO-FE1:INICIO -->
@@ -1833,10 +1833,6 @@ document.addEventListener('oa:enviado', function () { enviarColeta(); });
   }
 })();
 </script>
-<!-- CONTADOR:INICIO -->
-<script src="../../contador-config.js"></script>
-<script src="../../acessos.js"></script>
-<!-- CONTADOR:FIM -->
 <!-- OA-NAV-JS:INICIO -->
 <!-- ABAS-JS:INICIO -->
 <script>
@@ -1926,5 +1922,9 @@ document.addEventListener('oa:enviado', function () { enviarColeta(); });
 })();
 </script>
 <!-- OA-NAV-JS:FIM -->
+<!-- CONTADOR:INICIO -->
+<script src="../../contador-config.js"></script>
+<script src="../../acessos.js"></script>
+<!-- CONTADOR:FIM -->
 </body>
 </html>

@@ -1071,7 +1071,108 @@ table.rubrica td:last-child { text-align: center; width: 18mm; }
 @media print {
   .cartao { border: 1.5pt solid #1E7B34 !important; background: #F1F8F2 !important; }
 }
+
+/* ==== v9: celular sem rolagem lateral (PRE-site-t02-rm-rc-v9-celular-sem-rolagem-fe1-2026-12-10) ==== */
+@media screen and (max-width: 560px) {
+  .fig-no, .mems { grid-template-columns: 1fr; }
+  .fig-par svg { width: min(56mm, 100%) !important; height: auto !important; aspect-ratio: 1 / 1; }
+  .cartao-par { grid-template-columns: 1fr; }
+  .cartao-par .cp-fig svg { margin: 0 auto; }
+  .usina { width: auto; max-width: 92mm; }
+  .cartao .cs-eq, .cartao-senos .cs-eq { white-space: normal !important; line-height: 2.4; }  /* equacao longa quebra entre as fracoes */
+}
 </style>
+<!-- OA-NAV-CSS:INICIO -->
+<style>
+/* ABAS:CSS-INICIO */
+/* ==== ABAS LATERAIS (padrao dos TT digitais) ==== */
+.aba-toggle { position: fixed; left: 0; z-index: 998; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #999; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; }
+.aba-toggle:hover { color: #E07B39; }
+#abaSiteT { top: 56px; }
+#abaMetodoT { top: 120px; }
+#abaMusicaT { top: 208px; }
+#abaEtapa1T { top: 296px; }
+#abaEtapa2T { top: 396px; }
+#abaEtapa3T { top: 496px; }
+#abaDocumentosT { top: 596px; }
+#abaCreditosT { top: 732px; }
+.aba-painel { position: fixed; top: 0; left: 0; z-index: 997; width: 380px; max-width: 88vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-painel.open { transform: translateX(0); }
+.aba-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #E07B39; border-bottom: 1px solid #444; padding-bottom: 8px; margin-bottom: 14px; }
+.aba-painel p { margin-bottom: 11px; }
+.aba-painel strong { color: #E07B39; font-weight: normal; }
+.aba-painel em { color: #ddd; }
+.aba-painel a.aba-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
+.aba-painel a.aba-btn:hover { border-color: #E07B39; color: #E07B39; }
+.aba-painel .aba-nota { font-size: .8rem; color: #888; }
+.aba-painel ol { margin: 0 0 14px 0; padding-left: 22px; }
+.aba-painel ol li { margin-bottom: 7px; font-size: .88rem; }
+.aba-painel ul.apoio { list-style: none; margin: 0 0 14px 0; padding-left: 22px; border-left: 1px dashed #444; }
+.aba-painel ul.apoio li { margin-bottom: 7px; font-size: .88rem; }
+#abaMetodo b { color: #E07B39; }
+#abaMusica b { color: #E07B39; }
+.aba-painel .parada-t { font-family: 'Courier New', Courier, monospace; font-size: .82rem; letter-spacing: 1px; color: #7FB2D6; font-weight: 700; margin: 20px 0 6px; }
+.aba-painel .parada-n { font-size: 1.05rem; text-transform: uppercase; }
+.aba-painel .parada-q { text-transform: lowercase; }
+.aba-painel .parada-porque { color: #ddd; font-size: .88rem; margin-bottom: 11px; }
+.aba-painel .aba-sec { font-family: 'Courier New', Courier, monospace; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #7FB2D6; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 20px 0 12px; }
+.aba-painel .aba-tags { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+.aba-painel .aba-tag { background: #7FB2D6; color: #14120d; font-weight: 700; font-size: .72rem; padding: 4px 10px; text-transform: uppercase; letter-spacing: 1px; }
+.aba-painel b { color: #7FB2D6; font-weight: 700; }
+.aba-painel .aba-cargo { font-family: 'Courier New', Courier, monospace; font-size: .8rem; font-weight: 700; letter-spacing: 1px; color: #7FB2D6; border-bottom: 1px solid #444; padding-bottom: 3px; margin: 14px 0 4px; }
+.aba-painel .aba-nome { margin-bottom: 0; color: #ddd; }
+.aba-painel .regra { border: 1px solid #E07B39; padding: 12px 14px; margin: 14px 0 4px; font-size: .88rem; }
+.aba-painel .rcp-ramo { border-left: 3px solid #E07B39; padding: 2px 0 2px 12px; margin: 0 0 14px; }
+.aba-painel .rcp-qual { border-left-color: #7FB2D6; }
+.aba-painel .rcp-t { font-family: 'Courier New', Courier, monospace; font-size: .82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #E07B39; margin: 0 0 2px; }
+.aba-painel .rcp-qual .rcp-t { color: #7FB2D6; }
+.aba-painel .rcp-l { font-size: .82rem; color: #aaa; font-style: italic; margin: 0 0 8px; }
+.aba-painel .rcp-ramo ol { margin-bottom: 4px; }
+.aba-painel .rcp-c { font-size: .88rem; }
+.aba-painel .rcp-f { font-size: .88rem; color: #ddd; font-style: italic; }
+@media (max-width: 800px) {
+  /* gutter: as abas fixas nao cobrem o conteudo em tela estreita */
+  .wrap { padding-left: 46px; }
+  .aba-toggle { font-size: .6rem; padding: 6px 6px; }
+}
+/* painel Site no molde da Oficina IA (FE1, 2026-10-18) */
+#abaSite { font-size: 1rem; }
+#abaSite .site-end { font-family: 'Courier New', Courier, monospace; font-size: .95rem; color: #7FB2D6; background: #26272c; border-left: 3px solid #E07B39; padding: 10px 12px; }
+#abaSite .site-end span { white-space: nowrap; }
+#abaSite .fis-intro { color: #e8e8e8; font-size: 1.05rem; }
+#abaSite .qr-box { display: flex; flex-direction: column; align-items: center; text-align: center; background: #26272c; padding: 16px 12px 10px; margin: 18px 0 14px; }
+#abaSite .qr-box img { width: 200px; height: 200px; max-width: 100%; background: white; padding: 8px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+#abaSite .qr-box p { color: #aaa; font-size: .9rem; margin: 10px 0 0; }
+#abaSite a.aba-btn { text-align: center; font-weight: 700; padding: 13px 14px; }
+#abaSite a.aba-btn.sug { background: #E07B39; border-color: #E07B39; color: #fff; }
+#abaSite a.aba-btn.sug:hover { background: #EC9157; color: #fff; }
+  .aba-painel .etapa-tr { margin: 0 0 12px; }
+  .aba-painel .etapa-tr a.aba-btn { margin: 0; }
+  .aba-painel .etapa-tr .prep { display: block; padding: 11px 14px; border: 1px dashed #444; color: #9a9a9a; font-size: .88rem; }
+  .aba-painel .etapa-tr .prep em { display: block; font-size: .78rem; color: #7f7f7f; margin-top: 4px; font-style: normal; }
+/* ABAS:CSS-FIM */
+
+/* OA-NAV: o trilho nos OAs de tela (PRE-site-abas-icones-oas-digitais-fe1-2026-12-10) */
+.fe1-abas-btn { display: none; }
+/* OA sem <header> direto no body (RM, RC, SM): a barra de icones nao cobre o titulo */
+body:not(:has(> header)) { padding-top: 52px; }
+@media (min-width: 561px) and (max-width: 900px) {
+  body { padding-left: 34px; }   /* as linguetas fixas nao cobrem o OA */
+}
+@media (max-width: 560px) {
+  /* recolhido num botao: as linguetas saem da tela (sem display:none, para o JS medir e empilhar) */
+  .aba-toggle { transform: translateX(-110%); transition: transform .2s; }
+  body.fe1-abas-on .aba-toggle { transform: none; }
+  .aba-painel { width: 88vw; }
+  .fe1-abas-btn { display: flex; align-items: center; justify-content: center; position: fixed; top: 8px; left: 8px;
+    z-index: 999; width: 36px; height: 36px; padding: 0; background: #1a1b1f; border: 1px solid #444; color: #ccc;
+    font: 700 1.1rem 'Courier New', Courier, monospace; cursor: pointer; }
+  body.fe1-abas-on .fe1-abas-btn { color: #E07B39; border-color: #E07B39; }
+  [data-tema="claro"] .fe1-abas-btn { background: #fff; color: #333; border-color: #bbb; }
+}
+@media print { .aba-toggle, .aba-painel, .fe1-abas-btn, .fe1-topo, .fe1-estilo { display: none !important; } }
+</style>
+<!-- OA-NAV-CSS:FIM -->
 <!-- TOPO-FE1-CABECA:INICIO -->
 <script data-fe1-tema="fixo">(function () {
   var h = document.documentElement, t, l;
@@ -1309,97 +1410,6 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fe1-topo, .fe1-m
   else marcar();
 })();
 </script><!-- VISUAL:FIM -->
-<!-- OA-NAV-CSS:INICIO -->
-<style>
-/* ABAS:CSS-INICIO */
-/* ==== ABAS LATERAIS (padrao dos TT digitais) ==== */
-.aba-toggle { position: fixed; left: 0; z-index: 998; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #999; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; }
-.aba-toggle:hover { color: #E07B39; }
-#abaSiteT { top: 56px; }
-#abaMetodoT { top: 120px; }
-#abaMusicaT { top: 208px; }
-#abaEtapa1T { top: 296px; }
-#abaEtapa2T { top: 396px; }
-#abaEtapa3T { top: 496px; }
-#abaDocumentosT { top: 596px; }
-#abaCreditosT { top: 732px; }
-.aba-painel { position: fixed; top: 0; left: 0; z-index: 997; width: 380px; max-width: 88vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
-.aba-painel.open { transform: translateX(0); }
-.aba-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #E07B39; border-bottom: 1px solid #444; padding-bottom: 8px; margin-bottom: 14px; }
-.aba-painel p { margin-bottom: 11px; }
-.aba-painel strong { color: #E07B39; font-weight: normal; }
-.aba-painel em { color: #ddd; }
-.aba-painel a.aba-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
-.aba-painel a.aba-btn:hover { border-color: #E07B39; color: #E07B39; }
-.aba-painel .aba-nota { font-size: .8rem; color: #888; }
-.aba-painel ol { margin: 0 0 14px 0; padding-left: 22px; }
-.aba-painel ol li { margin-bottom: 7px; font-size: .88rem; }
-.aba-painel ul.apoio { list-style: none; margin: 0 0 14px 0; padding-left: 22px; border-left: 1px dashed #444; }
-.aba-painel ul.apoio li { margin-bottom: 7px; font-size: .88rem; }
-#abaMetodo b { color: #E07B39; }
-#abaMusica b { color: #E07B39; }
-.aba-painel .parada-t { font-family: 'Courier New', monospace; font-size: .82rem; letter-spacing: 1px; color: #7FB2D6; font-weight: 700; margin: 20px 0 6px; }
-.aba-painel .parada-n { font-size: 1.05rem; text-transform: uppercase; }
-.aba-painel .parada-q { text-transform: lowercase; }
-.aba-painel .parada-porque { color: #ddd; font-size: .88rem; margin-bottom: 11px; }
-.aba-painel .aba-sec { font-family: 'Courier New', monospace; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #7FB2D6; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 20px 0 12px; }
-.aba-painel .aba-tags { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
-.aba-painel .aba-tag { background: #7FB2D6; color: #14120d; font-weight: 700; font-size: .72rem; padding: 4px 10px; text-transform: uppercase; letter-spacing: 1px; }
-.aba-painel b { color: #7FB2D6; font-weight: 700; }
-.aba-painel .aba-cargo { font-family: 'Courier New', monospace; font-size: .8rem; font-weight: 700; letter-spacing: 1px; color: #7FB2D6; border-bottom: 1px solid #444; padding-bottom: 3px; margin: 14px 0 4px; }
-.aba-painel .aba-nome { margin-bottom: 0; color: #ddd; }
-.aba-painel .regra { border: 1px solid #E07B39; padding: 12px 14px; margin: 14px 0 4px; font-size: .88rem; }
-.aba-painel .rcp-ramo { border-left: 3px solid #E07B39; padding: 2px 0 2px 12px; margin: 0 0 14px; }
-.aba-painel .rcp-qual { border-left-color: #7FB2D6; }
-.aba-painel .rcp-t { font-family: 'Courier New', monospace; font-size: .82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #E07B39; margin: 0 0 2px; }
-.aba-painel .rcp-qual .rcp-t { color: #7FB2D6; }
-.aba-painel .rcp-l { font-size: .82rem; color: #aaa; font-style: italic; margin: 0 0 8px; }
-.aba-painel .rcp-ramo ol { margin-bottom: 4px; }
-.aba-painel .rcp-c { font-size: .88rem; }
-.aba-painel .rcp-f { font-size: .88rem; color: #ddd; font-style: italic; }
-@media (max-width: 800px) {
-  /* gutter: as abas fixas nao cobrem o conteudo em tela estreita */
-  .wrap { padding-left: 46px; }
-  .aba-toggle { font-size: .6rem; padding: 6px 6px; }
-}
-/* painel Site no molde da Oficina IA (FE1, 2026-10-18) */
-#abaSite { font-size: 1rem; }
-#abaSite .site-end { font-family: 'Courier New', monospace; font-size: .95rem; color: #7FB2D6; background: #26272c; border-left: 3px solid #E07B39; padding: 10px 12px; }
-#abaSite .site-end span { white-space: nowrap; }
-#abaSite .fis-intro { color: #e8e8e8; font-size: 1.05rem; }
-#abaSite .qr-box { display: flex; flex-direction: column; align-items: center; text-align: center; background: #26272c; padding: 16px 12px 10px; margin: 18px 0 14px; }
-#abaSite .qr-box img { width: 200px; height: 200px; max-width: 100%; background: white; padding: 8px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
-#abaSite .qr-box p { color: #aaa; font-size: .9rem; margin: 10px 0 0; }
-#abaSite a.aba-btn { text-align: center; font-weight: 700; padding: 13px 14px; }
-#abaSite a.aba-btn.sug { background: #E07B39; border-color: #E07B39; color: #fff; }
-#abaSite a.aba-btn.sug:hover { background: #EC9157; color: #fff; }
-  .aba-painel .etapa-tr { margin: 0 0 12px; }
-  .aba-painel .etapa-tr a.aba-btn { margin: 0; }
-  .aba-painel .etapa-tr .prep { display: block; padding: 11px 14px; border: 1px dashed #444; color: #9a9a9a; font-size: .88rem; }
-  .aba-painel .etapa-tr .prep em { display: block; font-size: .78rem; color: #7f7f7f; margin-top: 4px; font-style: normal; }
-/* ABAS:CSS-FIM */
-
-/* OA-NAV: o trilho nos OAs de tela (PRE-site-abas-icones-oas-digitais-fe1-2026-12-10) */
-.fe1-abas-btn { display: none; }
-/* OA sem <header> direto no body (RM, RC, SM): a barra de icones nao cobre o titulo */
-body:not(:has(> header)) { padding-top: 52px; }
-@media (min-width: 561px) and (max-width: 900px) {
-  body { padding-left: 34px; }   /* as linguetas fixas nao cobrem o OA */
-}
-@media (max-width: 560px) {
-  /* recolhido num botao: as linguetas saem da tela (sem display:none, para o JS medir e empilhar) */
-  .aba-toggle { transform: translateX(-110%); transition: transform .2s; }
-  body.fe1-abas-on .aba-toggle { transform: none; }
-  .aba-painel { width: 88vw; }
-  .fe1-abas-btn { display: flex; align-items: center; justify-content: center; position: fixed; top: 8px; left: 8px;
-    z-index: 999; width: 36px; height: 36px; padding: 0; background: #1a1b1f; border: 1px solid #444; color: #ccc;
-    font: 700 1.1rem 'Courier New', monospace; cursor: pointer; }
-  body.fe1-abas-on .fe1-abas-btn { color: #E07B39; border-color: #E07B39; }
-  [data-tema="claro"] .fe1-abas-btn { background: #fff; color: #333; border-color: #bbb; }
-}
-@media print { .aba-toggle, .aba-painel, .fe1-abas-btn, .fe1-topo, .fe1-estilo { display: none !important; } }
-</style>
-<!-- OA-NAV-CSS:FIM -->
 </head>
 <body data-pagina="t02:rm">
 <!-- TOPO-FE1:INICIO -->
@@ -1433,7 +1443,7 @@ html[data-tema="claro"] .fe1-topo .tb .lua { display: block; }
 .fe1-estilo h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: #E07B39; border-bottom: 1px solid #444;
   padding: 0 30px 8px 0; margin: 0 0 14px; }
 .fe1-estilo .fechar { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; background: none; border: 1px solid #444;
-  color: #c4c4c4; font: 700 18px/1 'Courier New', monospace; cursor: pointer; }
+  color: #c4c4c4; font: 700 18px/1 'Courier New', Courier, monospace; cursor: pointer; }
 .fe1-estilo p { margin: 0 0 11px; max-width: none; }
 .fe1-estilo .est-lead { color: #e8e8e8; font-size: 16px; line-height: 1.5; }
 .fe1-estilo ul.dims { list-style: none; margin: 0 0 14px; padding: 0; }
@@ -1755,7 +1765,7 @@ body > header { padding-top: 54px !important; }
 <!-- CAB-IMP-FE:INICIO -->
   <div class="cab-imp">
     <div class="cab-imp-topo"><div class="fe-cab-marcas"><svg class="fe-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Curso Tecnico em Mineracao - Vagoneta (mono)"> <defs> <filter id="cab-curso-shVm" x="-20%" y="-20%" width="140%" height="140%"> <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.2"/> </filter> <pattern id="cab-curso-hatchV" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"> <line x1="0" y1="0" x2="0" y2="6" stroke="#5E5E5E" stroke-width="1.2"/> </pattern> </defs> <circle cx="256" cy="256" r="240" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="6"/> <circle cx="256" cy="256" r="222" fill="none" stroke="#5E5E5E" stroke-width="1.5" stroke-dasharray="4 6"/> <g fill="#5E5E5E"> <circle cx="130" cy="140" r="2"/> <circle cx="155" cy="175" r="1.5"/> <circle cx="390" cy="150" r="2"/> <circle cx="365" cy="120" r="1.5"/> <circle cx="100" cy="290" r="1.8"/> </g> <g filter="url(#cab-curso-shVm)"> <polygon points="155,195 175,168 198,186 175,200" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="2"/> <polygon points="198,186 220,156 244,176 220,194" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="2"/> <polygon points="244,176 268,148 294,170 268,190" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="2"/> <polygon points="294,170 318,156 344,178 318,194" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="2"/> <polygon points="344,178 362,166 384,192 358,200" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="2"/> </g> <g filter="url(#cab-curso-shVm)"> <polygon points="132,200 380,200 350,305 162,305" fill="url(#cab-curso-hatchV)" stroke="#1A1A1A" stroke-width="3.5"/> <polygon points="126,186 386,186 380,206 132,206" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/> <polygon points="380,200 398,188 368,303 350,305" fill="#B0B0B0" stroke="#1A1A1A" stroke-width="3"/> <polygon points="386,186 398,188 380,206" fill="#1A1A1A"/> <g stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"> <line x1="198" y1="212" x2="194" y2="298"/> <line x1="256" y1="212" x2="256" y2="298"/> <line x1="314" y1="212" x2="318" y2="298"/> </g> <g fill="#1A1A1A"> <circle cx="148" cy="215" r="3"/> <circle cx="148" cy="290" r="3"/> <circle cx="364" cy="215" r="3"/> <circle cx="364" cy="290" r="3"/> </g> <rect x="150" y="305" width="210" height="8" fill="#1A1A1A"/> </g> <g filter="url(#cab-curso-shVm)"> <circle cx="196" cy="338" r="26" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/> <circle cx="196" cy="338" r="17" fill="none" stroke="#1A1A1A" stroke-width="2"/> <circle cx="196" cy="338" r="5" fill="#1A1A1A"/> <g stroke="#1A1A1A" stroke-width="2"> <line x1="196" y1="317" x2="196" y2="359"/> <line x1="175" y1="338" x2="217" y2="338"/> </g> <circle cx="316" cy="338" r="26" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/> <circle cx="316" cy="338" r="17" fill="none" stroke="#1A1A1A" stroke-width="2"/> <circle cx="316" cy="338" r="5" fill="#1A1A1A"/> <g stroke="#1A1A1A" stroke-width="2"> <line x1="316" y1="317" x2="316" y2="359"/> <line x1="295" y1="338" x2="337" y2="338"/> </g> </g> <g> <g fill="#1A1A1A"> <rect x="120" y="370" width="14" height="8" rx="1"/> <rect x="156" y="370" width="14" height="8" rx="1"/> <rect x="192" y="370" width="14" height="8" rx="1"/> <rect x="228" y="370" width="14" height="8" rx="1"/> <rect x="264" y="370" width="14" height="8" rx="1"/> <rect x="300" y="370" width="14" height="8" rx="1"/> <rect x="336" y="370" width="14" height="8" rx="1"/> <rect x="372" y="370" width="14" height="8" rx="1"/> </g> <rect x="110" y="364" width="292" height="4" fill="#1A1A1A"/> </g> </svg><svg class="fe-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Marca da Física Experimental 1"> <title>Física Experimental 1 — Trilhas de Aprendizagem</title> <g fill="none" stroke="#E07B39" stroke-width="3"> <ellipse cx="60" cy="52" rx="46" ry="18"/> <ellipse cx="60" cy="52" rx="46" ry="18" transform="rotate(60 60 52)"/> <ellipse cx="60" cy="52" rx="46" ry="18" transform="rotate(120 60 52)"/> </g> <g fill="#E07B39"> <circle cx="53" cy="47" r="7"/> <circle cx="67" cy="47" r="7"/> <circle cx="60" cy="58" r="9"/> </g> <g stroke="#7FB2D6" stroke-width="3" stroke-linecap="square"> <line x1="26" y1="110" x2="94" y2="110"/> <line x1="30" y1="110" x2="30" y2="104"/> <line x1="40" y1="110" x2="40" y2="104"/> <line x1="50" y1="110" x2="50" y2="104"/> <line x1="60" y1="110" x2="60" y2="98"/> <line x1="70" y1="110" x2="70" y2="104"/> <line x1="80" y1="110" x2="80" y2="104"/> <line x1="90" y1="110" x2="90" y2="104"/> </g> </svg></div>
-      <div class="cab-imp-tit"><span class="trilha-code">FE1-T02</span> · Resultante das Forças no Equilíbrio Estático de Ponto Material</div>
+      <div class="cab-imp-tit"><span class="trilha-code">FE1-T02</span> · Estática do Ponto Material</div>
       <div class="cab-imp-dir">Relatório Mínimo (RM)<br><span class="data">Pós-Lab: até ___/___/____</span></div>
     </div>
     <div class="cab-imp-sub">Pós-Lab · no mesmo dia das medições no Pavilhão de Física · Laboratório de Mecânica · Preencher à mão</div>
@@ -1809,7 +1819,7 @@ body > header { padding-top: 54px !important; }
   </div>
 
   <div class="rodape-print">
-    FE1-T02 · RM v8 (estudante) · página 1 de 4 · Julio Azevedo
+    FE1-T02 · RM v9 (estudante) · página 1 de 4 · Julio Azevedo
   </div>
 </div>
 
@@ -1836,7 +1846,7 @@ body > header { padding-top: 54px !important; }
   </div>
 
   <div class="rodape-print">
-    FE1-T02 · RM v8 (estudante) · página 2 de 4 · Julio Azevedo
+    FE1-T02 · RM v9 (estudante) · página 2 de 4 · Julio Azevedo
   </div>
 </div>
 
@@ -1861,7 +1871,7 @@ body > header { padding-top: 54px !important; }
   </div>
 
   <div class="rodape-print">
-    FE1-T02 · RM v8 (estudante) · página 3 de 4 · Julio Azevedo
+    FE1-T02 · RM v9 (estudante) · página 3 de 4 · Julio Azevedo
   </div>
 </div>
 
@@ -1909,7 +1919,7 @@ body > header { padding-top: 54px !important; }
       <ol><li>Peça perguntas, não respostas: a IA aponta o passo do erro, e quem corrige é você.</li><li>Confira o que ela disser contra as suas tabelas, as suas contas e as unidades (N, graus): a IA erra com a mesma segurança com que acerta.</li><li>Declare o uso, qual IA e para quê: registrar o método com honestidade faz parte da ciência e é o que vale a nota extra.</li></ol>
       <p><strong>Recomendação do Professor:</strong> crie uma conta gratuita (marque a que criou): <label><input type="checkbox"> Claude (Anthropic)</label> <label><input type="checkbox"> Gemini (Google)</label> <label><input type="checkbox"> ChatGPT (OpenAI)</label> <label><input type="checkbox"> Copilot (Microsoft)</label> <label><input type="checkbox"> Perplexity</label></p>
       <div class="card"><strong>Meu Perfil</strong> (cole na personalização da IA):<pre>Sou estudante da 1.ª série do Técnico em Mineração Integrado do IFMG campus Ouro Preto e curso a Física Experimental 1, no Laboratório de Mecânica. Estou aprendendo a medir, a organizar os dados em tabelas e a tirar conclusões deles. Quando eu pedir ajuda, não me dê a resposta pronta: faça perguntas curtas que me levem a pensar, aponte o passo em que errei e deixe que eu corrija sozinho. Responda em português do Brasil, com linguagem simples, as grandezas nas unidades do SI (N, graus) e exemplos da mineração ou do meu dia a dia. Quando eu acertar, diga o ponto forte do meu raciocínio.</pre><button class="btn-copiar" onclick="var p=this.closest('.card').querySelector('pre');navigator.clipboard.writeText(p.innerText);this.textContent='Copiado!'">Copiar</button></div>
-      <div class="card"><strong>Prompt</strong>:<pre>Fiz à mão o Relatório Mínimo (RM) da T02 da Física Experimental 1, Resultante das Forças no Equilíbrio Estático de Ponto Material: com as trações e os ângulos medidos nas 3 estações, calculei a resultante R de T1 e T2 pelo teorema dos cossenos, a incerteza δR pelo método dos extremos e decidi se R = T3, pelos 5 passos da Resolução Científica do Problema (1 O que a questão quer?; 2 O que eu tenho?; 3 Qual é o desenho?; 4 Minha solução; 5 Confiro e respondo). Vou te mandar a foto. Não me dê a resposta nem refaça as contas por mim. Diga em que passo está o primeiro erro, faça uma pergunta que me ajude a corrigir sozinho e, no fim, me diga um ponto forte do meu raciocínio.</pre><button class="btn-copiar" onclick="var p=this.closest('.card').querySelector('pre');navigator.clipboard.writeText(p.innerText);this.textContent='Copiado!'">Copiar</button></div>
+      <div class="card"><strong>Prompt</strong>:<pre>Fiz à mão o Relatório Mínimo (RM) da T02 da Física Experimental 1, Estática do Ponto Material: com as trações e os ângulos medidos nas 3 estações, calculei a resultante R de T1 e T2 pelo teorema dos cossenos, a incerteza δR pelo método dos extremos e decidi se R = T3, pelos 5 passos da Resolução Científica do Problema (1 O que a questão quer?; 2 O que eu tenho?; 3 Qual é o desenho?; 4 Minha solução; 5 Confiro e respondo). Vou te mandar a foto. Não me dê a resposta nem refaça as contas por mim. Diga em que passo está o primeiro erro, faça uma pergunta que me ajude a corrigir sozinho e, no fim, me diga um ponto forte do meu raciocínio.</pre><button class="btn-copiar" onclick="var p=this.closest('.card').querySelector('pre');navigator.clipboard.writeText(p.innerText);this.textContent='Copiado!'">Copiar</button></div>
       <p><strong>Declaração de uso:</strong><br><label><input type="radio" name="usoia"> Não usei IA</label><label><input type="radio" name="usoia"> Usei IA para apoiar meu aprendizado neste relatório:</label><br><label><input type="checkbox"> Claude (Anthropic)</label><label><input type="checkbox"> Gemini (Google)</label><label><input type="checkbox"> ChatGPT (OpenAI)</label><label><input type="checkbox"> Copilot (Microsoft)</label><label><input type="checkbox"> Perplexity</label><label><input type="checkbox"> Outra (Qual?)</label><br>Para quê: <input type="text"></p>
     </div>
     <div class="legenda">Rubrica desta Trilha de Aprendizagem — a T02 vale ___ no SUAP</div>
@@ -1929,16 +1939,16 @@ body > header { padding-top: 54px !important; }
       <tr><td><strong>Total</strong></td><td><strong>15</strong></td></tr></tbody></table>
     <div class="nav-rm"><button onclick="abrirParaImpressao()">Gerar PDF</button><a href="../rb/">Roteiro de Bancada</a><a href="../../">Todas as Trilhas</a></div>
   </div>
-  <!-- RODAPE-FE:INICIO --><div class="fe-rodape"><div class="fe-inst-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener" title="IFMG — Campus Ouro Preto (abre em nova aba)"><svg class="fe-ic" xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg class="fe-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="inst-nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="inst-nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="inst-nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="inst-nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#inst-nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#inst-nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#inst-nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#inst-nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#inst-nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#inst-nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#inst-nidec-nucleo)"/> </svg></div><div class="fe-agr-marca"><a href="https://nidecop-jafb.github.io/fe1-oa/agradecimentos/" title="Agradecimentos &middot; F&iacute;sica e Poesia"><svg class="fe-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Agradecimentos — Física e Poesia"> <g fill="none" stroke="#7FB2D6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"> <path d="M 60 44 C 46 36 28 36 12 40 L 12 104 C 28 100 46 100 60 108 C 74 100 92 100 108 104 L 108 40 C 92 36 74 36 60 44 Z"/> <line x1="60" y1="44" x2="60" y2="108"/> </g> <g stroke="#7FB2D6" stroke-width="2" stroke-linecap="round" opacity=".7"> <line x1="22" y1="58" x2="50" y2="56"/><line x1="22" y1="70" x2="50" y2="68"/><line x1="22" y1="82" x2="44" y2="81"/> </g> <path d="M 68 70 C 72 62 76 62 80 70 S 88 78 92 70 S 98 62 100 66" fill="none" stroke="#E07B39" stroke-width="2.5" stroke-linecap="round"/> <path d="M 104 8 C 86 12 72 24 66 44 C 80 40 94 28 104 8 Z" fill="none" stroke="#E07B39" stroke-width="3" stroke-linejoin="round"/> <line x1="100" y1="13" x2="62" y2="56" stroke="#E07B39" stroke-width="3" stroke-linecap="round"/> </svg></a></div><div class="fe-rodape-texto">IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; Primeira edição &middot; 2026<span class="fe-pag"> &middot; FE1-T02 · RM v8 (estudante) · página 4 de 4 · Julio Azevedo</span></div></div><!-- RODAPE-FE:FIM -->
+  <!-- RODAPE-FE:INICIO --><div class="fe-rodape"><div class="fe-inst-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener" title="IFMG — Campus Ouro Preto (abre em nova aba)"><svg class="fe-ic" xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg class="fe-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="inst-nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="inst-nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="inst-nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="inst-nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#inst-nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#inst-nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#inst-nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#inst-nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#inst-nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#inst-nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#inst-nidec-nucleo)"/> </svg></div><div class="fe-agr-marca"><a href="https://nidecop-jafb.github.io/fe1-oa/agradecimentos/" title="Agradecimentos &middot; F&iacute;sica e Poesia"><svg class="fe-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Agradecimentos — Física e Poesia"> <g fill="none" stroke="#7FB2D6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"> <path d="M 60 44 C 46 36 28 36 12 40 L 12 104 C 28 100 46 100 60 108 C 74 100 92 100 108 104 L 108 40 C 92 36 74 36 60 44 Z"/> <line x1="60" y1="44" x2="60" y2="108"/> </g> <g stroke="#7FB2D6" stroke-width="2" stroke-linecap="round" opacity=".7"> <line x1="22" y1="58" x2="50" y2="56"/><line x1="22" y1="70" x2="50" y2="68"/><line x1="22" y1="82" x2="44" y2="81"/> </g> <path d="M 68 70 C 72 62 76 62 80 70 S 88 78 92 70 S 98 62 100 66" fill="none" stroke="#E07B39" stroke-width="2.5" stroke-linecap="round"/> <path d="M 104 8 C 86 12 72 24 66 44 C 80 40 94 28 104 8 Z" fill="none" stroke="#E07B39" stroke-width="3" stroke-linejoin="round"/> <line x1="100" y1="13" x2="62" y2="56" stroke="#E07B39" stroke-width="3" stroke-linecap="round"/> </svg></a></div><div class="fe-rodape-texto">IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; Primeira edição &middot; 2026<span class="fe-pag"> &middot; FE1-T02 · RM v9 (estudante) · página 4 de 4 · Julio Azevedo</span></div></div><!-- RODAPE-FE:FIM -->
   <div class="rodape-print">
-    FE1-T02 · RM v8 (estudante) · página 4 de 4 · Julio Azevedo
+    FE1-T02 · RM v9 (estudante) · página 4 de 4 · Julio Azevedo
   </div>
 </div>
 
 <div class="barra-tela">
   <button class="btn" onclick="abrirParaImpressao()">Imprimir (A4 — 4 páginas)</button>
   <div class="nota">
-    O botão abre uma <strong>janela nova</strong> só com a folha e já chama a impressão. Em "Salvar como PDF", o navegador sugere o nome correto: <strong>FE-T02-RM-v8-estudante</strong>.
+    O botão abre uma <strong>janela nova</strong> só com a folha e já chama a impressão. Em "Salvar como PDF", o navegador sugere o nome correto: <strong>FE-T02-RM-v9-estudante</strong>.
   </div>
 </div>
 
@@ -1948,7 +1958,7 @@ body > header { padding-top: 54px !important; }
 /* Impressao em janela propria (padrao FA): o <title> vira o nome sugerido do
    PDF, a barra de botoes fica de fora e o @page { margin: 0 } suprime o
    cabecalho/rodape que o navegador injeta. */
-var NOME_ARQUIVO_PDF = 'FE-T02-RM-v8-estudante';
+var NOME_ARQUIVO_PDF = 'FE-T02-RM-v9-estudante';
 
 function abrirParaImpressao() {
   var folha = document.querySelector('.folha').cloneNode(true);
@@ -1978,10 +1988,6 @@ function abrirParaImpressao() {
 }
 </script>
 
-<!-- CONTADOR:INICIO -->
-<script src="../../contador-config.js"></script>
-<script src="../../acessos.js"></script>
-<!-- CONTADOR:FIM -->
 <!-- OA-NAV-JS:INICIO -->
 <!-- ABAS-JS:INICIO -->
 <script>
@@ -2071,5 +2077,9 @@ function abrirParaImpressao() {
 })();
 </script>
 <!-- OA-NAV-JS:FIM -->
+<!-- CONTADOR:INICIO -->
+<script src="../../contador-config.js"></script>
+<script src="../../acessos.js"></script>
+<!-- CONTADOR:FIM -->
 </body>
 </html>
