@@ -673,8 +673,443 @@ body h2:not(:is(header, footer, nav, aside, table, figcaption, .fe1-topo, .fe1-m
   else marcar();
 })();
 </script><!-- VISUAL:FIM -->
+<!-- OA-NAV-CSS:INICIO -->
+<style>
+/* ABAS:CSS-INICIO */
+/* ==== ABAS LATERAIS (padrao dos TT digitais) ==== */
+.aba-toggle { position: fixed; left: 0; z-index: 998; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #999; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; }
+.aba-toggle:hover { color: #E07B39; }
+#abaSiteT { top: 56px; }
+#abaMetodoT { top: 120px; }
+#abaMusicaT { top: 208px; }
+#abaEtapa1T { top: 296px; }
+#abaEtapa2T { top: 396px; }
+#abaEtapa3T { top: 496px; }
+#abaDocumentosT { top: 596px; }
+#abaCreditosT { top: 732px; }
+.aba-painel { position: fixed; top: 0; left: 0; z-index: 997; width: 380px; max-width: 88vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-painel.open { transform: translateX(0); }
+.aba-painel h3 { font-family: 'Courier New', monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #E07B39; border-bottom: 1px solid #444; padding-bottom: 8px; margin-bottom: 14px; }
+.aba-painel p { margin-bottom: 11px; }
+.aba-painel strong { color: #E07B39; font-weight: normal; }
+.aba-painel em { color: #ddd; }
+.aba-painel a.aba-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', monospace; font-size: .85rem; }
+.aba-painel a.aba-btn:hover { border-color: #E07B39; color: #E07B39; }
+.aba-painel .aba-nota { font-size: .8rem; color: #888; }
+.aba-painel ol { margin: 0 0 14px 0; padding-left: 22px; }
+.aba-painel ol li { margin-bottom: 7px; font-size: .88rem; }
+.aba-painel ul.apoio { list-style: none; margin: 0 0 14px 0; padding-left: 22px; border-left: 1px dashed #444; }
+.aba-painel ul.apoio li { margin-bottom: 7px; font-size: .88rem; }
+#abaMetodo b { color: #E07B39; }
+#abaMusica b { color: #E07B39; }
+.aba-painel .parada-t { font-family: 'Courier New', monospace; font-size: .82rem; letter-spacing: 1px; color: #7FB2D6; font-weight: 700; margin: 20px 0 6px; }
+.aba-painel .parada-n { font-size: 1.05rem; text-transform: uppercase; }
+.aba-painel .parada-q { text-transform: lowercase; }
+.aba-painel .parada-porque { color: #ddd; font-size: .88rem; margin-bottom: 11px; }
+.aba-painel .aba-sec { font-family: 'Courier New', monospace; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #7FB2D6; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 20px 0 12px; }
+.aba-painel .aba-tags { display: flex; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+.aba-painel .aba-tag { background: #7FB2D6; color: #14120d; font-weight: 700; font-size: .72rem; padding: 4px 10px; text-transform: uppercase; letter-spacing: 1px; }
+.aba-painel b { color: #7FB2D6; font-weight: 700; }
+.aba-painel .aba-cargo { font-family: 'Courier New', monospace; font-size: .8rem; font-weight: 700; letter-spacing: 1px; color: #7FB2D6; border-bottom: 1px solid #444; padding-bottom: 3px; margin: 14px 0 4px; }
+.aba-painel .aba-nome { margin-bottom: 0; color: #ddd; }
+.aba-painel .regra { border: 1px solid #E07B39; padding: 12px 14px; margin: 14px 0 4px; font-size: .88rem; }
+.aba-painel .rcp-ramo { border-left: 3px solid #E07B39; padding: 2px 0 2px 12px; margin: 0 0 14px; }
+.aba-painel .rcp-qual { border-left-color: #7FB2D6; }
+.aba-painel .rcp-t { font-family: 'Courier New', monospace; font-size: .82rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #E07B39; margin: 0 0 2px; }
+.aba-painel .rcp-qual .rcp-t { color: #7FB2D6; }
+.aba-painel .rcp-l { font-size: .82rem; color: #aaa; font-style: italic; margin: 0 0 8px; }
+.aba-painel .rcp-ramo ol { margin-bottom: 4px; }
+.aba-painel .rcp-c { font-size: .88rem; }
+.aba-painel .rcp-f { font-size: .88rem; color: #ddd; font-style: italic; }
+@media (max-width: 800px) {
+  /* gutter: as abas fixas nao cobrem o conteudo em tela estreita */
+  .wrap { padding-left: 46px; }
+  .aba-toggle { font-size: .6rem; padding: 6px 6px; }
+}
+/* painel Site no molde da Oficina IA (FE1, 2026-10-18) */
+#abaSite { font-size: 1rem; }
+#abaSite .site-end { font-family: 'Courier New', monospace; font-size: .95rem; color: #7FB2D6; background: #26272c; border-left: 3px solid #E07B39; padding: 10px 12px; }
+#abaSite .site-end span { white-space: nowrap; }
+#abaSite .fis-intro { color: #e8e8e8; font-size: 1.05rem; }
+#abaSite .qr-box { display: flex; flex-direction: column; align-items: center; text-align: center; background: #26272c; padding: 16px 12px 10px; margin: 18px 0 14px; }
+#abaSite .qr-box img { width: 200px; height: 200px; max-width: 100%; background: white; padding: 8px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+#abaSite .qr-box p { color: #aaa; font-size: .9rem; margin: 10px 0 0; }
+#abaSite a.aba-btn { text-align: center; font-weight: 700; padding: 13px 14px; }
+#abaSite a.aba-btn.sug { background: #E07B39; border-color: #E07B39; color: #fff; }
+#abaSite a.aba-btn.sug:hover { background: #EC9157; color: #fff; }
+  .aba-painel .etapa-tr { margin: 0 0 12px; }
+  .aba-painel .etapa-tr a.aba-btn { margin: 0; }
+  .aba-painel .etapa-tr .prep { display: block; padding: 11px 14px; border: 1px dashed #444; color: #9a9a9a; font-size: .88rem; }
+  .aba-painel .etapa-tr .prep em { display: block; font-size: .78rem; color: #7f7f7f; margin-top: 4px; font-style: normal; }
+/* ABAS:CSS-FIM */
+
+/* OA-NAV: o trilho nos OAs de tela (PRE-site-abas-icones-oas-digitais-fe1-2026-12-10) */
+.fe1-abas-btn { display: none; }
+/* OA sem <header> direto no body (RM, RC, SM): a barra de icones nao cobre o titulo */
+body:not(:has(> header)) { padding-top: 52px; }
+@media (min-width: 561px) and (max-width: 900px) {
+  body { padding-left: 34px; }   /* as linguetas fixas nao cobrem o OA */
+}
+@media (max-width: 560px) {
+  /* recolhido num botao: as linguetas saem da tela (sem display:none, para o JS medir e empilhar) */
+  .aba-toggle { transform: translateX(-110%); transition: transform .2s; }
+  body.fe1-abas-on .aba-toggle { transform: none; }
+  .aba-painel { width: 88vw; }
+  .fe1-abas-btn { display: flex; align-items: center; justify-content: center; position: fixed; top: 8px; left: 8px;
+    z-index: 999; width: 36px; height: 36px; padding: 0; background: #1a1b1f; border: 1px solid #444; color: #ccc;
+    font: 700 1.1rem 'Courier New', monospace; cursor: pointer; }
+  body.fe1-abas-on .fe1-abas-btn { color: #E07B39; border-color: #E07B39; }
+  [data-tema="claro"] .fe1-abas-btn { background: #fff; color: #333; border-color: #bbb; }
+}
+@media print { .aba-toggle, .aba-painel, .fe1-abas-btn, .fe1-topo, .fe1-estilo { display: none !important; } }
+</style>
+<!-- OA-NAV-CSS:FIM -->
 </head>
 <body data-pagina="t0a:ig-paralaxe">
+<!-- TOPO-FE1:INICIO -->
+<style data-fe1-tema="fixo">
+html[data-letra="g"] { font-size: 125%; }
+html[data-letra="gg"] { font-size: 137.5%; }
+.fe1-topo { position: fixed; top: 8px; right: 8px; z-index: 999; display: flex; gap: 6px; font-family: 'Courier New', Courier, monospace; }
+.fe1-topo .tb { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; padding: 0; margin: 0;
+  background: #1a1b1f; color: #7FB2D6; border: 1px solid #444; border-radius: 6px; cursor: pointer; text-decoration: none;
+  font: 700 18px/1 'Courier New', Courier, monospace; letter-spacing: 0; }
+.fe1-topo .tb:hover, .fe1-topo .tb.ativo { border-color: #E07B39; background: #E07B39; color: #fff; }
+.fe1-topo .tb:disabled { opacity: .4; cursor: default; background: #1a1b1f; color: #7FB2D6; border-color: #444; }
+.fe1-topo .tb svg { width: 20px; height: 20px; display: block; }
+.fe1-topo .tb .lua, html[data-tema="claro"] .fe1-topo .tb .sol { display: none; }
+html[data-tema="claro"] .fe1-topo .tb .lua { display: block; }
+.fe1-topo .tb.crono-btn { min-width: 38px; width: auto; padding: 0 8px; font-size: 15px; }
+.fe1-topo .fe1-caixa { position: relative; }
+.fe1-menu { position: absolute; top: 44px; right: 0; min-width: 250px; background: #1a1b1f; border: 1px solid #444;
+  border-top: 3px solid #E07B39; box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+.fe1-menu[hidden] { display: none; }
+.fe1-menu a, .fe1-menu span { display: block; padding: 11px 16px; color: #e8e8e8; text-decoration: none; font-size: 15px; line-height: 1.4; }
+.fe1-menu a + a, .fe1-menu a + span, .fe1-menu span + a, .fe1-menu span + span { border-top: 1px solid #333; }
+.fe1-menu a:hover { background: #26272c; color: #7FB2D6; }
+.fe1-menu small { display: block; color: #9a9a9a; font-size: 12px; }
+.fe1-menu .off { color: #8a8a8a; cursor: default; }
+.fe1-menu .tit { color: #7FB2D6; font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding-bottom: 6px; }
+.fe1-estilo { position: fixed; top: 54px; right: 8px; z-index: 999; width: 400px; max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 66px); overflow-y: auto; background: #1a1b1f; color: #c4c4c4; border: 1px solid #444;
+  border-top: 3px solid #E07B39; padding: 18px 20px 16px; font-size: 15px; line-height: 1.6; box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+.fe1-estilo[hidden] { display: none; }
+.fe1-estilo h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; color: #E07B39; border-bottom: 1px solid #444;
+  padding: 0 30px 8px 0; margin: 0 0 14px; }
+.fe1-estilo .fechar { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; background: none; border: 1px solid #444;
+  color: #c4c4c4; font: 700 18px/1 'Courier New', monospace; cursor: pointer; }
+.fe1-estilo p { margin: 0 0 11px; max-width: none; }
+.fe1-estilo .est-lead { color: #e8e8e8; font-size: 16px; line-height: 1.5; }
+.fe1-estilo ul.dims { list-style: none; margin: 0 0 14px; padding: 0; }
+.fe1-estilo ul.dims li { background: #26272c; border-left: 3px solid #7FB2D6; padding: 9px 12px; margin: 0 0 8px; max-width: none; }
+.fe1-estilo ul.dims strong { display: block; color: #7FB2D6; font-weight: 700; }
+.fe1-estilo .est-ref { border-top: 1px solid #444; padding-top: 10px; margin-top: 14px; font-size: 12.5px; color: #9a9a9a; }
+.fe1-estilo a.est-btn { display: block; text-align: center; padding: 12px 14px; margin: 0 0 8px; border: 1px solid #E07B39;
+  background: #E07B39; color: #fff; font-weight: 700; text-decoration: none; line-height: 1.35; }
+.fe1-estilo a.est-btn small { display: block; font-weight: 400; font-size: 12.5px; opacity: .9; }
+.fe1-estilo a.est-btn-2 { background: #26272c; color: #7FB2D6; border-color: #7FB2D6; }
+.fe1-estilo a.est-btn:hover { filter: brightness(1.12); }
+html[data-tema="claro"] .fe1-topo .tb { background: #fff; color: #1F5F8B; border-color: #c8c8c8; }
+html[data-tema="claro"] .fe1-topo .tb:hover, html[data-tema="claro"] .fe1-topo .tb.ativo { background: #A9531C; border-color: #A9531C; color: #fff; }
+html[data-tema="claro"] .fe1-topo .tb:disabled { background: #fff; color: #1F5F8B; border-color: #c8c8c8; }
+html[data-tema="claro"] .fe1-menu, html[data-tema="claro"] .fe1-estilo { background: #fff; border-color: #d5d8dd; border-top-color: #A9531C;
+  box-shadow: 0 10px 28px rgba(0,0,0,.18); color: #2a2a2a; }
+html[data-tema="claro"] .fe1-menu a, html[data-tema="claro"] .fe1-menu span { color: #1c1c1c; border-top-color: #e0e2e6; }
+html[data-tema="claro"] .fe1-menu a:hover { background: #eef2f7; color: #1F5F8B; }
+html[data-tema="claro"] .fe1-menu small, html[data-tema="claro"] .fe1-menu .off { color: #6a6a6a; }
+html[data-tema="claro"] .fe1-menu .tit { color: #1F5F8B; }
+html[data-tema="claro"] .fe1-estilo h3 { color: #A9531C; border-bottom-color: #d5d8dd; }
+html[data-tema="claro"] .fe1-estilo .fechar { color: #2a2a2a; border-color: #c8c8c8; }
+html[data-tema="claro"] .fe1-estilo .est-lead { color: #1c1c1c; }
+html[data-tema="claro"] .fe1-estilo ul.dims li { background: #f3f5f7; border-left-color: #1F5F8B; }
+html[data-tema="claro"] .fe1-estilo ul.dims strong { color: #1F5F8B; }
+html[data-tema="claro"] .fe1-estilo .est-ref { border-top-color: #d5d8dd; color: #5f5f5f; }
+html[data-tema="claro"] .fe1-estilo a.est-btn { background: #A9531C; border-color: #A9531C; color: #fff; }
+html[data-tema="claro"] .fe1-estilo a.est-btn-2 { background: #fff; color: #1F5F8B; border-color: #1F5F8B; }
+/* as barras de navegacao fixas das paginas de documento descem para baixo dos icones */
+.doc-barra, .agr-barra { top: 54px !important; }
+.doc-barra:not(.vis) { transform: translateY(calc(-100% - 60px)) !important; }
+@media (max-width: 900px) { body { padding-top: 54px; } }
+@media (max-width: 420px) {
+  .fe1-topo { gap: 4px; right: 6px; }
+  .fe1-topo .tb { width: 34px; height: 34px; font-size: 16px; }
+  .fe1-topo .tb.crono-btn { min-width: 34px; width: auto; padding: 0 5px; font-size: 13px; }
+  .fe1-topo .tb svg { width: 18px; height: 18px; }
+  .fe1-menu { top: 40px; }
+}
+#fe1CronoMenu { right: auto; left: 0; }
+@media print { .fe1-topo, .fe1-estilo { display: none !important; } }
+body > header { padding-top: 54px !important; }
+#fe1AvaMenu { right: auto; left: 0; }
+</style>
+<div class="fe1-topo"><a class="tb" href="../../index.html" aria-label="Início" title="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></a><div class="fe1-caixa"><button class="tb" id="fe1AvaBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="fe1AvaMenu" aria-label="Fique ligado" title="Fique ligado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg></button><nav class="fe1-menu" id="fe1AvaMenu" hidden><span class="tit">Fique ligado</span><a href="../../presenca/">Lista de Presença<small>durante a aula · no Wi-Fi do IFMG</small></a><a href="../../retorno/">Ficha de Retorno<small>nota e comentário de cada objeto · pelo RA</small></a><a href="../../t0e/rc/#rca">Envio do Relatório Completo (RC) da T0E<small>fotos ou PDF das 4 páginas · pelo RA</small></a><a href="../../t04/rc/#rca">Envio do Relatório Completo (RC) da T04<small>fotos ou PDF das 4 páginas · pelo RA</small></a><a href="../../celular/">Site no celular<small>print, texto ou áudio · resposta pelo RA</small></a><a href="../../sugestoes/">Dúvidas e Sugestões<small>texto ou áudio · para a equipe</small></a><a href="https://nidecop-jafb.github.io/painel-ecossistema/monitoria-v1.html?de=fe1" target="_blank" rel="noopener">Monitoria<small>equipe da monitoria · registro das entregas</small></a><a href="../../correcao/">Correção dos Relatórios<small>professor · RC bônus 0 a 0,5</small></a><span class="tit">Avaliação das Etapas</span><a href="../../avaliacao/#etapa1">Avaliação da 1.ª Etapa<small>30 pontos</small></a><a href="../../avaliacao/#etapa2">Avaliação da 2.ª Etapa<small>35 pontos</small></a><a href="../../avaliacao/#etapa3">Avaliação da 3.ª Etapa<small>35 pontos</small></a><a href="../../agradecimentos/">Agradecimentos</a></nav></div><div class="fe1-caixa"><button class="tb" id="fe1CronoBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="fe1CronoMenu" aria-label="Cronometrar" title="Cronometrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 2.5M9.5 2.5h5M12 2.5v3"/></svg></button><nav class="fe1-menu" id="fe1CronoMenu" hidden><span class="tit">Cronometrar uma sessão</span><a href="../../sessao/pre/">Sessão do Pré-Laboratório<small>até 20 min</small></a><a href="../../sessao/lab/">Sessão do Laboratório<small>até 100 min</small></a><a href="../../sessao/pos/">Sessão do Pós-Laboratório<small>até 40 min</small></a></nav></div><button class="tb" id="fe1LetraMenos" type="button" aria-label="Diminuir a letra" title="Diminuir a letra">A&minus;</button><button class="tb" id="fe1LetraMais" type="button" aria-label="Aumentar a letra" title="Aumentar a letra">A+</button><button class="tb" id="fe1TemaBtn" type="button" aria-label="Mudar o tema"><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button><a class="tb" href="../../instalar/" aria-label="Instalar" title="Instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7"/><path d="M9 11l3 3 3-3"/><path d="M10 18h4"/></svg></a><button class="tb" id="fe1EstiloBtn" type="button" aria-controls="fe1Estilo" aria-expanded="false" aria-label="Estilo de aprendizagem" title="Estilo de aprendizagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button></div>
+<aside class="fe1-estilo" id="fe1Estilo" hidden aria-label="Estilo de aprendizagem"><h3>Estilo de aprendizagem</h3><button class="fechar" id="fe1EstiloFechar" type="button" aria-label="Fechar">&times;</button>
+  <p class="est-lead">Conhecer o seu estilo de aprendizagem é descobrir como você prefere receber, processar e organizar o
+  que aprende — na bancada do laboratório e na hora de estudar em casa. O Índice de Estilos de Aprendizagem de
+  Felder e Soloman olha para quatro dimensões, cada uma com dois polos:</p>
+  <ul class="dims">
+    <li><strong>Ativo ou Reflexivo</strong>Pôr a mão no equipamento e medir junto com o grupo, ou pensar no que vai fazer antes de começar.</li>
+    <li><strong>Sensorial ou Intuitivo</strong>Partir do que dá para ver e medir na bancada, ou da ideia geral e da explicação por trás.</li>
+    <li><strong>Visual ou Verbal</strong>Lembrar melhor do gráfico, do desenho e da montagem, ou do texto escrito e da explicação falada.</li>
+    <li><strong>Sequencial ou Global</strong>Seguir o Roteiro de Bancada passo a passo, ou entender o experimento inteiro antes de começar.</li>
+  </ul>
+  <p>Ninguém é um polo só: cada um pende para um lado, com mais ou menos força, e isso muda com a prática. Não existe
+  estilo melhor nem pior.</p>
+  <p>No grupo de bancada, vale duas vezes: saber o seu jeito ajuda a escolher como estudar, e lembrar que cada colega
+  tem o dele ajuda a dividir as tarefas — quem monta, quem mede, quem anota e quem faz o gráfico.</p>
+  <p>Com esse retrato, você escolhe estratégias (e usos da IA) que combinam com o seu jeito e treina, de propósito, o polo que usa menos. Em cada Etapa, responda de novo e acompanhe como o seu perfil muda.</p>
+  <a class="est-btn" href="../../estilo/">Responder o questionário<small>20 perguntas · cerca de 5 min</small></a>
+  <a class="est-btn est-btn-2" href="../../estilo/#grupo">Ver o painel da turma</a>
+  <p class="est-ref">FELDER, R. M.; SOLOMAN, B. A. <em>Index of Learning Styles Questionnaire</em>. Raleigh: North Carolina State University.</p>
+</aside>
+<script>(function () {
+  var h = document.documentElement, $ = function (id) { return document.getElementById(id); };
+  var menos = $('fe1LetraMenos'), mais = $('fe1LetraMais'), passos = ['', 'g', 'gg'];
+  function atual() { return Math.max(0, passos.indexOf(h.getAttribute('data-letra') || '')); }
+  function mostrar() { var i = atual(); menos.disabled = i === 0; mais.disabled = i === passos.length - 1; }
+  function letra(d) {
+    var i = Math.min(passos.length - 1, Math.max(0, atual() + d));
+    if (passos[i]) { h.setAttribute('data-letra', passos[i]); } else { h.removeAttribute('data-letra'); }
+    try { localStorage.setItem('fe1-letra', passos[i]); } catch (e) { /* sem localStorage */ }
+    mostrar(); window.dispatchEvent(new Event('resize'));
+  }
+  menos.addEventListener('click', function (e) { e.stopPropagation(); letra(-1); });
+  mais.addEventListener('click', function (e) { e.stopPropagation(); letra(1); });
+  mostrar();
+  var tb = $('fe1TemaBtn');
+  function rotulo() { var r = h.getAttribute('data-tema') === 'claro' ? 'Mudar para o modo escuro' : 'Mudar para o modo claro'; tb.setAttribute('aria-label', r); tb.title = r; }
+  tb.addEventListener('click', function (e) { e.stopPropagation(); if (window.fe1Tema) { window.fe1Tema(h.getAttribute('data-tema') === 'claro' ? 'escuro' : 'claro'); } rotulo(); });
+  rotulo();
+  var abertos = [['fe1CronoBtn', 'fe1CronoMenu'], ['fe1AvaBtn', 'fe1AvaMenu'], ['fe1EstiloBtn', 'fe1Estilo']];
+  function fechar(menos1) { abertos.forEach(function (p) { var b = $(p[0]), m = $(p[1]); if (b && m && p[0] !== menos1) { m.hidden = true; b.setAttribute('aria-expanded', 'false'); b.classList.remove('ativo'); } }); }
+  abertos.forEach(function (p) {
+    var b = $(p[0]), m = $(p[1]);
+    if (!b || !m) { return; }
+    b.addEventListener('click', function (e) { e.stopPropagation(); var abre = m.hidden; fechar(p[0]); m.hidden = !abre; b.setAttribute('aria-expanded', abre ? 'true' : 'false'); b.classList.toggle('ativo', abre); });
+    m.addEventListener('click', function (e) { e.stopPropagation(); });
+  });
+  var x = $('fe1EstiloFechar'); if (x) { x.addEventListener('click', function () { fechar(''); }); }
+  document.addEventListener('click', function () { fechar(''); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fechar(''); } });
+})();</script>
+<!-- TOPO-FE1:FIM -->
+<!-- OA-NAV:INICIO -->
+<!-- OA-NAVEGADOR-FE (oa_navegador_fe.py) -->
+<button class="fe1-abas-btn" id="fe1AbasBtn" type="button" aria-expanded="false" aria-label="Abas do site" title="Abas do site">&#9776;</button>
+<!-- ABAS:INICIO -->
+<!-- ABAS LATERAIS -->
+<button class="aba-toggle" id="abaSiteT">Site</button>
+<aside class="aba-painel" id="abaSite">
+  <h3>Site</h3>
+  <p>O endereço do site é</p>
+  <p class="site-end"><span>nidecop-jafb.github.io</span><wbr>/<span>fe1-oa</span></p>
+  <p class="fis-intro">Ele abre direto, sem senha nem cadastro. Nos OAs com envio, você se identifica só pelo RA.</p>
+  <div class="qr-box"><img src="../../_qr/fe1-oa-qr.png" alt="QR code que abre o site da Física Experimental 1" width="200" height="200">
+    <p>Aponte a câmera do celular para o QR code para abrir o site.</p></div>
+  <p>Funciona no celular e no computador. Para instalar, toque no ícone <strong>Instalar</strong>, no topo.</p>
+  <a class="aba-btn" href="../../projeto/">Projeto</a>
+  <a class="aba-btn" href="../../ineditismo/">Ineditismo</a>
+  <a class="aba-btn" href="https://nidecop-jafb.github.io/fc1-oa/">Disciplina irmã: FC1 — Física Conceitual 1</a>
+  <a class="aba-btn sug" href="../../sugestoes/">Enviar uma sugestão</a>
+</aside>
+
+<button class="aba-toggle" id="abaMetodoT">Método</button>
+<aside class="aba-painel" id="abaMetodo">
+  <h3>Método de Estudo</h3>
+  <p>A ordem não é burocracia: ela segue como o cérebro aprende — preparação (pergunta antes da resposta), construção ativa (recuperar em vez de reler) e consolidação (revisão no mesmo dia e revisões espaçadas, com o sono fazendo a parte dele).</p>
+  <p>Você dedica até 20 min ao Pré-Laboratório, 100 min à aula no Laboratório e até 40 min ao Pós-Laboratório. Em cada parada, o botão Começar abre a página da sessão, com três fases; no alto da tela, o cronômetro marca o tempo.</p>
+  <p class="parada-t"><span class="parada-n">Pré-Lab</span> · <span class="parada-q">fazer em casa, antes da aula de bancada</span></p>
+  <p class="parada-porque">Preparar o experimento antes de tocar no equipamento: chegar à bancada sabendo o que será medido, com qual instrumento e com quais cuidados.</p>
+  <ol>
+    <li><b>Fase 1 · Aquecimento — até 5 min</b><br><span class="aba-nota">Comece separando o material: Texto Temático, caderno de Física, caneta, lápis, borracha, régua e calculadora científica. Toque no cronômetro, no alto da tela, e aperte “Começar o aquecimento”. Bom estudo!</span></li>
+    <li><b>Fase 2 · Estudo focado — até 12 min</b><br><span class="aba-nota">O cronômetro passa sozinho para o estudo focado: até 12 minutos, na ordem numerada dos objetos de aprendizagem.</span></li>
+    <li><b>Fase 3 · Atividade final — até 3 min</b><br><span class="aba-nota">Releia os cuidados do Checklist de Segurança e anote no caderno a dúvida que você vai levar para a bancada.</span></li>
+  </ol>
+  <a class="aba-btn" href="../../sessao/pre/">Começar · sessão do Pré-Laboratório</a>
+  <p class="aba-nota">Os objetos de aprendizagem desta parada, nesta ordem:</p>
+  <ol>
+    <li><b>Ponto de Partida (PP)</b> — vale nota · antes do Lab · 10 min<br><span class="aba-nota">Responder antes de estudar cria erro produtivo: o cérebro marca a lacuna e passa a procurar a resposta durante todo o Pré-Lab. Testar antes de ensinar aumenta o que fica depois.</span></li>
+    <li><b>Resumo em Áudio (MD)</b> — ouvir · 3 a 5 min<br><span class="aba-nota">O áudio monta o esqueleto da prática antes da leitura. Com o mapa geral pronto, a memória de trabalho gasta menos esforço com a estrutura e sobra para o detalhe do procedimento.</span></li>
+    <li><b>Texto Temático (TT)</b> — ler · a prática explicada<br><span class="aba-nota">Leitura profunda sobre um esquema já ativado: ouvir e depois ler codifica o mesmo conteúdo por duas vias e deixa dois caminhos de recuperação.</span></li>
+    <li><b>Simulações (SM)</b> — explorar · simulações<br><span class="aba-nota">Manipular a simulação antes da bancada: errar sem risco e ver o invisível. O experimento virtual prepara o gesto do experimento real.</span></li>
+    <li><b>Testinho (TN)</b> — vale nota · antes do Lab · 10 min<br><span class="aba-nota">Fecha o Pré-Lab medindo segurança e procedimento, com correção na hora. Erro corrigido na véspera vira aprendizagem; erro descoberto na bancada, risco.</span></li>
+  </ol>
+  <p class="aba-nota">Materiais de apoio desta parada (sem número no caminho):</p>
+  <ul class="apoio">
+    <li><b>Cartões Didáticos (CD)</b> — ler · revisão ativa<br><span class="aba-nota">Recuperação ativa: virar o cartão e tentar responder antes de conferir custa esforço — e é esse esforço que fixa. Poucos minutos por dia rendem mais do que uma sessão longa de releitura.</span></li>
+    <li><b>Mapa Conceitual (MC)</b> — ler · questões conceituais<br><span class="aba-nota">O mapa liga cada conceito ao instrumento que o mede e mostra a estrutura inteira da prática de uma vez. Ver como as peças se conectam organiza o que a leitura acabou de construir.</span></li>
+    <li><b>Inventário de Equipamento (IE)</b> — o que vai na bancada<br><span class="aba-nota">Reconhecer cada instrumento pelo nome e pela função antes de manuseá-lo. Quem chega sabendo o que vai na bancada gasta os 100 minutos do Lab medindo, não descobrindo.</span></li>
+    <li><b>Checklist de Segurança (CS)</b> — obrigatório · antes da bancada<br><span class="aba-nota">Segurança é pré-condição, não etapa: quem entra sabendo os cuidados e os EPIs da prática libera a atenção para o experimento — e protege a si e aos colegas de bancada.</span></li>
+  </ul>
+  <p class="parada-t"><span class="parada-n">Lab</span> · <span class="parada-q">na bancada, com o professor · 100 min</span></p>
+  <p class="parada-porque">Construir o conhecimento com as mãos: montar, medir e registrar — com o professor sustentando o que você ainda não faz sozinho.</p>
+  <ol>
+    <li><b>Fase 1 · Aquecimento — até 10 min</b><br><span class="aba-nota">Comece organizando a bancada: os EPIs da prática, o Roteiro de Bancada, caderno de Física, caneta, lápis, régua e calculadora científica. Toque no cronômetro, no alto da tela, e aperte “Começar o aquecimento”. Bom experimento!</span></li>
+    <li><b>Fase 2 · Experimento focado — até 80 min</b><br><span class="aba-nota">O cronômetro passa sozinho para o experimento focado: até 80 minutos para montar, medir e registrar.</span></li>
+    <li><b>Fase 3 · Atividade final — até 10 min</b><br><span class="aba-nota">Registre os dados no Roteiro de Bancada, faça a Provinha e devolva a bancada organizada.</span></li>
+  </ol>
+  <a class="aba-btn" href="../../sessao/lab/">Começar · sessão do Laboratório</a>
+  <p class="aba-nota">Os objetos de aprendizagem desta parada, nesta ordem:</p>
+  <ol>
+    <li><b>Roteiro de Bancada (RB)</b> — execução · registrar os dados<br><span class="aba-nota">Registrar a medição com as próprias mãos, no momento em que ela acontece: o que a gente gera e anota fica mais do que o que a gente copia.</span></li>
+    <li><b>Apresentação do Lab (AP)</b> — roteiro dos 100 min · rever depois<br><span class="aba-nota">Atenção conjunta e fio condutor da sessão: o professor projeta o roteiro e sustenta o que você ainda não faz sozinho — e os slides ficam disponíveis para rever depois.</span></li>
+    <li><b>Infográficos de Bancada (IG)</b> — painel e consultas · durante a prática<br><span class="aba-nota">Consulta visual no momento da dúvida: a resposta chega enquanto o problema ainda está na mão — e é assim que ela gruda.</span></li>
+    <li><b>Provinha (PR)</b> — vale nota · fechamento do Lab<br><span class="aba-nota">Teste curto logo após a prática: consolida enquanto o traço ainda está fresco e mostra, ali mesmo, o que precisa voltar.</span></li>
+  </ol>
+  <p class="parada-t"><span class="parada-n">Pós-Lab</span> · <span class="parada-q">a partir do mesmo dia da prática</span></p>
+  <p class="parada-porque">Transformar dados em conclusão. A memória não se fixa na bancada, e sim depois — em boa parte durante o sono.</p>
+  <ol>
+    <li><b>Fase 1 · Aquecimento — até 5 min</b><br><span class="aba-nota">Comece separando o material: Texto Temático, caderno de Física, caneta, lápis, borracha, régua e calculadora científica. Toque no cronômetro, no alto da tela, e aperte “Começar o aquecimento”. Bom estudo!</span></li>
+    <li><b>Fase 2 · Estudo focado — até 30 min</b><br><span class="aba-nota">O cronômetro passa sozinho para o estudo focado: até 30 minutos para transformar os dados da bancada no Relatório Mínimo.</span></li>
+    <li><b>Fase 3 · Atividade final — até 5 min</b><br><span class="aba-nota">Confira o Relatório Mínimo antes de enviar e anote o que vai para o Relatório Completo.</span></li>
+  </ol>
+  <a class="aba-btn" href="../../sessao/pos/">Começar · sessão do Pós-Laboratório</a>
+  <p class="aba-nota">Os objetos de aprendizagem desta parada, nesta ordem:</p>
+  <ol>
+    <li><b>Relatório Mínimo (RM)</b> — vale nota · no mesmo dia do Lab · 1 página<br><span class="aba-nota">O que é revisto ANTES de dormir entra na fila de consolidação da noite. É o "aula dada, aula estudada hoje" de Piazzi, aplicado aos dados da bancada.</span></li>
+    <li><b>Relatório Completo (RC)</b> — vale nota · até 6 dias após o Lab<br><span class="aba-nota">Repetição espaçada com elaboração: voltar aos dados quando a lembrança já começou a cair rende mais — e escrever a análise completa é gerar, não copiar.</span></li>
+  </ol>
+  <div class="aba-sec">Resolução Científica do Problema (RCP) — os 5 passos</div>
+  <div class="rcp-ramo rcp-quant">
+    <p class="rcp-t">Pensamento Quantitativo</p>
+    <p class="rcp-l">Medida, tabela, gráfico ou cálculo com unidade.</p>
+    <ol>
+      <li><b>O que a questão quer?</b><br><span class="aba-nota">Reescrever o que a questão quer que eu responda</span></li>
+      <li><b>O que eu tenho?</b><br><span class="aba-nota">Separar dados: números, medidas e unidades</span></li>
+      <li><b>Qual é o desenho?</b><br><span class="aba-nota">Escolher estratégia ou estimar o resultado</span></li>
+      <li><b>Minha solução</b><br><span class="aba-nota">Equacionar, calcular e comparar com as alternativas</span></li>
+      <li><b>Confiro e respondo</b><br><span class="aba-nota">Conferir se o número faz sentido, comparar e marcar uma ou mais alternativas</span></li>
+    </ol>
+  </div>
+  <div class="rcp-ramo rcp-qual">
+    <p class="rcp-t">Pensamento Qualitativo</p>
+    <p class="rcp-l">Questão conceitual ou de leitura, sem conta.</p>
+    <ol>
+      <li><b>O que a questão quer?</b><br><span class="aba-nota">Reescrever o que a questão quer que eu interprete</span></li>
+      <li><b>O que eu tenho?</b><br><span class="aba-nota">Separar evidências do texto, da imagem e da fonte</span></li>
+      <li><b>Como eu separo as afirmações?</b><br><span class="aba-nota">Propor uma leitura com base nas evidências</span></li>
+      <li><b>Julgo uma por uma</b><br><span class="aba-nota">Confrontar cada alternativa com as evidências</span></li>
+      <li><b>Confiro e respondo</b><br><span class="aba-nota">Marcar e justificar em uma frase</span></li>
+    </ol>
+  </div>
+  <p class="rcp-c"><strong>A resolução condensada.</strong> É o caminho dos 5 passos em poucas linhas, do tamanho que cabe no tempo da Pré-Aula, Aula e Pós-Aula.</p>
+  <p class="rcp-f">Errar faz parte: cada erro anotado vira o degrau da próxima trilha.</p>
+  <div class="regra"><strong>Não pule nenhum objeto de aprendizagem. Se pulou, volte.</strong><br>Cada objeto de aprendizagem prepara o terreno do seguinte: sem o Ponto de Partida a leitura não encontra pergunta; sem o Pré-Lab a bancada vira receita seguida às cegas; sem o Relatório Mínimo do mesmo dia os dados esfriam antes de virar conclusão. Pular um objeto de aprendizagem não adianta a trilha — atrasa. Se você pulou, volte ao que ficou para trás e siga dali.</div>
+</aside>
+
+<button class="aba-toggle" id="abaMusicaT">Música</button>
+<aside class="aba-painel" id="abaMusica">
+  <h3>Música</h3>
+  <p style="color:#E07B39;font-weight:700">&#9733; A desta trilha: J. S. Bach &mdash; Concerto Italiano, BWV 971</p>
+  <p>1735 &middot; cravo &middot; ~13 min &middot; ouça em repetição enquanto lê. Bach (Eisenach, 1685 &mdash; Leipzig, 1750) resolveu um problema de medida com música: o <em>Cravo Bem-Temperado</em> mostrou que uma única afinação acomoda todas as tonalidades. E a fuga é o argumento inteiro em som — vozes independentes obedecendo a uma única regra, a própria definição de sistema físico. Quem estuda com Bach ao fundo está ouvindo estrutura.</p>
+  <a class="aba-btn" href="https://music.youtube.com/search?q=Bach+Concerto+Italiano+BWV+971+cravo" target="_blank" rel="noopener">&#9654; YouTube Music</a>
+  <p>Por que estudar ouvindo? Miguel Nicolelis responde em <em>O Verdadeiro Criador de Tudo</em>: ciência e arte saem do mesmo lugar — o cérebro humano. E Pierluigi Piazzi, em <em>Aprendendo Inteligência</em>, acrescenta a parte prática: música sem letra não disputa com a leitura as áreas da linguagem. A palavra cantada rouba a palavra lida; a música instrumental sustenta, e some.</p>
+  <p>Daí a regra do projeto — <strong>uma trilha, uma música</strong>: <strong>ler, escrever e medir</strong> ouvindo música instrumental. A peça de cada trilha aparece na barra do topo dos OAs e na aba Música do Texto Temático.</p>
+  <div class="aba-tags"><span class="aba-tag">Ler</span><span class="aba-tag">Escrever</span><span class="aba-tag">Medir</span></div>
+  <div class="aba-sec">O acervo — as sete playlists</div>
+  <p><b>1 · Baden Powell</b> — nos Afro-sambas cabem a bossa, o candomblé e a harmonia de câmara. Somar mundos é o ofício de quem estuda Física: a bancada mede, o caderno deduz, a mina explica por que importa.</p>
+  <p><b>2 · Yamandu Costa</b> — improvisa porque conhece a estrutura até o último traste. Improviso não é sorte: é o nome da liberdade de quem estudou.</p>
+  <p><b>3 · Orquestra Ouro Preto</b> — no ano 2000, numa cidade de igrejas barrocas e de uma escola de minas, o professor Ronaldo R. B. Toffolo e o compositor e bandoneonista argentino Rufo Herrera decidiram que Ouro Preto merecia uma orquestra sua. Deu certo: hoje ela leva a música brasileira ao repertório de concerto — de <em>Ritmos Brasileiros</em> às óperas <em>Auto da Compadecida</em> e <em>Hilda Furacão</em> — e forma jovens músicos na Academia Jovem e no Núcleo de Apoio a Bandas.</p>
+  <p>É, literalmente, uma casa: dos filhos de Ronaldo, Rodrigo rege a orquestra, Rodolfo é o violino solo e as gêmeas Marina e Mara também estão nos violinos.</p>
+  <p>E é a casa desta escola. Ronaldo R. B. Toffolo foi aluno, professor e diretor-geral da Escola Técnica Federal de Ouro Preto — a instituição que hoje é o IFMG Campus Ouro Preto — e defende, hoje como então, a audição de música instrumental como hábito saudável. A orquestra da cidade nasceu, em boa parte, dentro de casa. Estudar Física com ela ao fundo é estudar ouvindo a própria escola.</p>
+  <p><b>4 · Filarmônica de Minas Gerais</b> — noventa músicos, um único referencial de tempo, erro na casa dos milissegundos: ordem de grandeza, sincronia, medida.</p>
+  <p><b>5 · J. S. Bach</b> — a fuga é a definição de sistema físico: muitas vozes, uma lei só.</p>
+  <p><b>6 · W. A. Mozart</b> — nada sobra, nada falta. Elegância é saber o que pode ser retirado sem quebrar o todo — no pentagrama e na montagem experimental.</p>
+  <p><b>7 · L. van Beethoven</b> — de quatro notas, uma sinfonia; de duas ou três letras, uma lei. Muda a escala; a lei, não. E a Nona, composta já na surdez, lembra: o modelo vem antes da medida.</p>
+  <p class="aba-nota">Na FE1, as playlists 1 a 4 giram em ciclo pelas trilhas T01-T11; as quatro trilhas da Metrologia (T0A a T0D) ficam fora do ciclo, com Bach.</p>
+  <div class="aba-sec">Ampliando o acervo — em preparação</div>
+  <p><b>Marco Antônio Araújo</b> (Belo Horizonte, 1949 — 1986) — primeiro violoncelista contratado da Sinfônica de Minas e, no estúdio, compositor que fez o barroco mineiro, a modinha e a seresta caberem no rock progressivo. Quatro discos autorais entre 1981 e 1985; morreu aos 36 anos, na véspera de receber o prêmio de melhor músico instrumental do país.</p>
+  <p><b>Raphael Rabello</b> (Petrópolis, 1962 — Rio de Janeiro, 1995) — primeiro registro profissional aos treze anos; discípulo de Dino 7 Cordas e parceiro de Radamés Gnattali, levou o violão de sete cordas do acompanhamento ao centro do palco. Morreu aos 32 anos.</p>
+  <p>Os dois deixaram obras relevantes e inacabadas — e é exatamente isso que elas ensinam: nenhum experimento termina; toda medida com incerteza é um convite à medida seguinte.</p>
+  <a class="aba-btn" href="https://music.youtube.com/search?q=Bach+Concerto+Italiano+BWV+971+cravo" target="_blank" rel="noopener">FE-T0A · Bach — Concerto Italiano (BWV 971)</a>
+</aside>
+
+<button class="aba-toggle" id="abaEtapa1T">Etapa 1</button>
+<aside class="aba-painel" id="abaEtapa1">
+  <h3>Etapa 1 &middot; Metodologia + Experimentos da Etapa 1</h3>
+  <p>As trilhas desta Etapa, na ordem em que você vai fazê-las.</p>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t0a" style="border-color:#E07B39;color:#E07B39">FE-T0A &middot; Primeiros Passos no Laboratório</a></div>
+  <div class="etapa-tr"><span class="prep">FE-T0B &middot; O Sistema Internacional de Unidades de Medida<em>em preparação</em></span></div>
+  <div class="etapa-tr"><span class="prep">FE-T0C &middot; A Matemática das Medidas<em>em preparação</em></span></div>
+  <div class="etapa-tr"><span class="prep">FE-T0D &middot; O Número π (pi)<em>em preparação</em></span></div>
+</aside>
+
+<button class="aba-toggle" id="abaEtapa2T">Etapa 2</button>
+<aside class="aba-painel" id="abaEtapa2">
+  <h3>Etapa 2 &middot; Experimentos da Etapa 2</h3>
+  <p>As trilhas desta Etapa, na ordem em que você vai fazê-las.</p>
+  <div class="etapa-tr"><span class="prep">FE-T01 &middot; Forças: Peso, Elástica, Tração, Empuxo, Compressão (Normal, Atrito) e Aerodinâmica (Sustentação, Arrasto)<em>em preparação</em></span></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t02">FE-T02 &middot; Estática do Ponto Material</a></div>
+  <div class="etapa-tr"><span class="prep">FE-T03 &middot; Máquinas Simples: Plano Inclinado e Polias<em>em preparação</em></span></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t04">FE-T04 &middot; Equilíbrio em Gangorras e Alavancas</a></div>
+</aside>
+
+<button class="aba-toggle" id="abaEtapa3T">Etapa 3</button>
+<aside class="aba-painel" id="abaEtapa3">
+  <h3>Etapa 3 &middot; Experimentos da Etapa 3</h3>
+  <p>As trilhas desta Etapa, na ordem em que você vai fazê-las.</p>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t0e">FE-T0E &middot; O Número π na Física Experimental</a></div>
+  <div class="etapa-tr"><a class="aba-btn" href="../../index.html#t05">FE-T05 &middot; Forças e Aceleração: Esfera e Bolha em MRU num Tubo com Óleo Mineral, Carrinho Descendo uma Rampa e Esfera em Queda Livre</a></div>
+  <div class="etapa-tr"><span class="prep">FE-T06 &middot; Forças e Aceleração em Corpos fazendo Curvas, o Movimento Circular Uniforme (MCU)<em>em preparação</em></span></div>
+  <div class="etapa-tr"><span class="prep">FE-T07 &middot; Formas de Energia, Fontes de Energia, Conversões, Transformação da Energia, Potência e Rendimento na Mecânica<em>em preparação</em></span></div>
+  <div class="etapa-tr"><span class="prep">FE-T08 &middot; Pressão, Pressão Atmosférica, Pressão em Líquidos em Equilíbrio e Máquinas Hidráulicas: Prensas e Elevadores Hidráulicos<em>em preparação</em></span></div>
+  <div class="etapa-tr"><span class="prep">FE-T09 &middot; Densidade de Corpos, Densidade de Líquidos, Peso e Empuxo atuando sobre o Objeto, Flutuação dos Objetos em Líquidos em Equilíbrio<em>em preparação</em></span></div>
+  <div class="etapa-tr"><span class="prep">FE-T10 &middot; Projeto Integrador — Parte 1: Física Aplicada na Mineração<em>em preparação</em></span></div>
+  <div class="etapa-tr"><span class="prep">FE-T11 &middot; Projeto Integrador — Parte 2: Física Aplicada na Mineração<em>em preparação</em></span></div>
+</aside>
+<script>
+(function () {
+  [].slice.call(document.querySelectorAll('.etapa-tr a[href^="#"]')).forEach(function (a) {
+    a.addEventListener('click', function () {
+      var d = document.getElementById(a.getAttribute('href').slice(1));
+      if (d && d.tagName === 'DETAILS') { d.open = true; }
+      var p = a.closest('.aba-painel'); if (p) { p.classList.remove('open'); }
+    });
+  });
+})();
+</script>
+
+<button class="aba-toggle" id="abaDocumentosT">Documentos</button>
+<aside class="aba-painel" id="abaDocumentos">
+  <h3>Documentos</h3>
+  <p>Primeiro os documentos do curso, depois os desta disciplina. Cada documento tem página para ler no celular e PDF. A legislação abre na página oficial do IFMG.</p>
+  <a class="aba-btn" href="../../documentos/ppc/">Projeto Pedagógico do Curso (PPC) · guia + PDF integral</a>
+  <a class="aba-btn" href="../../documentos/matriz/">Matriz Curricular · guia + PDF</a>
+  <a class="aba-btn" href="../../documentos/regulamento/">Regulamento de Ensino · resumo + PDF oficial</a>
+  <a class="aba-btn" href="https://ouropreto.ifmg.edu.br/ouropreto/ensino/legislacao-e-normas-de-ensino" target="_blank" rel="noopener">Legislação e Normas de Ensino · página oficial do IFMG</a>
+  <a class="aba-btn" href="../../documentos/ementa/">Ementa · em vigor (PPC) e proposta</a>
+  <a class="aba-btn" href="../../documentos/plano/">Plano de Ensino 2026 · objetivos, método e avaliação</a>
+  <a class="aba-btn" href="../../documentos/trilhas/">Etapas e Trilhas · as 3 Etapas e as 15 trilhas</a>
+  <a class="aba-btn" href="../../documentos/calendario/">Calendário 2026 · os encontros de laboratório</a>
+  <a class="aba-btn" href="../../documentos/musica/">Matriz de Música · as playlists de cada trilha</a>
+  <p class="aba-nota">A proposta de nova ementa e o Plano de Ensino estão em análise pela Coordenadoria da Área de Física (CODAFIS) e, em seguida, pela Coordenadoria da Área de Mineração (CODAMIN); até a aprovação, vale a ementa em vigor.</p>
+</aside>
+
+<button class="aba-toggle" id="abaCreditosT">Créditos</button>
+<aside class="aba-painel" id="abaCreditos">
+  <h3>Créditos</h3>
+  <p class="aba-cargo">Reitor</p>
+  <p class="aba-nome">Rafael Bastos Teixeira</p>
+  <p class="aba-cargo">Pró-Reitor de Ensino</p>
+  <p class="aba-nome">Mário Luiz Viana Alvarenga</p>
+  <p class="aba-cargo">Diretor-Geral do Campus Ouro Preto</p>
+  <p class="aba-nome">Reginato Fernandes dos Santos</p>
+  <p class="aba-cargo">Diretora de Ensino</p>
+  <p class="aba-nome">Talita Valadares</p>
+  <p class="aba-cargo">Coordenador do Curso Técnico em Mineração Integrado ao Ensino Médio</p>
+  <p class="aba-nome">Salatiel Assis Resende</p>
+  <p class="aba-cargo">Coordenador da Área de Física (CODAFIS)</p>
+  <p class="aba-nome">Lázaro Souza Lima</p>
+  <p class="aba-cargo">Autor da Trilha</p>
+  <p class="aba-nome">Julio Azevedo — Professor do Ensino Técnico e Tecnológico do Instituto Federal de Minas Gerais (IFMG), atuando na Área de Física do campus Ouro Preto desde 1985. Criador do Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) em 2016. Ex-aluno do Curso de Engenharia de Minas e do Curso de Física, ambos da Universidade Federal de Ouro Preto (UFOP).</p>
+  <p class="aba-cargo">Colaborador</p>
+  <p class="aba-nome">Felipe Beato — Professor, pesquisador, colaborador do Núcleo de Inovação e Desenvolvimento de Experimentos Científicos do IFMG campus Ouro Preto. Licenciado em Física, Mestre em Física dos Materiais.</p>
+  <p class="aba-cargo">Edição</p>
+  <p class="aba-nome">1.ª edição — Ouro Preto, 2026</p>
+  <a class="aba-btn" href="../../agradecimentos/">Agradecimentos · Física e Poesia</a>
+</aside>
+<!-- ABAS:FIM -->
+<!-- OA-NAV:FIM -->
 
 <header class="header">
   <div class="header-inner">
@@ -1022,57 +1457,98 @@ document.querySelectorAll('.pos-btn').forEach((b, i) => {
 });
 </script>
 
-<!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
-<style>
-.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
-.aba-site-toggle:hover { color: #E07B39; }
-.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
-.aba-site-painel.open { transform: translateX(0); }
-.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #E07B39; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
-.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
-.aba-site-painel a.aba-site-btn:hover { border-color: #E07B39; color: #E07B39; }
-/* TT: abre espaco no topo do trilho e oculta a aba Figuras (decisao 2026-08-08) */
-.musica-toggle { top: 128px !important; }
-.ineditismo-toggle { top: 210px !important; }
-.toc-toggle { top: 330px !important; }
-.creditos-toggle { top: 418px !important; }
-.figuras-toggle, .figuras-sidebar { display: none !important; }
-/* Celular: a aba fica sobre o conteudo, porque em tela estreita o texto ocupa
-   a largura toda e o trilho e `position: fixed` na borda esquerda. Abrir uma
-   faixa no body empurra TUDO para a direita — vale para a aba Site e para o
-   trilho do TT (Musica/Ineditismo/Sumario/Creditos), todos em left: 0.
-   Com `box-sizing: border-box` (padrao nos OAs) nao cria rolagem lateral. */
-@media (max-width: 600px) {
-  body { padding-left: 30px; }
-  .aba-site-toggle { font-size: .6rem; padding: 6px 6px; }
-  .aba-site-painel { width: 86vw; }
-}
-@media print { .aba-site-toggle, .aba-site-painel { display: none !important; } }
-</style>
-<button class="aba-site-toggle" id="abaSiteToggle">Site</button>
-<aside class="aba-site-painel" id="abaSitePainel">
-  <h3>Site</h3>
-  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fe1-oa/#t0a">Ver todos os OAs da trilha</a>
-  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fe1-oa/">Início do site</a>
-  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/">Disciplina irmã: FC1 — Física Conceitual 1</a>
-</aside>
-<script>
-(function () {
-  var t = document.getElementById('abaSiteToggle');
-  var p = document.getElementById('abaSitePainel');
-  var outras = '.metodo-sidebar,.musica-sidebar,.ineditismo-sidebar,.toc-sidebar,.projeto-sidebar,.creditos-sidebar,.figuras-sidebar';
-  t.addEventListener('click', function () {
-    p.classList.toggle('open');
-    document.querySelectorAll(outras).forEach(function (s) { s.classList.remove('open'); });
-  });
-  document.addEventListener('click', function (e) {
-    if (!p.contains(e.target) && e.target !== t) { p.classList.remove('open'); }
-  });
-})();
-</script>
 <!-- CONTADOR:INICIO -->
 <script src="../../contador-config.js"></script>
 <script src="../../acessos.js"></script>
 <!-- CONTADOR:FIM -->
+<!-- OA-NAV-JS:INICIO -->
+<!-- ABAS-JS:INICIO -->
+<script>
+/* Abas laterais: uma aberta por vez; com a aba aberta, UM clique em qualquer
+   regiao fecha (celular e PC) — dentro do painel so link e botao agem; fora
+   dele o clique so fecha, nao aciona o que estiver embaixo. */
+(function () {
+  var pares = [['abaSiteT', 'abaSite'],
+               ['abaMetodoT', 'abaMetodo'],
+               ['abaMusicaT', 'abaMusica'],
+               ['abaEtapa1T', 'abaEtapa1'],
+               ['abaEtapa2T', 'abaEtapa2'],
+               ['abaEtapa3T', 'abaEtapa3'],
+               ['abaDocumentosT', 'abaDocumentos'],
+               ['abaCreditosT', 'abaCreditos']];
+  /* Espacamento UNIFORME entre as linguetas: o rotulo e vertical e a altura
+     real varia com a fonte do navegador — medir e empilhar com folga fixa
+     garante o que a estimativa em CSS (12px por letra) so aproximava. */
+  var y = 56;
+  pares.forEach(function (p) {
+    var t = document.getElementById(p[0]);
+    t.style.top = y + 'px';
+    y += t.offsetHeight + 14;
+  });
+  var abas = pares.map(function (p) {
+    return [document.getElementById(p[0]), document.getElementById(p[1])];
+  });
+  abas.forEach(function (par) {
+    par[0].addEventListener('click', function () {
+      abas.forEach(function (outro) {
+        if (outro[1] === par[1]) { outro[1].classList.toggle('open'); }
+        else { outro[1].classList.remove('open'); }
+      });
+    });
+  });
+  function aberta() {
+    for (var i = 0; i < abas.length; i++) { if (abas[i][1].classList.contains('open')) { return abas[i]; } }
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    var par = aberta();
+    if (!par) { return; }
+    var t = e.target;
+    for (var i = 0; i < abas.length; i++) {
+      if (abas[i][0].contains(t)) { return; }            /* lingueta: troca ou fecha no proprio botao */
+    }
+    if (par[1].contains(t)) {
+      if (t.closest('a, button, input, select, textarea, audio, video, summary, label')) { return; }
+      var sel = window.getSelection && String(window.getSelection());
+      if (sel) { return; }                               /* arrastou para selecionar texto: nao fecha */
+    } else {
+      e.preventDefault();                                /* fora do painel: so fecha */
+      e.stopPropagation();
+    }
+    par[1].classList.remove('open');
+  }, true);
+
+  /* Um link de fora pode pedir uma aba: .../#abaDocumentos ja chega com ela
+     aberta. Sem hash, nada muda. */
+  function porHash() {
+    var id = (location.hash || '').replace(/^#/, '').replace(/T$/, '');
+    if (!id) { return; }
+    var achou = false;
+    abas.forEach(function (par) {
+      if (par[1].id === id) { achou = true; }
+    });
+    if (!achou) { return; }
+    abas.forEach(function (par) {
+      par[1].classList.toggle('open', par[1].id === id);
+    });
+  }
+  window.addEventListener('hashchange', porHash);
+  porHash();
+})();
+</script>
+<!-- ABAS-JS:FIM -->
+<script>
+(function () {
+  var b = document.getElementById('fe1AbasBtn');
+  if (!b) { return; }
+  b.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var on = document.body.classList.toggle('fe1-abas-on');
+    b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on) { document.querySelectorAll('.aba-painel.open').forEach(function (p) { p.classList.remove('open'); }); }
+  });
+})();
+</script>
+<!-- OA-NAV-JS:FIM -->
 </body>
 </html>
