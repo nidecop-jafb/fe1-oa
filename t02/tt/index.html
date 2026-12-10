@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FE-T02 &middot; Est&aacute;tica do Ponto Material — Texto Tem&aacute;tico</title>
+<style>
+:root {
+  /* Paleta FE — _identidade/paleta-fe.md
+     laranja-EPI (primario) + azul-aco (acento) */
+  --epi: #E07B39;
+  --epi-claro: #EE9A63;
+  --epi-bg: oklch(0.28 0.06 55);
+  --aco: #7FB2D6;
+  --aco-claro: #A7CCE6;
+  --aco-bg: oklch(0.28 0.05 240);
+  --verde: oklch(0.7 0.15 150);
+  --verde-claro: oklch(0.25 0.04 150);
+  --erro: oklch(0.6 0.22 25);
+  --erro-claro: oklch(0.22 0.05 25);
+  --cinza: oklch(0.62 0.01 260);
+  --cinza-claro: oklch(0.18 0.01 260);
+  --cinza-borda: oklch(0.40 0.01 260);
+  --texto: oklch(0.93 0 0);
+  --branco: oklch(0.96 0 0);
+  --superficie: oklch(0.22 0.01 260);
+  --input-bg: oklch(0.18 0.01 260);
+  --hover-bg: oklch(0.25 0.01 260);
+  --fundo: oklch(0.13 0.01 260);
+  --painel: oklch(0.16 0.01 260);
+  --r: 0px;
+  --r-sm: 0px;
+  --font: 'Courier New', Courier, monospace;
+  --mono: 'Courier New', 'Cascadia Code', 'Consolas', monospace;
+  --serif: 'Georgia', 'Cambria', 'Times New Roman', serif;
+  /* nomes herdados dos OAs de 2026-07 — apontam para a paleta FE */
+  --azul: var(--epi);
+  --azul-claro: var(--epi-claro);
+  --azul-bg: var(--epi-bg);
+  --ouro: var(--aco);
+  --ouro-claro: var(--aco-bg);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: oklch(0.12 0.02 260); color: var(--texto); line-height: 1.8; min-height: 100vh; padding-bottom: 80px; }
+
+.progress-top { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 100; background: oklch(0.2 0.02 260); }
+.progress-top .bar { height: 100%; background: var(--ouro); width: 0%; transition: width .1s; }
+
+.capa { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; background: linear-gradient(180deg, oklch(0.14 0.03 45) 0%, oklch(0.12 0.02 260) 100%); }
+.capa-disciplina { font-size: 2.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--azul); margin-bottom: 6px; }
+.capa-curso { font-size: 1.15rem; letter-spacing: 1.5px; color: var(--cinza); margin-bottom: 24px; max-width: 680px; margin-left: auto; margin-right: auto; }
+.capa-img { max-width: 100%; margin: 0 auto 28px; border: 1px solid var(--cinza-borda); }
+.capa-img img { max-width: 100%; height: auto; display: block; }
+.capa-trilha { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--ouro); margin-bottom: 8px; }
+.capa-titulo { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; font-style: italic; line-height: 1.25; color: var(--branco); margin-bottom: 28px; max-width: 540px; }
+.capa-autores { font-size: 1rem; color: var(--cinza); }
+.capa-autores strong { color: var(--texto); }
+.capa-inst { font-size: .8rem; color: var(--cinza-borda); margin-top: 20px; letter-spacing: .5px; line-height: 1.5; max-width: 720px; margin-left: auto; margin-right: auto; }
+.capa-scroll { margin-top: 40px; font-size: .75rem; color: var(--cinza-borda); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+
+.audio-hint { max-width: 720px; margin: -40px auto 40px; padding: 6px 0; text-align: center; font-size: .88rem; line-height: 1.5; color: var(--cinza); cursor: pointer; }
+.audio-hint strong { color: var(--ouro); }
+.audio-hint:hover { color: var(--texto); }
+
+.conteudo { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+.epigrafe { padding: 40px 0; text-align: center; border-bottom: 1px solid var(--cinza-borda); margin-bottom: 40px; }
+.epigrafe blockquote { font-family: var(--serif); font-style: italic; font-size: 1.4rem; line-height: 1.7; color: oklch(0.78 0 0); max-width: 520px; margin: 0 auto; }
+.epigrafe .autor { font-size: .9rem; color: var(--ouro); margin-top: 12px; font-style: normal; }
+.epigrafe .nota { font-size: .8rem; color: var(--cinza); margin-top: 8px; max-width: 480px; margin-left: auto; margin-right: auto; font-style: normal; }
+
+.ato { margin-bottom: 48px; }
+.ato-titulo { font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--azul); padding: 16px 0; border-top: 2px solid var(--azul-bg); margin-bottom: 24px; }
+.ato-subtitulo { font-family: var(--serif); font-size: 1.8rem; font-weight: 400; font-style: italic; color: var(--branco); margin-bottom: 20px; }
+
+.topico { margin-bottom: 36px; }
+.topico-titulo { font-size: 1.5rem; font-weight: 700; color: var(--ouro); margin-bottom: 16px; padding-bottom: 6px; border-bottom: 1px solid var(--ouro-claro); }
+
+p { font-size: var(--fs-base); line-height: 1.85; margin-bottom: 16px; color: oklch(0.85 0 0); }
+p .termo { color: var(--ouro); font-weight: 600; }
+p .citacao { font-style: italic; color: var(--azul-claro); }
+
+.eixo { margin-bottom: 14px; padding-left: 14px; border-left: 2px solid var(--cinza-borda); }
+.eixo-label { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.eixo-tecnico .eixo-label { color: var(--azul); }
+.eixo-historico .eixo-label { color: var(--ouro); }
+.eixo-cotidiano .eixo-label { color: var(--verde); }
+.eixo p { font-size: 1.1rem; margin-bottom: 8px; }
+
+.definicao { background: var(--superficie); padding: 16px 20px; margin: 16px 0; border-left: 3px solid var(--ouro); }
+.definicao p { font-size: 1.2rem; margin-bottom: 6px; }
+.definicao .def-termo { color: var(--ouro); font-weight: 700; text-transform: uppercase; font-size: 1.05rem; }
+
+.destaque { background: oklch(0.16 0.04 45); padding: 14px 20px; margin: 16px 0; font-size: 1.1rem; font-style: italic; color: var(--azul-claro); border-left: 3px solid var(--azul); }
+
+.quadro { background: var(--superficie); padding: 14px 16px; margin: 16px 0; overflow-x: auto; }
+.quadro table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.quadro th { padding: 8px 10px; text-align: left; font-weight: 600; color: var(--ouro); border-bottom: 1px solid var(--cinza-borda); font-size: 1rem; text-transform: uppercase; }
+.quadro td { padding: 8px 10px; border-bottom: 1px solid oklch(0.22 0.02 260); color: oklch(0.82 0 0); }
+
+.equacao { background: oklch(0.16 0.02 260); padding: 16px 20px; margin: 16px 0; text-align: center; font-family: var(--serif); font-size: 1.4rem; color: var(--branco); border: 1px solid var(--cinza-borda); }
+
+.c5-passos { background: var(--superficie); padding: 16px 20px; margin: 16px 0; }
+.c5-passos .passo { display: flex; gap: 10px; margin: 6px 0; font-size: 1.1rem; }
+.c5-passos .passo-num { font-family: var(--mono); font-weight: 700; color: var(--azul); min-width: 24px; }
+.c5-passos .passo-texto { color: oklch(0.82 0 0); }
+
+.explore { background: oklch(0.16 0.03 150); padding: 18px 22px; margin: 20px 0; border: 1px solid oklch(0.28 0.06 150); }
+.explore-titulo { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--verde); margin-bottom: 8px; }
+.explore p { font-size: 1.05rem; }
+.explore a { color: var(--verde); }
+
+.fig { margin: 28px 0; text-align: center; }
+.fig img { max-width: 100%; height: auto; border: 1px solid var(--cinza-borda); display: block; margin: 0 auto; }
+.fig-caption { font-size: 1rem; color: var(--cinza); margin-top: 8px; font-style: italic; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+
+.ciencia-arte { padding: 40px 0; border-top: 2px solid var(--ouro-claro); margin-top: 40px; text-align: center; }
+.ciencia-arte .ca-titulo { font-size: 1.4rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--ouro); margin-bottom: 24px; }
+.ciencia-arte blockquote { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: oklch(0.78 0 0); max-width: 480px; margin: 0 auto 12px; }
+.ciencia-arte .ca-autor { font-size: .9rem; color: var(--ouro); }
+.ciencia-arte .ca-obra { font-size: 1.05rem; margin-top: 20px; font-weight: 600; color: var(--branco); }
+.ciencia-arte .ca-desc { font-size: 1.05rem; color: oklch(0.75 0 0); max-width: 520px; margin: 10px auto 0; }
+
+.refs { padding: 32px 0; border-top: 1px solid var(--cinza-borda); margin-top: 32px; }
+.refs-titulo { font-size: .9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--cinza); margin-bottom: 12px; }
+.refs p { font-size: 1rem; color: var(--cinza); margin-bottom: 4px; line-height: 1.6; }
+
+.separador { width: 60px; height: 1px; background: var(--cinza-borda); margin: 32px auto; }
+
+.ineditismo { padding: 32px 0; border-top: 1px solid var(--cinza-borda); margin-top: 32px; }
+.ineditismo p { font-size: 1rem; color: oklch(0.7 0 0); line-height: 1.7; margin-bottom: 12px; }
+
+
+
+/* ==== CHROME PADRAO DO TT DIGITAL (portado do T08-TT-v1-digital.html) ==== */
+[data-theme="light"] {
+  --epi: #AE5314;
+  --epi-claro: #C56A2B;
+  --epi-bg: oklch(0.92 0.04 55);
+  --aco: oklch(0.45 0.10 240);
+  --aco-claro: oklch(0.55 0.08 240);
+  --aco-bg: oklch(0.90 0.03 240);
+  --verde: oklch(0.45 0.15 150);
+  --verde-claro: oklch(0.92 0.03 150);
+  --erro: oklch(0.50 0.22 25);
+  --cinza: oklch(0.50 0.02 260);
+  --cinza-claro: oklch(0.92 0.02 260);
+  --cinza-borda: oklch(0.75 0.02 260);
+  --texto: oklch(0.20 0 0);
+  --branco: oklch(0.20 0 0);
+  --superficie: oklch(0.95 0.01 260);
+  --fundo: oklch(0.98 0.005 260);
+  --painel: oklch(0.96 0.01 260);
+  --input-bg: oklch(0.93 0.01 260);
+  --hover-bg: oklch(0.90 0.01 260);
+}
+[data-theme="light"] .progress-top { background: oklch(0.88 0.02 260); }
+[data-theme="light"] .capa { background: linear-gradient(180deg, oklch(0.93 0.03 55) 0%, var(--fundo) 100%); }
+[data-theme="light"] .audio-hint { background: oklch(0.94 0.03 55); color: oklch(0.30 0 0); }
+[data-theme="light"] p { color: oklch(0.25 0 0); }
+[data-theme="light"] .epigrafe blockquote { color: oklch(0.35 0 0); }
+[data-theme="light"] .destaque { background: oklch(0.94 0.03 55); }
+[data-theme="light"] .quadro td { color: oklch(0.30 0 0); border-bottom-color: oklch(0.88 0.01 260); }
+[data-theme="light"] .equacao { background: oklch(0.95 0.01 260); }
+[data-theme="light"] .c5-passos .passo-texto { color: oklch(0.30 0 0); }
+[data-theme="light"] .explore { background: oklch(0.94 0.03 150); border-color: oklch(0.80 0.05 150); }
+[data-theme="light"] .ciencia-arte blockquote { color: oklch(0.35 0 0); }
+[data-theme="light"] .ciencia-arte .ca-desc { color: oklch(0.35 0 0); }
+[data-theme="light"] .ineditismo p { color: oklch(0.40 0 0); }
+
+/* TOOLBAR (fonte + tema) */
+.toolbar {
+  position: fixed; top: 3px; right: 0; z-index: 999;
+  display: flex; gap: 2px; padding: 6px 10px;
+  background: var(--superficie); border-bottom: 1px solid var(--cinza-borda); border-left: 1px solid var(--cinza-borda);
+}
+.toolbar button {
+  background: none; border: 1px solid var(--cinza-borda); color: var(--cinza);
+  font-family: var(--font); font-size: 0.75rem; padding: 4px 8px; cursor: pointer;
+  border-radius: 0; transition: color 0.15s, border-color 0.15s;
+}
+.toolbar button:hover { color: var(--texto); border-color: var(--texto); }
+.toolbar button.active { color: var(--ouro); border-color: var(--ouro); }
+
+/* CREDITOS */
+.projeto-toggle {
+  position: fixed; top: 427px; left: 0; z-index: 998;
+  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
+  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
+  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
+  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
+  transition: color 0.15s;
+}
+.projeto-toggle:hover { color: var(--ouro); }
+.projeto-sidebar {
+  position: fixed; top: 0; left: 0; z-index: 996;
+  width: 340px; height: 100vh; overflow-y: auto;
+  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
+  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
+  font-family: var(--font); font-size: 0.95rem; line-height: 1.7;
+  color: var(--texto);
+}
+.projeto-sidebar.open { transform: translateX(0); }
+.projeto-sidebar .projeto-titulo {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
+  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
+}
+.projeto-sidebar p { font-size: 0.95rem; color: oklch(0.65 0 0); line-height: 1.7; margin-bottom: 10px; }
+[data-theme="light"] .projeto-sidebar p { color: oklch(0.40 0 0); }
+.projeto-sidebar .projeto-link {
+  display: inline-block; margin-top: 8px; padding: 8px 14px;
+  background: var(--ouro); color: oklch(0.12 0 0); font-weight: 700;
+  font-size: 0.8rem; text-decoration: none; letter-spacing: 0.5px;
+}
+.projeto-sidebar .projeto-link:hover { opacity: 0.85; }
+.projeto-sidebar .projeto-img { display: block; width: 100%; margin: 0 0 14px; border: 1px solid var(--cinza-borda); }
+
+.creditos-toggle {
+  position: fixed; top: 521px; left: 0; z-index: 998;
+  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
+  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
+  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
+  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
+  transition: color 0.15s;
+}
+.creditos-toggle:hover { color: var(--ouro); }
+.creditos-sidebar {
+  position: fixed; top: 0; left: 0; z-index: 996;
+  width: 340px; height: 100vh; overflow-y: auto;
+  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
+  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
+  font-family: var(--font); font-size: 0.85rem; line-height: 1.7;
+  color: var(--texto);
+}
+.creditos-sidebar.open { transform: translateX(0); }
+.creditos-sidebar p { font-family: var(--font); font-size: 0.85rem; color: var(--texto); line-height: 1.6; margin-bottom: 4px; }
+.creditos-titulo {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
+  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
+}
+.creditos-instituicao { font-weight: 700; font-size: 0.9rem; color: var(--branco); margin-bottom: 12px; }
+.creditos-cargo { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--cinza); margin-top: 10px; margin-bottom: 2px; }
+.creditos-nome { margin-bottom: 0; }
+/* Padrao das abas (decisao do autor 2026-09-02): titulo na cor PRIMARIA
+   (laranja-EPI); cargos na secundaria (aco). */
+.creditos-sidebar .creditos-titulo { color: var(--epi); }
+.creditos-sidebar .creditos-cargo { color: var(--aco); text-transform: none; }
+
+/* MUSICA */
+.metodo-toggle {
+  position: fixed; top: 132px; left: 0; z-index: 998;
+  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
+  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
+  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
+  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
+  transition: color 0.15s;
+}
+.metodo-toggle:hover { color: var(--ouro); }
+.metodo-sidebar {
+  position: fixed; top: 0; left: 0; z-index: 996;
+  width: 340px; height: 100vh; overflow-y: auto;
+  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
+  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
+  font-family: var(--font); font-size: 0.9rem; line-height: 1.6;
+  color: var(--texto);
+}
+.metodo-sidebar.open { transform: translateX(0); }
+.metodo-sidebar .metodo-titulo {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--ouro); margin-bottom: 12px;
+  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
+}
+.metodo-sidebar .metodo-parada { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--azul); margin: 16px 0 4px; }
+.metodo-sidebar .metodo-quando { font-size: 0.78rem; font-style: italic; color: var(--cinza); margin-bottom: 8px; }
+.metodo-sidebar ol { margin: 0 0 8px 20px; padding: 0; }
+.metodo-sidebar ol li { margin-bottom: 6px; font-size: 0.85rem; }
+.metodo-sidebar .metodo-tag { display: block; font-size: 0.72rem; color: var(--cinza); }
+.metodo-sidebar .metodo-apoio { font-size: 0.8rem; color: var(--cinza); margin-bottom: 4px; }
+.metodo-sidebar .metodo-regra { margin-top: 16px; padding: 10px 12px; border-left: 3px solid var(--azul); background: var(--azul-bg); font-size: 0.82rem; line-height: 1.6; }
+.metodo-sidebar .metodo-regra strong { color: var(--azul-claro); }
+
+.musica-toggle {
+  position: fixed; top: 226px; left: 0; z-index: 998;
+  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
+  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
+  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
+  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
+  transition: color 0.15s;
+}
+.musica-toggle:hover { color: var(--ouro); }
+.musica-sidebar {
+  position: fixed; top: 0; left: 0; z-index: 996;
+  width: 340px; height: 100vh; overflow-y: auto;
+  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
+  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
+  font-family: var(--font); font-size: 0.95rem; line-height: 1.7;
+  color: var(--texto);
+}
+.musica-sidebar.open { transform: translateX(0); }
+.musica-sidebar .musica-titulo {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
+  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
+}
+.musica-sidebar .musica-ref { font-style: italic; color: var(--cinza); margin-bottom: 16px; display: block; }
+.musica-sidebar .musica-tags { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.musica-sidebar .musica-tag { background: var(--ouro); color: oklch(0.12 0 0); font-weight: 700; font-size: 0.75rem; padding: 4px 10px; text-transform: uppercase; letter-spacing: 1px; }
+.musica-sidebar .musica-album { font-weight: 700; color: var(--branco); margin-bottom: 8px; }
+.musica-sidebar .musica-detail { color: var(--cinza); font-size: 0.85rem; margin-bottom: 16px; }
+.musica-sidebar .musica-link {
+  display: inline-block; padding: 8px 16px; background: var(--erro);
+  color: oklch(0.98 0 0); font-weight: 700; font-size: 0.8rem;
+  text-decoration: none; letter-spacing: 0.5px; transition: opacity 0.15s;
+}
+.musica-sidebar .musica-link:hover { opacity: 0.85; }
+/* Padrao das abas (decisao do autor 2026-09-02): titulo do painel e nomes de
+   artista na cor PRIMARIA (laranja-EPI); secoes e chips seguem no aco. */
+.musica-sidebar > .musica-titulo:first-child { color: var(--epi); }
+.musica-sidebar .musica-album { color: var(--epi); }
+.musica-sidebar .musica-detail strong, .musica-sidebar .musica-detail b { color: var(--epi); }
+
+/* INEDITISMO */
+.ineditismo-toggle {
+  position: fixed; top: 316px; left: 0; z-index: 998;
+  background: var(--superficie); border: 1px solid var(--cinza-borda); border-left: none;
+  color: var(--cinza); font-size: 0.7rem; padding: 8px 10px; cursor: pointer;
+  font-family: var(--font); writing-mode: vertical-rl; text-orientation: mixed;
+  letter-spacing: 1px; text-transform: uppercase; border-radius: 0;
+  transition: color 0.15s;
+}
+.ineditismo-toggle:hover { color: var(--ouro); }
+.ineditismo-sidebar {
+  position: fixed; top: 0; left: 0; z-index: 996;
+  width: 340px; height: 100vh; overflow-y: auto;
+  background: var(--superficie); border-right: 1px solid var(--cinza-borda);
+  padding: 24px 20px 24px 40px; transform: translateX(-100%); transition: transform 0.25s;
+  font-family: var(--font); font-size: 0.95rem; line-height: 1.7;
+  color: var(--texto);
+}
+.ineditismo-sidebar.open { transform: translateX(0); }
+.ineditismo-sidebar .ineditismo-titulo {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--ouro); margin-bottom: 16px;
+  border-bottom: 1px solid var(--cinza-borda); padding-bottom: 8px;
+}
+.ineditismo-sidebar p { font-size: 0.95rem; color: oklch(0.65 0 0); line-height: 1.7; margin-bottom: 10px; }
+[data-theme="light"] .ineditismo-sidebar p { color: oklch(0.40 0 0); }
+
+@media (max-width: 600px) {
+  .capa-disciplina { font-size: 1.2rem; }
+  .capa-curso { font-size: .85rem; }
+  .capa-trilha { font-size: .95rem; }
+  .capa-titulo { font-size: 2rem; }
+  .capa-img { max-width: 280px; margin: 0 auto; }
+  .conteudo { padding: 0 14px 0 46px; }
+  .audio-hint { margin-left: 32px; }
+  .metodo-toggle, .musica-toggle, .ineditismo-toggle, .projeto-toggle, .creditos-toggle { font-size: 0.6rem; padding: 6px 6px; }
+  .metodo-sidebar, .musica-sidebar, .ineditismo-sidebar, .projeto-sidebar, .creditos-sidebar { width: 82vw; }
+  .toolbar { padding: 4px 8px; }
+}
+@media print {
+  body { background: white !important; color: #1A1A1A !important; padding-bottom: 0 !important; }
+  .progress-top, .capa-scroll, .audio-hint, .toolbar,
+  .metodo-toggle, .metodo-sidebar, .musica-toggle, .musica-sidebar,
+  .ineditismo-toggle, .ineditismo-sidebar, .projeto-toggle, .projeto-sidebar,
+  .creditos-toggle, .creditos-sidebar { display: none !important; }
+  .capa { min-height: auto !important; background: none !important; padding: 30px 20px !important; }
+  .ato-titulo { border-top-color: #CCC !important; color: #1F3864 !important; }
+  .topico-titulo { color: #8B6914 !important; border-bottom-color: #DDD !important; }
+  p { color: #333 !important; }
+  .definicao { background: #F5F5F5 !important; border-left-color: #8B6914 !important; }
+  .eixo { border-left-color: #CCC !important; }
+}
+
+  input, button, select, textarea { font-family: inherit; }
+  /* ==== PADRAO FE — aplicado por padronizar_oa_fe.py ==== */
+body { background: var(--fundo); color: var(--texto); line-height: 1.6; }
+.container { max-width: 800px; margin: 0 auto; padding: 24px 16px 80px; }
+/* HEADER */
+.header { background: var(--painel); border-top: 3px solid var(--epi); padding: 14px 20px; margin-bottom: 20px; }
+.header-inner { max-width: 800px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.header .marca { width: 52px; height: 52px; flex-shrink: 0; }
+.header h1 { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em; flex: 1 1 240px; }
+.header h1 .trilha-code { color: var(--epi); }
+.badge {
+  display: inline-block;
+  background: var(--epi); color: oklch(0.13 0.01 260);
+  padding: 4px 12px; border-radius: var(--r-sm);
+  font-size: 0.68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+}
+.header-sub {
+  max-width: 800px; margin: 6px auto 0;
+  font-size: 0.88rem;
+  color: var(--cinza);
+}
+
+/* PIAZZI BAR */
+.piazzi-bar { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; background:var(--painel); border:1px solid var(--cinza-borda); padding:10px 16px; margin-bottom:16px; font-size:.78rem; }
+.piazzi-bar .piazzi-ref { color:var(--cinza); }
+.piazzi-bar .piazzi-tag { display:inline-block; border:1px solid var(--epi); color:var(--epi); padding:2px 10px; font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.piazzi-bar .piazzi-text { color:var(--texto); font-style:italic; font-size:.74rem; }
+.piazzi-bar .piazzi-yt { display:inline-flex; align-items:center; gap:5px; background:var(--erro); color:var(--branco); padding:4px 12px; font-size:.72rem; font-weight:700; text-decoration:none; cursor:pointer; }
+.piazzi-bar .piazzi-yt::before { content:'\25B6'; font-size:.6rem; }
+
+/* INTRO */
+.intro-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  background: var(--superficie);
+  border: 1px solid var(--cinza-borda);
+  border-left: 4px solid var(--aco);
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--texto);
+}
+.intro-box .vagoneta { width: 84px; height: auto; flex-shrink: 0; display: block; margin-top: 2px; }
+.intro-box strong { color: var(--epi); }
+
+/* ENCERRAMENTO */
+.encerramento { max-width:800px; margin:30px auto 10px; padding:20px 16px; border-top:2px solid var(--epi); text-align:center; }
+.encerramento .fecho-frase { font-family:var(--serif); font-size:1.02rem; line-height:1.5; }
+.encerramento .fecho-acao { color:var(--epi); font-size:.95rem; text-transform:uppercase; font-weight:700; margin-top:10px; line-height:1.5; }
+.encerramento .fecho-links { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:14px; }
+.encerramento .fecho-btn { display:inline-flex; align-items:center; gap:7px; padding:10px 18px; min-height:44px; background:var(--epi); color:oklch(0.13 0.01 260); font-family:var(--mono); font-size:.8rem; font-weight:700; text-decoration:none; letter-spacing:.03em; }
+.encerramento .fecho-btn::before { content:'\25B6'; font-size:.62rem; }
+.encerramento .fecho-btn:hover { background:var(--epi-claro); }
+.encerramento .fecho-btn.secundario { background:transparent; color:var(--aco); border:1px solid var(--aco); }
+.encerramento .fecho-btn.secundario::before { content:'\2630'; font-size:.72rem; }
+.encerramento .fecho-btn.secundario:hover { background:var(--aco-bg); }
+.encerramento .fecho-inst { color:var(--cinza); font-size:.85rem; margin-top:16px; line-height:1.5; }
+.footer-line { text-align:center; font-size:.85rem; color:var(--cinza); padding:16px 12px; line-height:1.5; }
+.header .badge { background: var(--epi); color: oklch(0.13 0.01 260); padding: 4px 12px; border-radius: var(--r-sm); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+.header .header-inner h1 { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em; flex: 1 1 240px; }
+.header .header-inner h1 .trilha-code { color: var(--epi); }
+
+.capa-marca { margin-bottom: 18px; }
+.capa-marca .marca { width: 92px; height: 92px; }
+
+/* celular sem rolagem lateral (feedback_tabela_celular_sem_rolagem) */
+@media (max-width: 560px) {
+  .quadro { overflow-x: visible; padding: 12px 10px; }
+  .quadro table { table-layout: fixed; width: 100%; }
+  .quadro th, .quadro td { padding: 6px 4px; font-size: .88rem; overflow-wrap: anywhere; word-break: break-word; }
+}
+.fecho-marcas { display: flex; width: fit-content; gap: 14px; align-items: center; margin: 0 auto 10px; }
+.fecho-marcas svg { width: 30px; height: 30px; display: block; }
+.fecho-marcas a, .fa-marcas a { display: flex; }
+.desp-inst > .fecho-marcas { display: inline-flex; vertical-align: middle; gap: 8px; margin: 0 10px 0 0; }
+.desp-inst > .fecho-marcas svg { width: 26px; height: 26px; }
+.desp-inst.desp-inst:has(> .fecho-marcas) { letter-spacing: 0; }
+</style>
+<!-- CELULAR:INICIO --><style>
+@media (max-width: 560px) {
+  table { table-layout: fixed; width: 100% !important; max-width: 100%; min-width: 0 !important; }
+  table col { width: auto !important; }
+  th, td { overflow-wrap: anywhere; hyphens: auto; min-width: 0 !important; white-space: normal;
+           padding-left: 5px; padding-right: 5px; }
+  .tabela-rolagem, .quadro { overflow-x: visible; }
+  p, li, a, span, dd, dt, h1, h2, h3, h4, figcaption, blockquote { overflow-wrap: anywhere; }
+  .fase, .fase-oas, .oa-item { flex-wrap: wrap; min-width: 0; }
+  .campo-resultado { flex-wrap: wrap; }
+  .campo-resultado > .rot { flex: 1 1 100%; min-width: 0; }
+}
+</style><!-- CELULAR:FIM -->
+<!-- VISUAL:INICIO --><style id="visual-fe1" data-fe1-tema="fixo">
+@media screen {
+:root { --fe1-sans: 'Segoe UI', Arial, sans-serif; --fe1-mono: 'Courier New', Courier, monospace; }
+/* tema claro dos OAs: o cinza de apoio (--cinza oklch .55 invertido) ficava em 4,0:1 no fundo claro
+   (piloto de 2026-11-27); o mesmo valor da FC1. A folha leva data-fe1-tema="fixo" para o motor do tema
+   claro nao inverter este valor. */
+html[data-tema="claro"]:root { --cinza: oklch(0.45 0.02 260); }
+body, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *)) { font-family: var(--fe1-sans) !important; }
+body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *))::before, body *:not(:is(svg, svg *, canvas, math, math *, .katex, .katex *, .MathJax, .MathJax *))::after { font-family: var(--fe1-sans) !important; }
+body :is(code, pre, kbd, samp, input[type="number"], .fe1-num, .badge, .selo:not(.selo-nota):not(.selo-prazo), .contador, .contador *, #seloAcessos, .q-num, .figura-num, .fe1-acessos-num) { font-family: var(--fe1-mono) !important; }
+@media (max-width: 400px) { body .qr { max-width: 100%; box-sizing: border-box; } }
+/* RC/RM no celular sem rolagem lateral (autor, 2026-11-27): o rotulo do cabecalho impresso
+   ("RA dos colegas de bancada...") nao quebrava linha e a linha de preenchimento "qual IA"
+   tem 90 mm fixos (style inline). So tela e so ate 560 px: a folha impressa fica como esta. */
+@media (max-width: 560px) {
+  body .cab-imp-id .linha-id label { white-space: normal; min-width: 0; }
+  body .cab-imp-id .opts { white-space: normal; flex-wrap: wrap; min-width: 0; }
+  body .cab-imp-topo { flex-wrap: wrap; }
+  body .cab-imp-dir { min-width: 0; overflow-wrap: anywhere; }
+  body .branco { max-width: 100%; }
+  body .branco[style*="min-width:90mm"] { min-width: 0 !important; display: block; width: 100%; }
+}
+/* Celular estreito, 320 px (autor, 2026-11-27): a imagem do QR (_qr/) tem 300 px fixos, a grade dos
+   Cartoes Didaticos tem coluna minima de 280 px e o titulo de Ato do TT (letter-spacing 3 px) nao
+   quebrava. So tela. */
+@media (max-width: 400px) {
+  body .qr img { max-width: 100%; height: auto; }
+  body .cartoes-container { grid-template-columns: minmax(0, 1fr) !important; }
+  body .cartoes-container > * { min-width: 0; max-width: 100%; }
+  body .ato-titulo { overflow-wrap: anywhere; letter-spacing: 1px; }
+}
+
+body :is(p, li, dd, blockquote):not(:is(header, footer, nav, aside, table, figcaption, .fe1-topo, .fe1-menu, .fe1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *):not(:is(header, footer, nav, aside, table, figcaption, .fe1-topo, .fe1-menu, .fe1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary)) {
+  font-size: 1.0625rem; line-height: 1.6; }
+body p:not(:is(header, footer, nav, aside, table, figcaption, .fe1-topo, .fe1-menu, .fe1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { max-width: 72ch; }
+body .fe1-corrido { font-size: 1.0625rem !important; line-height: 1.6 !important; }
+body :is(h1, h2, h3):not(:is(header, footer, nav, aside, table, figcaption, .fe1-topo, .fe1-menu, .fe1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { letter-spacing: normal; line-height: 1.25; }
+body h2:not(:is(header, footer, nav, aside, table, figcaption, .fe1-topo, .fe1-menu, .fe1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="card"], [class*="cartao"], [class*="piazzi"], [class*="header"], .fase, .selos, .badge, button, label, summary) *) { font-weight: 700; }
+}
+</style><script>
+(function () {
+  var RE = /^[\s(±+\-−–]*\d[\d\s.,]*(\s*[±]\s*[\d.,]+)?\s*[)]?\s*([a-zA-Zµμ°%²³·\/]{1,8}\)?)?\s*$/;
+  var NAO = 'header, footer, nav, aside, figcaption, small, svg, table, .fe1-topo, .fe1-menu, .fe1-estilo, [class*="aba"], [class*="rodape"], [class*="footer"], [class*="legenda"], [class*="card"], [class*="cartao"], [class*="header"], [class*="piazzi"], [class*="selo"], .badge, button, label, summary';
+  function marcar() {
+    var cs = document.querySelectorAll('td, th'), i, e, n, t;
+    for (i = 0; i < cs.length; i++) {
+      t = cs[i].textContent;
+      if (t && t.length < 40 && RE.test(t)) cs[i].classList.add('fe1-num');
+    }
+    if (!true) return;
+    var raiz = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var todos = document.body.querySelectorAll('div, span, p, li, dd, blockquote');
+    for (i = 0; i < todos.length; i++) {
+      e = todos[i];
+      if (e.closest(NAO)) continue;
+      t = 0;
+      for (n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) t += n.textContent.trim().length;
+      if (t < 60) continue;
+      if (parseFloat(getComputedStyle(e).fontSize) / raiz < 1.06) e.classList.add('fe1-corrido');
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marcar);
+  else marcar();
+})();
+</script><!-- VISUAL:FIM -->
+</head>
+<body data-pagina="t02:tt">
+
+<div class="progress-top"><div class="bar" id="progressBar"></div></div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <button id="btnFontMinus" title="Diminuir fonte">A&minus;</button>
+  <button id="btnFontReset" title="Fonte padrão" class="active">A</button>
+  <button id="btnFontPlus" title="Aumentar fonte">A+</button>
+  <button id="btnTheme" title="Alternar tema claro/escuro">Tema</button>
+</div>
+
+<!-- ABAS LATERAIS · ordem: Site (injetada na publicação) · Método · Música · Ineditismo · Projeto · Créditos -->
+<button class="metodo-toggle" id="metodoToggle">Método</button>
+<aside class="metodo-sidebar" id="metodoSidebar">
+  <div class="metodo-titulo">Método de Estudo &mdash; FE1</div>
+
+  <div class="metodo-parada">Pré-Lab</div>
+  <div class="metodo-quando">fazer em casa, antes da aula de bancada</div>
+  <ol>
+    <li>Ponto de Partida (PP)<span class="metodo-tag">vale nota &middot; antes do Lab &middot; 10 min</span></li>
+    <li>Resumo em Áudio (MD)<span class="metodo-tag">ouvir &middot; 3 a 5 min</span></li>
+    <li>Texto Temático (TT)<span class="metodo-tag">ler &middot; a prática explicada &middot; você está aqui</span></li>
+    <li>Simulações (SM)<span class="metodo-tag">explorar &middot; errar sem risco antes da bancada</span></li>
+    <li>Testinho (TN)<span class="metodo-tag">vale nota &middot; antes do Lab &middot; 10 min</span></li>
+  </ol>
+  <div class="metodo-apoio"><strong>Apoio</strong> (sem número): Cartões Didáticos (CD) &middot; Mapa Conceitual (MC) &middot; Inventário de Equipamento (IE) &middot; Checklist de Segurança (CS)</div>
+
+  <div class="metodo-parada">Lab</div>
+  <div class="metodo-quando">na bancada, com o professor &middot; 100 min</div>
+  <ol>
+    <li>Roteiro de Bancada (RB)<span class="metodo-tag">execução &middot; registrar os dados</span></li>
+    <li>Apresentação do Lab (AP)<span class="metodo-tag">roteiro dos 100 min &middot; rever depois</span></li>
+    <li>Infográficos de Bancada (IG)<span class="metodo-tag">consulta durante a prática</span></li>
+    <li>Provinha (PR)<span class="metodo-tag">vale nota &middot; fechamento do Lab</span></li>
+  </ol>
+
+  <div class="metodo-parada">Pós-Lab</div>
+  <div class="metodo-quando">a partir do mesmo dia da prática</div>
+  <ol>
+    <li>Relatório Mínimo (RM)<span class="metodo-tag">vale nota &middot; no mesmo dia do Lab &middot; 1 página</span></li>
+    <li>Relatório Completo (RC)<span class="metodo-tag">vale nota &middot; até 3 dias após o Lab</span></li>
+  </ol>
+
+  <div class="metodo-regra"><strong>Não pule nenhum objeto de aprendizagem. Se pulou, volte.</strong><br>
+  Cada passo prepara o terreno do seguinte: sem o Ponto de Partida a leitura não encontra pergunta; sem o Pré-Lab a bancada vira receita seguida às cegas; sem o Relatório Mínimo do mesmo dia os dados esfriam antes de virar conclusão.</div>
+</aside>
+
+<button class="musica-toggle" id="musicaToggle">Música</button>
+<aside class="musica-sidebar" id="musicaSidebar">
+  <div class="musica-titulo">Música desta trilha</div>
+  <div class="musica-detail">Por que estudar ouvindo? Miguel Nicolelis responde em <em>O Verdadeiro Criador de Tudo</em>: ciência e arte saem do mesmo lugar — o cérebro humano. E Pierluigi Piazzi, em <em>Aprendendo Inteligência</em>, acrescenta a parte prática: música sem letra não disputa com a leitura as áreas da linguagem. A palavra cantada rouba a palavra lida; a música instrumental sustenta, e some. Daí a regra do projeto: <strong>uma trilha, uma música</strong>.</div>
+  <div class="musica-tags"><span class="musica-tag">Ler</span><span class="musica-tag">Escrever</span><span class="musica-tag">Medir</span></div>
+  <div class="musica-album">&#9733; A desta trilha: playlist 2 &middot; Yamandu Costa</div>
+  <div class="musica-detail">Yamandu improvisa porque conhece a estrutura até o último traste. Improviso não é sorte: é o nome da liberdade de quem estudou. Ouça em repetição enquanto lê.</div>
+  <a class="musica-link" href="https://music.youtube.com/search?q=Yamandu+Costa" target="_blank" rel="noopener">&#9654; YouTube Music</a>
+  <div class="musica-titulo" style="margin-top:20px;">O acervo — as sete playlists</div>
+  <div class="musica-detail"><strong>1 &middot; Baden Powell</strong> — nos Afro-sambas cabem a bossa, o candomblé e a harmonia de câmara. Somar mundos é o ofício de quem estuda Física: a bancada mede, o caderno deduz, a mina explica por que importa.</div>
+  <div class="musica-detail"><strong>2 &middot; Yamandu Costa</strong> — improvisa porque conhece a estrutura até o último traste. Improviso não é sorte: é o nome da liberdade de quem estudou. É a playlist desta trilha.</div>
+  <div class="musica-detail"><strong>3 &middot; Orquestra Ouro Preto</strong> — no ano 2000, numa cidade de igrejas barrocas e de uma escola de minas, o professor Ronaldo R. B. Toffolo e o compositor e bandoneonista argentino Rufo Herrera decidiram que Ouro Preto merecia uma orquestra sua. Deu certo: hoje ela leva a música brasileira ao repertório de concerto — de <em>Ritmos Brasileiros</em> às óperas <em>Auto da Compadecida</em> e <em>Hilda Furacão</em> — e forma jovens músicos na Academia Jovem e no Núcleo de Apoio a Bandas.</div>
+  <div class="musica-detail">É, literalmente, uma casa: dos filhos de Ronaldo, Rodrigo rege a orquestra, Rodolfo é o violino solo e as gêmeas Marina e Mara também estão nos violinos.</div>
+  <div class="musica-detail">E é a casa desta escola. Ronaldo R. B. Toffolo foi aluno, professor e diretor-geral da Escola Técnica Federal de Ouro Preto — a instituição que hoje é o IFMG Campus Ouro Preto — e defende, hoje como então, a audição de música instrumental como hábito saudável. A orquestra da cidade nasceu, em boa parte, dentro de casa. Estudar Física com ela ao fundo é estudar ouvindo a própria escola.</div>
+  <div class="musica-detail"><strong>4 &middot; Filarmônica de Minas Gerais</strong> — noventa músicos, um único referencial de tempo, erro na casa dos milissegundos: ordem de grandeza, sincronia, medida.</div>
+  <div class="musica-detail"><strong>5 &middot; J. S. Bach</strong> — a fuga é a definição de sistema físico: muitas vozes, uma lei só.</div>
+  <div class="musica-detail"><strong>6 &middot; W. A. Mozart</strong> — nada sobra, nada falta. Elegância é saber o que pode ser retirado sem quebrar o todo — no pentagrama e na montagem experimental.</div>
+  <div class="musica-detail"><strong>7 &middot; L. van Beethoven</strong> — de quatro notas, uma sinfonia; de duas ou três letras, uma lei. Muda a escala; a lei, não. E a Nona, composta já na surdez, lembra: o modelo vem antes da medida.</div>
+  <div class="musica-detail" style="margin-top:8px;">Na FE1, as playlists 1 a 4 giram em ciclo pelas trilhas T01-T16; a T0A fica fora do ciclo, com Bach.</div>
+  <div class="musica-titulo" style="margin-top:20px;">Ampliando o acervo — em preparação</div>
+  <div class="musica-detail"><strong>Marco Antônio Araújo</strong> (Belo Horizonte, 1949 — 1986) — primeiro violoncelista contratado da Sinfônica de Minas e, no estúdio, compositor que fez o barroco mineiro, a modinha e a seresta caberem no rock progressivo. Quatro discos autorais entre 1981 e 1985; morreu aos 36 anos, na véspera de receber o prêmio de melhor músico instrumental do país.</div>
+  <div class="musica-detail"><strong>Raphael Rabello</strong> (Petrópolis, 1962 — Rio de Janeiro, 1995) — primeiro registro profissional aos treze anos; discípulo de Dino 7 Cordas e parceiro de Radamés Gnattali, levou o violão de sete cordas do acompanhamento ao centro do palco. Morreu aos 32 anos.</div>
+  <div class="musica-detail">Os dois deixaram obras relevantes e inacabadas — e é exatamente isso que elas ensinam: nenhum experimento termina; toda medida com incerteza é um convite à medida seguinte.</div>
+</aside>
+
+<button class="ineditismo-toggle" id="ineditismoToggle">Ineditismo</button>
+<aside class="ineditismo-sidebar" id="ineditismoSidebar">
+  <div class="ineditismo-titulo">Ineditismo</div>
+  <p>Trilhas de Aprendizagem é uma metodologia que faz parte do esforço do projeto Física Conceitual 1 + Física Experimental 1, aprovados pela Coordenadoria da Área de Física, em inovar na publicação didática da física aplicada aos cursos técnicos ofertados gratuitamente pelo IFMG &mdash; Campus Ouro Preto, fazendo dialogar narrativa, contextualização tripla (técnica, histórico-cultural, cotidiana), metodologia experimental rigorosa e modelagem científica.</p>
+  <p>Até onde a pesquisa dos autores alcançou, este é o primeiro Texto Temático de Física aplicada ao ensino técnico em mineração integrado ao ensino médio estruturado em Trilhas de Aprendizagem publicado no Brasil. Os livros didáticos de física aprovados pelo PNLD abordam a física do ensino médio, mas não há uma linguagem e nem aplicações em contexto de cursos técnicos em mineração.</p>
+</aside>
+
+<button class="projeto-toggle" id="projetoToggle">Projeto</button>
+<aside class="projeto-sidebar" id="projetoSidebar">
+  <div class="projeto-titulo">Projeto</div>
+  <p><strong>Trilhas de Aprendizagem &mdash; Física Experimental 1: Versão Executiva.</strong></p>
+  <p>O projeto pedagógico em 20 páginas, escrito para colegas das Áreas de Mineração, Química, Biologia e Matemática, para a equipe, a coordenação e a direção: as camadas do ecossistema, o Método de Estudo, a Resolução Científica do Problema (RCP) e os limites declarados da proposta.</p>
+  <a class="projeto-link" href="https://nidecop-jafb.github.io/fe1-oa/projeto/" target="_blank" rel="noopener">&#9654; Abrir o Projeto Executivo</a>
+</aside>
+
+<button class="creditos-toggle" id="creditosToggle">Créditos</button>
+<aside class="creditos-sidebar" id="creditosSidebar">
+  <div class="creditos-titulo">Créditos</div>
+  <p class="creditos-cargo">Reitor</p>
+  <p class="creditos-nome">Rafael Bastos Teixeira</p>
+  <p class="creditos-cargo">Pró-Reitor de Ensino</p>
+  <p class="creditos-nome">Mário Luiz Viana Alvarenga</p>
+  <p class="creditos-cargo">Diretor-Geral do Campus Ouro Preto</p>
+  <p class="creditos-nome">Reginato Fernandes dos Santos</p>
+  <p class="creditos-cargo">Diretora de Ensino</p>
+  <p class="creditos-nome">Talita Valadares</p>
+  <p class="creditos-cargo">Coordenador do Curso Técnico em Mineração Integrado ao Ensino Médio</p>
+  <p class="creditos-nome">Salatiel Assis Resende</p>
+  <p class="creditos-cargo">Coordenador da Área de Física (CODAFIS)</p>
+  <p class="creditos-nome">Lázaro Souza Lima</p>
+  <p class="creditos-cargo">Autor da Trilha</p>
+  <p class="creditos-nome">Julio Azevedo &mdash; Professor do Ensino Técnico e Tecnológico do Instituto Federal de Minas Gerais (IFMG), atuando na Área de Física do campus Ouro Preto desde 1985. Criador do Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) em 2016. Ex-aluno do Curso de Engenharia de Minas e do Curso de Física, ambos da Universidade Federal de Ouro Preto (UFOP).</p>
+  <p class="creditos-cargo">Colaborador</p>
+  <p class="creditos-nome">Felipe Beato &mdash; Professor, pesquisador, colaborador do Núcleo de Inovação e Desenvolvimento de Experimentos Científicos do IFMG campus Ouro Preto. Licenciado em Física, Mestre em Física dos Materiais.</p>
+  <p class="creditos-cargo">Edição</p>
+  <p class="creditos-nome">1.ª edição &mdash; Ouro Preto, 2026</p>
+</aside>
+
+
+
+<!-- CAPA -->
+<div class="capa">
+  <div class="capa-marca"><svg class="marca" viewBox="0 0 120 120" role="img" aria-label="Marca da F&iacute;sica Experimental 1">
+        <g fill="none" stroke="#E07B39" stroke-width="3">
+          <ellipse cx="60" cy="52" rx="46" ry="18"/>
+          <ellipse cx="60" cy="52" rx="46" ry="18" transform="rotate(60 60 52)"/>
+          <ellipse cx="60" cy="52" rx="46" ry="18" transform="rotate(120 60 52)"/>
+        </g>
+        <g fill="#E07B39">
+          <circle cx="53" cy="47" r="7"/>
+          <circle cx="67" cy="47" r="7"/>
+          <circle cx="60" cy="58" r="9"/>
+        </g>
+        <g stroke="#7FB2D6" stroke-width="3" stroke-linecap="square">
+          <line x1="26" y1="110" x2="94" y2="110"/>
+          <line x1="30" y1="110" x2="30" y2="104"/>
+          <line x1="40" y1="110" x2="40" y2="104"/>
+          <line x1="50" y1="110" x2="50" y2="104"/>
+          <line x1="60" y1="110" x2="60" y2="98"/>
+          <line x1="70" y1="110" x2="70" y2="104"/>
+          <line x1="80" y1="110" x2="80" y2="104"/>
+          <line x1="90" y1="110" x2="90" y2="104"/>
+        </g>
+      </svg></div>
+  <div class="capa-disciplina">Física Aplicada à Mineração</div>
+  <div class="capa-curso">Física Experimental 1 - Curso Técnico em Mineração Integrado ao Ensino Médio</div>
+  <div class="capa-img"><img src="../_imagens/FE-T02-IT-00-v1.png" alt="Lab de Mecânica vazio ao amanhecer" onerror="this.parentNode.style.display='none'"></div>
+  <div class="capa-trilha">Trilha de Aprendizagem T02</div>
+  <div class="capa-titulo">Estática do Ponto Material</div>
+  <div class="capa-autores"><strong>Júlio Azevedo</strong> &middot; colaboração de <strong>Felipe Beato</strong></div>
+  <div class="capa-inst">IFMG campus Ouro Preto - Coordenadoria da Área de Física (CODAFIS) - Núcleo de Inovação e Desenvolvimento de Experimentos Científicos (NIDEC) &middot; FE1 &middot; T02 &middot; Primeira edição &middot; 2026</div>
+  <div class="capa-scroll">&#x25BC; role para ler</div>
+</div>
+
+<!-- AUDIO HINT (linha-convite: a explicacao completa mora na aba MUSICA) -->
+<div class="audio-hint" id="audioHint" role="button" tabindex="0">&#9834; <em>Leia ouvindo</em> &mdash; clique aqui ou na aba <strong>MÚSICA</strong> e conheça a recomendação de Piazzi.</div>
+
+<div class="conteudo">
+
+<!-- EPIGRAFE -->
+<div class="fig" id="fig-1"><img src="../_imagens/FE-T02-IT-01-v1.png" alt="Fig. 01 — Símbolo da trilha" onerror="this.style.display='none'"><div class="fig-caption">Fig. 01 — Três fios e um nó: quem puxa mais não vence, quando ninguém sai do lugar.</div></div>
+
+<div class="epigrafe" id="epigrafe">
+  <blockquote>"Não compreendem como o divergente concorda consigo mesmo: harmonia de tensões contrárias, como a do arco e da lira."</blockquote>
+  <div class="autor">— Heráclito de Éfeso (c. 535–475 a.C.), Fragmento B51 (Diels-Kranz) — tradução livre</div>
+  <div class="nota">Filósofo grego de Éfeso, na costa da atual Turquia. Pensou o mundo como uma luta permanente entre contrários que, juntos, produzem ordem. O B51 compara essa ordem ao arco e à lira, dois objetos que só funcionam porque a corda puxa para um lado e a madeira para o outro.</div>
+  <div class="nota"><em>A palavra "tensões" é do filósofo. Na física desta trilha, a força que um barbante, uma corda ou um cabo exerce chama-se <strong>tração</strong>.</em></div>
+</div>
+
+<!-- ATO I -->
+<div class="ato" id="ato-i">
+  <div class="ato-titulo">Ato I — O Gancho</div>
+  <div class="ato-subtitulo">A rede que arrebentou</div>
+
+  <p>Domingo à tarde, e a varanda da casa de Pedro, no alto do bairro da Piedade, pegava o vento que sobe do vale do Tripuí. A rede nova tinha chegado de presente do tio, que voltara de uma viagem ao Nordeste: algodão listrado de vermelho e verde, punhos trançados, dois metros e meio de pano. Faltava só armar.</p>
+
+  <p>Pedro escolheu os dois ganchos de ferro chumbados nos pilares da varanda, amarrou uma ponta em cada um e puxou as cordas até a rede ficar quase reta, esticada como um varal. Achou bonito. Rede frouxa, para ele, era rede de velho: afunda no meio, a gente fica dobrado como uma banana.</p>
+
+  <p>— Está esticada demais, menino — disse a avó, da porta da cozinha. — <span class="citacao">Rede tem que ter barriga.</span></p>
+
+  <p>— É a mesma coisa, vó. Eu peso o mesmo tanto de um jeito ou de outro.</p>
+
+  <p>Deitou. Ouviu um estalo seco perto do pilar da esquerda, sentiu o mundo inclinar e terminou no chão de cimento, com a rede embolada nas pernas e um dos punhos arrebentado. A corda não tinha rasgado no meio, onde ele estava; tinha arrebentado lá na ponta, junto do gancho, longe do corpo dele.</p>
+
+  <p>A avó não riu, o que foi pior. Ajudou a recolher a rede, olhou a corda partida e disse só: — <span class="citacao">Eu avisei. Esticada, a corda sofre mais.</span></p>
+
+  <p>À noite, deitado na cama, Pedro não conseguia largar a ideia. O peso dele era o mesmo, cerca de 590 newtons, como tinha visto na aula de Física Conceitual. A rede frouxa da casa da avó aguentava aquilo havia anos. A dele, nova, esticada, arrebentou no primeiro minuto. O que a avó chamava de "a corda sofre mais" tinha um nome na Física, ele tinha certeza. Só não sabia qual.</p>
+
+  <p>Na segunda-feira de manhã, o Laboratório de Mecânica estava montado de um jeito que nenhum dos três tinha visto. Num dos quadros de vidro da parede do fundo, uma barra de metal presa no alto segurava três hastes verticais com mufas. Nas duas hastes das pontas, uma polia de acrílico; por cada polia passava um barbante verde, com uma pilha de discos pretos pendurada na ponta. Os dois barbantes desciam inclinados e se encontravam num nó, no meio do quadro, e do nó caía um terceiro barbante, vertical, com outra pilha de discos. Atrás do nó, pendurado na haste do meio por um fio branco, um transferidor circular, com o centro exatamente sobre o nó.</p>
+
+  <div class="fig" id="fig-2"><img src="../_imagens/FE-T02-IT-02-v1.png" alt="Fig. 02 — O painel das forças" onerror="this.style.display='none'"><div class="fig-caption">Fig. 02 — Segunda-feira no Lab de Mecânica: um painel, dois barbantes que se abrem e um nó que não sai do lugar.</div></div>
+
+  <p>O Prof. Júlio estava ao lado do painel, de óculos de segurança na testa, e distribuía os óculos transparentes da caixa da porta.</p>
+
+  <p>— <span class="termo">Óculos no rosto antes de chegar perto.</span> Barbante que arrebenta chicoteia, e corpo de prova que cai procura o pé de alguém.</p>
+
+  <p>Pedro parou na frente da Estação 1 e ficou olhando. Os dois barbantes inclinados, o nó no meio, o peso pendurado embaixo.</p>
+
+  <p>— Professor — disse ele, devagar —, <span class="citacao">isso aqui é a minha rede.</span></p>
+
+  <p>Sofia e Lucas olharam para ele sem entender. Pedro contou a história da varanda, da avó, do estalo e do chão de cimento. Lucas riu; Sofia não.</p>
+
+  <p>— Faz sentido — disse ela. — O nó é você. Os dois barbantes de cima são as cordas da rede. A pilha de baixo é o seu peso.</p>
+
+  <p>— E a pergunta da sua avó é a pergunta da trilha — disse o Prof. Júlio. — O seu peso não mudou. O que mudou foi o <span class="termo">ângulo</span> das cordas. Hoje vocês vão montar neste painel três estações — três combinações de cargas — e medir, em cada uma, como a força de cada barbante depende do ângulo. E vão descobrir por que o nó não sai do lugar, mesmo com três barbantes puxando para três lados diferentes.</p>
+
+  <p>Pedro tirou o caderno da mochila e escreveu no alto da página: <span class="citacao">"Por que a corda mais esticada é a que arrebenta?"</span></p>
+
+  <div class="explore">
+    <div class="explore-titulo">Explore — Mina da Passagem, Mariana (MG)</div>
+    <p>Entre Ouro Preto e Mariana fica uma das minas de ouro mais antigas de Minas Gerais, aberta no século XVIII e hoje visitada por turistas. A descida até as galerias é feita num vagonete preso a um cabo de aço, que desce pelos trilhos de uma galeria inclinada. O vagonete não despenca porque o cabo o segura; o cabo só consegue segurá-lo porque, lá em cima, um guincho o prende. Cada pedaço desse sistema — cabo, vagonete, trilho — troca forças com os vizinhos, e tudo o que está parado está parado porque essas forças se compensam.</p>
+    <p><strong>Faça:</strong> abra o mapa, procure as fotos da entrada da mina e encontre o cabo do vagonete. Pergunte: quem exerce força no vagonete? Em que direção? Em que sentido?</p>
+    <p style="margin-top:8px;"><a href="https://www.google.com/maps/search/Mina+da+Passagem,+Mariana,+MG" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+  </div>
+</div>
+
+<div class="separador"></div>
+
+<!-- ATO II -->
+<div class="ato" id="ato-ii">
+  <div class="ato-titulo">Ato II — O Desenvolvimento</div>
+  <div class="ato-subtitulo">Um ponto, vários fios, nenhum movimento</div>
+
+  <p>A rede de Pedro e o nó do painel são o mesmo problema: um ponto, vários fios, nenhum movimento. Para resolvê-lo, você vai precisar de cinco ideias, uma por tópico. Primeiro, entender que uma força não é só um número: ela aponta. Depois, aprender a somar forças que apontam para lados diferentes. Em seguida, quebrar cada força inclinada em dois pedaços, um deitado e um em pé, usando triângulos que estão escondidos na montagem. Com isso, a condição de equilíbrio do nó aparece sozinha. Por fim, você volta à bancada e vê como medir tudo isso com transferidor, barbante e corpos de prova.</p>
+
+  <p>A ordem importa. Na Física Experimental 1 (FE1), a regra é <span class="termo">dados antes da fórmula</span>: as equações deste texto preparam o seu olhar, mas quem decide se elas valem é a sua medida na bancada.</p>
+
+  <!-- TOPICO 1 -->
+  <div class="topico" id="topico-1">
+    <div class="topico-titulo">Tópico 1 — Força é vetor: intensidade, direção e sentido</div>
+
+    <p>Antes de ligar qualquer barbante, o Prof. Júlio pôs sobre a bancada o material da trilha: duas polias de acrílico com haste, as mufas, um carretel de barbante verde, a caixa de corpos de prova — discos pretos com gancho em S, que se encaixam uns nos outros —, o transferidor circular e uma calculadora científica. Pegou um corpo de prova e o pendurou num barbante, segurando a outra ponta com a mão.</p>
+
+    <div class="fig" id="fig-3"><img src="../_imagens/FE-T02-IT-04-v1.png" alt="Fig. 03 — Materiais" onerror="this.style.display='none'"><div class="fig-caption">Fig. 03 — Polias de acrílico, barbante, discos com gancho e transferidor circular: tudo o que se precisa para fazer um nó ficar parado.</div></div>
+
+    <p>— Quem exerce força no corpo de prova? — perguntou.</p>
+    <p>— A Terra, que puxa para baixo — disse Lucas. — E o barbante, que puxa para cima.</p>
+    <p>— Duas forças, dois agentes. E se eu disser só "o barbante exerce 0,48 newton", o que falta?</p>
+    <p>Sofia pensou um pouco. — <span class="citacao">Falta dizer para onde.</span></p>
+
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural — Ouro Preto</div>
+      <p>Nas obras das igrejas de Vila Rica, no século XVIII, blocos de pedra-sabão e de quartzito subiam aos andaimes presos a cordas que passavam por roldanas de madeira e eram puxadas por cabrestantes, girados à mão ou por animais. O mestre de obras sabia, pela prática, que uma corda puxada de lado "trabalha" diferente de uma corda puxada reto. Faltava a linguagem para dizer isso com números — e essa linguagem é a dos vetores.</p>
+    </div>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano — Você, 15-16 anos</div>
+      <p>Na rede de Pedro, cada corda exerce no pano uma força de Tração ao longo da própria corda, apontando para o gancho. Dizer só "a corda puxa com tanto" não basta: é preciso dizer em que reta e para que lado ela puxa.</p>
+    </div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico — Mineração</div>
+      <p>Na mina, toda carga pendurada ou rebocada — a caçamba no cabo da escavadeira, o vagonete no cabo do guincho, o tambor de óleo na linga da ponte rolante — recebe uma força de Tração cuja direção é a do próprio cabo. Ao planejar um içamento, o técnico desenha essas forças como setas antes de escolher o cabo.</p>
+    </div>
+
+    <div class="definicao">
+      <p><span class="def-termo">Força</span> = ação mútua trocada entre dois corpos: o <strong>agente</strong>, quem exerce a força em um receptor, e o <strong>receptor</strong>, quem recebe a ação da força exercida por um agente.</p>
+      <p><span class="def-termo">Vetor</span> = grandeza descrita por <strong>intensidade</strong> (quanto, em newtons), <strong>direção</strong> (a reta em que age) e <strong>sentido</strong> (para qual dos dois lados dessa reta aponta).</p>
+    </div>
+
+    <p><strong>As três forças do nó.</strong> Nas três estações do painel, o <span class="termo">receptor</span> é sempre o mesmo: o <span class="termo">nó</span>. Três barbantes exercem nele forças de <span class="termo">Tração</span>: <strong>T<sub>1</sub></strong> (barbante da esquerda), <strong>T<sub>2</sub></strong> (barbante da direita) e <strong>T<sub>3</sub></strong> (barbante central, vertical). Com polias de atrito desprezível e barbante de massa desprezível, cada barbante transmite ao nó a força da pilha da sua ponta:</p>
+
+    <div class="equacao">T = n &middot; P<sub>cp</sub>, com P<sub>cp</sub> = 0,48 N por corpo de prova (&asymp; 0,5 N para conta de cabeça)</div>
+
+    <p>Seis corpos de prova dão 6 &times; 0,48 = 2,88 N; oito dão 3,84 N; dez dão 4,80 N.</p>
+
+    <p><strong>Desenhar uma força.</strong> Uma força vira uma <span class="termo">seta</span>: começa no receptor (o nó), segue a direção do barbante, aponta no sentido em que o barbante puxa e tem comprimento proporcional à intensidade. Na bancada, a escala será <span class="termo">1 cm = 0,48 N</span>: cada corpo de prova vale um centímetro de seta.</p>
+
+    <div class="destaque">"Direção" é a reta; "sentido" é um dos dois lados dela. A vertical é uma direção; "para cima" e "para baixo" são os dois sentidos dessa direção.</div>
+  </div>
+
+  <!-- TOPICO 2 -->
+  <div class="topico" id="topico-2">
+    <div class="topico-titulo">Tópico 2 — Resultante: somar forças que apontam para lados diferentes</div>
+
+    <p>Com três forças agindo no mesmo nó, a pergunta natural é: qual é o efeito de todas juntas? Se as três apontassem para o mesmo lado, bastaria somar os números. Mas na bancada elas apontam para três lados diferentes, e 2,88 + 2,88 + 2,88 = 8,64 N não descreve coisa alguma: o nó não está sendo puxado com 8,64 N para lado nenhum. Ele está parado.</p>
+
+    <div class="fig" id="fig-4"><img src="../_imagens/_web/FE-T02-IT-07-v1.jpg" alt="Fig. 04 — Polígono de forças" onerror="this.style.display='none'"><div class="fig-caption">Fig. 04 — Ponta com cauda: três setas que, em fila, voltam ao ponto de partida.</div></div>
+
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural</div>
+      <p>Em 1687, nos <em>Principia</em>, Isaac Newton escreveu que um corpo sob duas forças juntas percorre a diagonal do paralelogramo formado por elas: a regra para somar forças como setas, e não como números. No século XIX, engenheiros europeus transformaram essa regra num método de desenho em escala, a <em>estática gráfica</em>, usado para calcular pontes, telhados e torres com régua, transferidor e papel.</p>
+    </div>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano</div>
+      <p>Um cabo de guerra empatado é isso: duas equipes puxando com força, ninguém saindo do lugar. Muita força, resultante nula.</p>
+    </div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico — Mineração</div>
+      <p>Cada torre de transferência de correia, cada estrutura de britador e cada mastro estaiado foi projetado verificando que a soma das forças em cada ponto de ligação é nula. Um ponto em que a resultante não fecha é um ponto que vai se mover: trinca, desloca ou cai.</p>
+    </div>
+
+    <div class="definicao">
+      <p><span class="def-termo">Força resultante</span> = a única força que, sozinha, produziria o mesmo efeito de todas as forças juntas.</p>
+      <p><span class="def-termo">Ponta com cauda</span> = desenhe a primeira seta; da ponta dela, a segunda (mesma direção, mesmo sentido, mesmo comprimento); da ponta da segunda, a terceira. A resultante vai do início da primeira à ponta da última. Se a última ponta cai no início da primeira, fecha-se um <strong>polígono de forças</strong> e a resultante é nula.</p>
+    </div>
+
+    <div class="equacao">Equação 1 &middot; <strong>R = T<sub>1</sub> + T<sub>2</sub> + T<sub>3</sub></strong> (soma de setas, não de números)</div>
+
+    <p><strong>Aplicação.</strong> Na Estação 3, com T<sub>1</sub> = 2,88 N, T<sub>2</sub> = 3,84 N e T<sub>3</sub> = 4,80 N, as três setas em fila (6 cm, 8 cm e 10 cm na escala 1 cm = 0,48 N) fecham um triângulo retângulo de lados 3, 4 e 5 (em unidades de 2 cm). A ponta da última seta cai sobre a cauda da primeira: <span class="termo">R = 0</span>.</p>
+  </div>
+
+  <!-- TOPICO 3 -->
+  <div class="topico" id="topico-3">
+    <div class="topico-titulo">Tópico 3 — Componentes: os triângulos retângulos escondidos na montagem</div>
+
+    <p>Desenhar em escala funciona, mas depende de régua e transferidor muito bem usados. Há um caminho mais preciso, que troca o desenho por conta: <span class="termo">decompor</span> cada força inclinada em duas forças perpendiculares, uma horizontal e uma vertical. A ideia é de Pedro, sem que ele soubesse: na varanda, a corda da rede puxava o gancho "para o lado" e "para cima" ao mesmo tempo.</p>
+
+    <div class="fig" id="fig-5"><img src="../_imagens/FE-T02-IT-05-v1.png" alt="Fig. 05 — Medindo o ângulo" onerror="this.style.display='none'"><div class="fig-caption">Fig. 05 — O transferidor no nó: medir o ângulo é o primeiro passo para ver o triângulo que ninguém desenhou.</div></div>
+
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural</div>
+      <p>A trigonometria nasceu da astronomia e da agrimensura: medir terras e céus a partir de ângulos e de um lado conhecido. Os mineradores do Quadrilátero Ferrífero no século XVIII usavam bússola e cordas de medir para abrir galerias na direção certa, decompondo o caminho em "tanto para o norte, tanto para o leste".</p>
+    </div>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano</div>
+      <p>É o que você sente ao puxar uma mala de rodinhas pela alça inclinada: parte do seu esforço leva a mala para a frente, parte a levanta.</p>
+    </div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico — Mineração</div>
+      <p>Os manuais de içamento de cargas trazem tabelas com o fator de multiplicação da tração em cada perna de uma linga, conforme o ângulo da perna com a horizontal, e recomendam não trabalhar com pernas a menos de 30° da horizontal. A tabela nada mais é do que a decomposição deste tópico.</p>
+    </div>
+
+    <div class="definicao">
+      <p><span class="def-termo">Triângulo oculto</span> = a seta da força é a hipotenusa; a linha horizontal tracejada (vermelha, no Roteiro de Bancada) e a vertical tracejada (verde) são os catetos.</p>
+      <p><span class="def-termo">Componentes</span> = o cateto horizontal é a componente horizontal T<sub>x</sub>; o vertical é a componente vertical T<sub>y</sub>.</p>
+    </div>
+
+    <div class="equacao">Equação 2 &middot; <strong>T<sub>x</sub> = T &middot; cos &alpha; &nbsp;&nbsp; T<sub>y</sub> = T &middot; sen &alpha;</strong> (&alpha; medido a partir da horizontal)</div>
+
+    <p><strong>Aplicação.</strong> Na Estação 1, T = 2,88 N e &alpha; = 30,0°: T<sub>x</sub> = 2,88 &times; 0,866 = 2,49 N e T<sub>y</sub> = 2,88 &times; 0,500 = 1,44 N. Na escala 1 cm = 0,48 N: 5,2 cm deitado e 3,0 cm em pé.</p>
+
+    <p><strong>Sinais.</strong> Componentes para a <span class="termo">direita</span> e para <span class="termo">cima</span> são positivas; para a esquerda e para baixo, negativas. O barbante da esquerda puxa o nó para a esquerda e para cima: T<sub>1x</sub> negativa, T<sub>1y</sub> positiva. O barbante central puxa para baixo: T<sub>3y</sub> = &minus;T<sub>3</sub> e T<sub>3x</sub> = 0.</p>
+
+    <p><strong>Algarismos significativos.</strong> Meça o ângulo &alpha; a partir da horizontal, com uma casa decimal, e escreva o seno e o cosseno da calculadora científica com o mesmo número de algarismos significativos do ângulo. Se medir o ângulo a partir da <span class="termo">vertical</span>, os papéis se trocam: a componente horizontal passa a ser T &middot; sen e a vertical T &middot; cos. Anote sempre na tabela a sua linha de referência.</p>
+  </div>
+
+  <!-- TOPICO 4 -->
+  <div class="topico" id="topico-4">
+    <div class="topico-titulo">Tópico 4 — Equilíbrio do ponto material: &Sigma;F<sub>x</sub> = 0 e &Sigma;F<sub>y</sub> = 0</div>
+
+    <p>O nó do painel é pequeno comparado aos barbantes e às distâncias da montagem. Para a Física, ele pode ser tratado como um <span class="termo">ponto material</span>: um corpo cujo tamanho não importa no problema, só a sua posição. Um ponto material não gira; ele só pode ficar parado ou se mover. E o nó fica parado.</p>
+
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural — Ouro Preto</div>
+      <p>Em 1586, o engenheiro flamengo Simon Stevin desenhou uma corrente de esferas apoiada sobre dois planos inclinados e argumentou que ela não se move sozinha — se movesse, giraria para sempre, o que é absurdo. Ouro Preto é uma cidade de equilíbrios: casarões de pau a pique apoiados em ladeiras, sinos pendurados em torres, lampadários presos por correntes nas naves das igrejas.</p>
+    </div>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano</div>
+      <p>Um quadro pendurado na parede por um arame preso a um prego obedece às mesmas duas equações deste tópico.</p>
+    </div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico — Mineração</div>
+      <p>O cálculo de um içamento, de um estai de torre ou do ponto de ancoragem de uma linha de vida segue o mesmo roteiro: isolar o ponto, desenhar as forças, decompor e impor as duas somas nulas. A Norma Regulamentadora n.º 22 (NR-22) exige que equipamentos de içamento e transporte de pessoas e materiais sejam dimensionados e inspecionados; esse dimensionamento começa aqui.</p>
+    </div>
+
+    <p>Se o nó está em repouso e assim permanece, a força resultante sobre ele é nula. Repare que esta conclusão não vem do nada: é o que você vai <em>ver</em> nas três tabelas da bancada, quando as componentes horizontais de T<sub>1</sub> e T<sub>2</sub> saírem iguais e opostas, e as verticais somarem T<sub>3</sub>.</p>
+
+    <div class="equacao">Equação 3 &middot; <strong>&Sigma;F<sub>x</sub> = 0 &nbsp;&nbsp; &Sigma;F<sub>y</sub> = 0</strong></div>
+
+    <p><strong>No nó:</strong> &Sigma;F<sub>x</sub> = &minus;T<sub>1</sub> cos &alpha;<sub>1</sub> + T<sub>2</sub> cos &alpha;<sub>2</sub> = 0 e &Sigma;F<sub>y</sub> = T<sub>1</sub> sen &alpha;<sub>1</sub> + T<sub>2</sub> sen &alpha;<sub>2</sub> &minus; T<sub>3</sub> = 0. As duas equações juntas dizem o mesmo que o polígono de forças fechado: <span class="termo">resultante nula</span>.</p>
+
+    <p><strong>A rede de Pedro.</strong> Com a rede simétrica, as duas cordas fazem o mesmo ângulo &alpha; com a horizontal e têm a mesma tração T. As componentes horizontais se anulam sozinhas, e a vertical dá 2 T sen &alpha; = P, ou seja, <strong>T = P / (2 sen &alpha;)</strong>. Quanto menor o ângulo, menor o seno, maior a tração. É a "corda que sofre mais" da avó — agora com número.</p>
+
+    <p><strong>Resolução Científica do Problema (RCP).</strong> Todo problema desta trilha é resolvido com a RCP em cinco passos. Problemas com medida, tabela, gráfico ou cálculo com unidade seguem o ramo do <em>Pensamento Quantitativo</em>; questões conceituais ou de leitura, sem conta, seguem o ramo do <em>Pensamento Qualitativo</em>. Depois dos cinco passos vem a resolução condensada: o mesmo caminho em poucas linhas.</p>
+
+    <div class="fig" id="fig-6"><img style="border:none" src="../_imagens/_web/FE-T02-IT-11-v1.png" alt="Fig. 06 — RCP" onerror="this.style.display='none'"><div class="fig-caption">Fig. 06 — Cinco passos e uma rede: o método aplicado à pergunta de Pedro.</div></div>
+
+    <div class="quadro">
+      <table>
+        <thead><tr><th>Passo</th><th>Pensamento Quantitativo</th><th>Pensamento Qualitativo</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>O que a questão quer?</td><td>O que a questão quer?</td></tr>
+          <tr><td>2</td><td>O que eu tenho?</td><td>O que eu tenho?</td></tr>
+          <tr><td>3</td><td>Qual é o desenho?</td><td>Como eu separo as afirmações?</td></tr>
+          <tr><td>4</td><td>Minha solução</td><td>Julgo uma por uma</td></tr>
+          <tr><td>5</td><td>Confiro e respondo</td><td>Confiro e respondo</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Problema 1 — Por que a rede arrebentou?</strong> Pedro tem massa de 60 kg. Na varanda, com a rede esticada, cada corda fazia cerca de 10° com a horizontal; na casa da avó, com a rede "de barriga", cerca de 30°. Despreze a massa da rede e use g = 9,8 N/kg. Calcule a tração em cada corda nos dois casos e explique por que a rede esticada arrebentou, sabendo que cada punho trançado suporta no máximo 1,0 kN.</p>
+
+    <div class="c5-passos">
+      <div class="passo"><span class="passo-num">1</span><span class="passo-texto"><strong>O que a questão quer?</strong> A tração em cada corda nos ângulos de 10° e 30° e a comparação com o limite de 1,0 kN do punho.</span></div>
+      <div class="passo"><span class="passo-num">2</span><span class="passo-texto"><strong>O que eu tenho?</strong> m = 60 kg; g = 9,8 N/kg; &alpha; = 10° (sen = 0,17) e &alpha; = 30° (sen = 0,50); rede simétrica; limite: 1,0 kN.</span></div>
+      <div class="passo"><span class="passo-num">3</span><span class="passo-texto"><strong>Qual é o desenho?</strong> Pedro e o pano como um ponto material em repouso. Peso P (agente: Terra), vertical, para baixo; Tração T de cada corda (agente: corda), ao longo da corda, para o gancho. Estimativa: com 30°, T igual a P; com 10°, umas três vezes mais.</span></div>
+      <div class="passo"><span class="passo-num">4</span><span class="passo-texto"><strong>Minha solução.</strong> P = 60 &times; 9,8 = 588 N. &Sigma;F<sub>x</sub> = 0: componentes horizontais iguais e opostas. &Sigma;F<sub>y</sub> = 0: 2 T sen &alpha; = P, logo T = P/(2 sen &alpha;). Com 30°: T = 588/(2 &times; 0,50) = 588 N &asymp; 0,59 kN. Com 10°: T = 588/(2 &times; 0,17) = 1,7 &times; 10<sup>3</sup> N = 1,7 kN.</span></div>
+      <div class="passo"><span class="passo-num">5</span><span class="passo-texto"><strong>Confiro e respondo.</strong> Com 30°, cada corda segura exatamente o peso de Pedro, abaixo do limite. Com 10°, a tração quase triplica e passa de 1,0 kN: o punho arrebenta. Unidade (N) e ordem de grandeza conferem.</span></div>
+    </div>
+    <div class="destaque"><strong>Resolução condensada:</strong> P = 588 N; T = P/(2 sen &alpha;). Com 30°: T &asymp; 0,59 kN (aguenta). Com 10°: T &asymp; 1,7 kN (passa de 1,0 kN e arrebenta). A avó tinha razão: rede tem que ter barriga.</div>
+  </div>
+
+  <!-- TOPICO 5 -->
+  <div class="topico" id="topico-5">
+    <div class="topico-titulo">Tópico 5 — A bancada: três estações, algarismos e fontes de erro</div>
+
+    <p>Chegou a hora de medir. As três estações são o mesmo painel com três combinações de cargas. Em cada uma, você vai pendurar as pilhas de corpos de prova, esperar o nó parar, ler os dois ângulos no transferidor circular e registrar tudo na tabela do Roteiro de Bancada (RB).</p>
+
+    <div class="destaque"><strong>Atenção à leitura.</strong> O zero do transferidor circular fica no alto, sobre o fio de onde ele pende: o que ele mostra é o ângulo &theta; de cada barbante com a <strong>vertical</strong>. O ângulo com a horizontal, usado neste texto e no Roteiro, é &alpha; = 90° &minus; &theta;. Uma leitura de 53,1° no transferidor vira &alpha; = 36,9° na tabela.</div>
+    
+
+    <div class="fig" id="fig-7"><img src="../_imagens/_web/FE-T02-IT-06-v1.jpg" alt="Fig. 07 — Tabela de medidas" onerror="this.style.display='none'"><div class="fig-caption">Fig. 07 — A tabela antes da conta: número de corpos, tração e ângulo, linha por linha.</div></div>
+
+    <div class="eixo eixo-historico">
+      <div class="eixo-label">Eixo Histórico-Cultural</div>
+      <p>Os registros de produção das minas coloniais, guardados no Arquivo Público Mineiro, são tabelas: data, galeria, quantidade de ouro, nome do responsável. A sua tabela de bancada é herdeira desses livros — com a diferença de que cada número dela vem acompanhado da unidade e do instrumento que o produziu.</p>
+    </div>
+    <div class="eixo eixo-cotidiano">
+      <div class="eixo-label">Eixo Cotidiano</div>
+      <p>Um varal de roupas com um lado mais carregado mostra o mesmo que a Estação 3: o trecho mais tracionado fica mais em pé.</p>
+    </div>
+    <div class="eixo eixo-tecnico">
+      <div class="eixo-label">Eixo Técnico — Mineração</div>
+      <p>Na mina, nenhum número de projeto dispensa a medição em campo: o técnico confere com dinamômetro a tração de um estai, mede com inclinômetro o ângulo de uma correia, compara com o projeto e registra a diferença.</p>
+    </div>
+
+    <p>Os valores esperados servem para você conferir a montagem, não para copiar: o que vale é o que você medir. Nas três estações, preste atenção num padrão: as componentes horizontais dos dois barbantes inclinados saem iguais, com sinais opostos, e as componentes verticais somam o valor de T<sub>3</sub>.</p>
+
+    <div class="quadro">
+      <table>
+        <thead><tr><th>Estação</th><th>Corpos (1-2-3)</th><th>T<sub>1</sub> &middot; T<sub>2</sub> &middot; T<sub>3</sub> (N)</th><th>&alpha;<sub>1</sub></th><th>&alpha;<sub>2</sub></th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>6 – 6 – 6</td><td>2,88 &middot; 2,88 &middot; 2,88</td><td>30,0°</td><td>30,0°</td></tr>
+          <tr><td>2</td><td>6 – 6 – 8</td><td>2,88 &middot; 2,88 &middot; 3,84</td><td>41,8°</td><td>41,8°</td></tr>
+          <tr><td>3</td><td>6 – 8 – 10</td><td>2,88 &middot; 3,84 &middot; 4,80</td><td>36,9°</td><td>53,1°</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Ângulos a partir da horizontal. Na Estação 3, 36,9° + 53,1° = 90,0°: os dois barbantes inclinados ficam perpendiculares, e as três trações formam o triângulo 3-4-5.</p>
+
+    <p><strong>Fontes de erro.</strong> Os números medidos não vão sair idênticos aos esperados, e isso não é falha sua: é a bancada contando a sua história.</p>
+
+    <div class="fig" id="fig-8"><img src="../_imagens/FE-T02-IT-08-v1.png" alt="Fig. 08 — Fontes de erro" onerror="this.style.display='none'"><div class="fig-caption">Fig. 08 — Onde o número escapa: o atrito no eixo, o olho fora do lugar e o nó que não é ponto.</div></div>
+
+    <div class="c5-passos">
+      <div class="passo"><span class="passo-num">1</span><span class="passo-texto"><strong>Atrito no eixo da polia</strong> — a polia "segura" um pouco do barbante, e a tração que chega ao nó fica um pouco diferente de n &times; 0,48 N.</span></div>
+      <div class="passo"><span class="passo-num">2</span><span class="passo-texto"><strong>Leitura do transferidor</strong> — olho fora da linha do barbante (paralaxe), centro do transferidor fora do nó, ou leitura com a vertical anotada como se fosse com a horizontal.</span></div>
+      <div class="passo"><span class="passo-num">3</span><span class="passo-texto"><strong>O nó não é um ponto</strong> — um nó grande ou torto desloca o vértice dos ângulos.</span></div>
+      <div class="passo"><span class="passo-num">4</span><span class="passo-texto"><strong>Montagem fora do plano</strong> — polias desalinhadas, ou um barbante encostado no vidro, tiram os barbantes do plano do painel.</span></div>
+      <div class="passo"><span class="passo-num">5</span><span class="passo-texto"><strong>Corpos de prova diferentes</strong> — 0,48 N é a média; um corpo de prova trocado muda a carga.</span></div>
+    </div>
+
+    <p><strong>Segurança.</strong> Toda trilha da FE1 começa pela segurança, e nesta o risco tem nome: <span class="termo">carga pendurada</span>. O seu Roteiro de Bancada abre com um checklist que você assina antes de começar.</p>
+
+    <div class="fig" id="fig-9"><img src="../_imagens/FE-T02-IT-03-v1.png" alt="Fig. 09 — Normas de segurança" onerror="this.style.display='none'"><div class="fig-caption">Fig. 09 — Óculos no rosto e o pé fora da linha da carga: as regras que vêm antes do primeiro corpo de prova.</div></div>
+
+    <div class="quadro">
+      <table>
+        <thead><tr><th>Regra</th><th>Na bancada</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Óculos de segurança no rosto durante toda a montagem: barbante que arrebenta chicoteia.</td></tr>
+          <tr><td>2</td><td>Calçado fechado; pés fora da linha de queda das pilhas de corpos de prova.</td></tr>
+          <tr><td>3</td><td>Mufas apertadas e polias alinhadas no plano do painel antes de pendurar qualquer carga.</td></tr>
+          <tr><td>4</td><td>Nunca pendurar mais corpos de prova do que o Roteiro manda.</td></tr>
+          <tr><td>5</td><td>Não apoiar braço nem caderno no painel nem nas hastes durante a medição.</td></tr>
+          <tr><td>6</td><td>Ao terminar: discos na caixa, barbantes enrolados, transferidor guardado.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Problema 2 — O barbante mais tracionado.</strong> Na Estação 3, um colega afirma: "I. O barbante da direita, com 3,84 N, é o que fica mais próximo da vertical. II. Isso acontece porque, no equilíbrio, as componentes horizontais dos dois barbantes inclinados têm a mesma intensidade." Avalie I, avalie II e diga se II justifica I.</p>
+
+    <div class="c5-passos">
+      <div class="passo"><span class="passo-num">1</span><span class="passo-texto"><strong>O que a questão quer?</strong> Julgar, uma por uma, as afirmações I e II sobre a Estação 3 e, só então, se a II justifica a I.</span></div>
+      <div class="passo"><span class="passo-num">2</span><span class="passo-texto"><strong>O que eu tenho?</strong> T<sub>1</sub> = 2,88 N, T<sub>2</sub> = 3,84 N, T<sub>3</sub> = 4,80 N; &alpha;<sub>1</sub> = 36,9°, &alpha;<sub>2</sub> = 53,1°; nó em repouso: &Sigma;F<sub>x</sub> = 0.</span></div>
+      <div class="passo"><span class="passo-num">3</span><span class="passo-texto"><strong>Como eu separo as afirmações?</strong> I fala de uma observação (qual barbante é mais inclinado em relação à horizontal); II fala de uma condição física (&Sigma;F<sub>x</sub> = 0). A relação pedida é de causa.</span></div>
+      <div class="passo"><span class="passo-num">4</span><span class="passo-texto"><strong>Julgo uma por uma.</strong> I — verdadeira: 53,1° com a horizontal está mais próximo da vertical do que 36,9°. II — verdadeira: T<sub>1</sub> cos &alpha;<sub>1</sub> = T<sub>2</sub> cos &alpha;<sub>2</sub> (2,88 &times; 0,800 = 3,84 &times; 0,600 = 2,30 N). Como T<sub>2</sub> &gt; T<sub>1</sub>, é preciso cos &alpha;<sub>2</sub> &lt; cos &alpha;<sub>1</sub>, ou seja, &alpha;<sub>2</sub> &gt; &alpha;<sub>1</sub>.</span></div>
+      <div class="passo"><span class="passo-num">5</span><span class="passo-texto"><strong>Confiro e respondo.</strong> As duas são verdadeiras e a II justifica a I.</span></div>
+    </div>
+    <div class="destaque"><strong>Resolução condensada:</strong> I verdadeira; II verdadeira; a II justifica a I, porque T<sub>1</sub> cos &alpha;<sub>1</sub> = T<sub>2</sub> cos &alpha;<sub>2</sub> com T<sub>2</sub> &gt; T<sub>1</sub> obriga &alpha;<sub>2</sub> &gt; &alpha;<sub>1</sub>.</div>
+  </div>
+
+</div>
+
+<div class="separador"></div>
+
+<!-- ATO III -->
+<div class="ato" id="ato-iii">
+  <div class="ato-titulo">Ato III — O Fechamento</div>
+  <div class="ato-subtitulo">Rede tem que ter barriga</div>
+
+  <p>Às onze e meia, as três estações estavam medidas, as tabelas cheias e as linhas vermelhas e verdes desenhadas a lápis de cor sobre as figuras do Roteiro. Na Estação 3, Lucas tinha desenhado as três setas em fila, na malha milimetrada, e a ponta da última caiu a um milímetro da cauda da primeira.</p>
+
+  <p>— Fechou — disse ele, quase sem acreditar. — Um triângulo.</p>
+  <p>— Três, quatro, cinco — disse Sofia, contando os quadradinhos em unidades de dois centímetros. — O triângulo dos pedreiros.</p>
+
+  <div class="fig" id="fig-10"><img src="../_imagens/FE-T02-IT-09-v1.png" alt="Fig. 10 — Lab organizado" onerror="this.style.display='none'"><div class="fig-caption">Fig. 10 — O laboratório como foi encontrado: cargas na caixa, barbantes enrolados, nenhuma força sobrando.</div></div>
+
+  <p>Pedro olhava para a sua Tabela 3. As componentes horizontais dos dois barbantes inclinados davam 2,30 N cada uma, uma para cada lado. As verticais, 1,73 N e 3,07 N, somavam 4,80 N — exatamente a tração do barbante central. Escreveu no caderno, embaixo da pergunta de domingo:</p>
+
+  <p><span class="citacao">"A corda mais esticada é a que arrebenta porque, quanto mais deitada ela fica, menor é o pedaço da tração que segura o peso. Para segurar o mesmo peso, a tração tem que crescer. Com 10°, a minha rede pedia quase três vezes o meu peso em cada corda."</span></p>
+
+  <p>Depois desenhou um nó, três setas e, embaixo, as duas equações: <strong>&Sigma;F<sub>x</sub> = 0 e &Sigma;F<sub>y</sub> = 0</strong>.</p>
+
+  <p>Antes de liberar a turma, o Prof. Júlio pediu que o último grupo desmontasse o painel e fez três pedidos:</p>
+  <div class="c5-passos">
+    <div class="passo"><span class="passo-num">1</span><span class="passo-texto">Terminem o <strong>Relatório Mínimo (RM)</strong> e o <strong>Relatório Completo (RC)</strong> da T02 com os dados de vocês, não com os valores esperados.</span></div>
+    <div class="passo"><span class="passo-num">2</span><span class="passo-texto">Tragam a calculadora científica e o transferidor na próxima trilha — as forças vão continuar inclinadas.</span></div>
+    <div class="passo"><span class="passo-num">3</span><span class="passo-texto">Releiam a epígrafe de Heráclito. O arco e a lira só funcionam porque a corda puxa para um lado e a madeira para o outro. <strong>O nó de vocês também.</strong></span></div>
+  </div>
+
+  <div class="fig" id="fig-11"><img src="../_imagens/FE-T02-IT-10-v1.png" alt="Fig. 11 — Saindo do laboratório" onerror="this.style.display='none'"><div class="fig-caption">Fig. 11 — De costas para a bancada, de frente para a varanda: quem sai sabe agora por que a corda arrebentou.</div></div>
+
+  <p>Os três saíram pelo corredor do Pavilhão de Física. Na porta, Pedro parou e mandou uma mensagem para a avó: <span class="citacao">"Vó, a senhora tinha razão. E agora eu sei calcular quanto."</span> A resposta chegou antes de ele chegar ao ponto de ônibus: <span class="citacao">"Então vem armar a minha rede direito no sábado."</span></p>
+</div>
+
+<div class="separador"></div>
+
+<!-- CIÊNCIA E ARTE -->
+<div class="ciencia-arte">
+  <div class="ca-titulo">Ciência e Arte</div>
+  <blockquote>Tubos de alumínio que não se tocam, sustentados no ar só por cabos tracionados.</blockquote>
+  <div class="ca-autor">— <em>Needle Tower</em>, Kenneth Snelson, 1968 (legenda de obra)</div>
+  <div class="ca-obra">Escultura: Needle Tower (1968) · alumínio e aço inoxidável · Hirshhorn Museum and Sculpture Garden, Washington</div>
+
+  <div class="fig" id="fig-12"><img src="../_imagens/FE-T02-IT-12-v1.png" alt="Fig. 12 — Needle Tower" onerror="this.style.display='none'"><div class="fig-caption">Fig. 12 — Tubos soltos no ar, cabos que puxam: uma torre que só fica em pé porque em nenhum ponto sobra força.</div></div>
+
+  <div class="ca-desc">Uma torre de cerca de 18 m de altura em que nenhum tubo encosta em outro. Cada tubo de alumínio só recebe Compressão nas pontas; cada cabo de aço só exerce Tração. Em cada ponto de ligação, os cabos puxam para lados diferentes e a resultante das forças é nula — o mesmo &Sigma;F<sub>x</sub> = 0 e &Sigma;F<sub>y</sub> = 0 do nó do painel, repetido dezenas de vezes no ar. Snelson chamou o princípio de "compressão flutuante"; a arquitetura o batizou de <em>tensegridade</em>. Se um único cabo for cortado, o equilíbrio de um ponto se desfaz, e a torre inteira cede.</div>
+
+  <div class="ca-desc" style="margin-top:16px;"><em>Heráclito viu a harmonia das forças contrárias no arco e na lira; Newton mediu a mesma ideia na diagonal do paralelogramo; Snelson a pôs numa torre de tubos que não se tocam. Três cérebros, o mesmo gesto.</em></div>
+
+  <div class="ca-desc" style="margin-top:16px;"><strong>Kenneth Snelson</strong> (Pendleton, Oregon, 1927 — Nova York, 2016), escultor e fotógrafo estadunidense. Estudou com Buckminster Fuller no Black Mountain College em 1948 e, a partir daí, criou as primeiras esculturas de tubos e cabos em que os tubos não se tocam.</div>
+</div>
+
+<!-- REFERÊNCIAS -->
+<div class="refs" id="refs">
+  <div class="refs-titulo">Bibliografia Básica</div>
+  <p>BONJORNO, J. R. Identidade Saraiva: Física. São Paulo: Saraiva, 2024.</p>
+  <p>MÁXIMO, A. et al. Física: contexto &amp; aplicações. São Paulo: Scipione, 2013.</p>
+  <p>TALAVEIRA, A. C. et al. Física: ensino médio, v. único. São Paulo: Nova Geração, 2005.</p>
+  <div class="refs-titulo" style="margin-top:12px;">Bibliografia Pedagógica</div>
+  <p>BLOOM, Benjamin S. (org.). O desenvolvimento de talentos na juventude. Porto Alegre: Globo, 1988.</p>
+  <p>HEWITT, Paul G. Física conceitual. 12. ed. Porto Alegre: Bookman, 2015.</p>
+  <p>NICOLELIS, Miguel. O verdadeiro criador de tudo. São Paulo: Planeta, 2020.</p>
+  <p>PIAZZI, Pierluigi. Aprendendo inteligência. São Paulo: Aleph, 2008.</p>
+  <p>PIAZZI, Pierluigi. Inteligência em concursos. São Paulo: Aleph, 2013.</p>
+  <div class="refs-titulo" style="margin-top:12px;">Bibliografia Complementar</div>
+  <p>BRASIL. NR-22 — Segurança e Saúde Ocupacional na Mineração. Brasília, 2002 (com alterações posteriores).</p>
+  <p>HERÁCLITO. Fragmento B51. In: DIELS, H.; KRANZ, W. Die Fragmente der Vorsokratiker. Tradução livre a partir das versões de K. Freeman e T. M. Robinson.</p>
+  <p>NEWTON, Isaac. Philosophiae Naturalis Principia Mathematica. Londres, 1687. Leis do Movimento, Corolário I.</p>
+  <p>SNELSON, Kenneth. Needle Tower. 1968. Alumínio e aço inoxidável. Hirshhorn Museum and Sculpture Garden, Washington.</p>
+  <p>VUOLO, José Henrique. Fundamentos da teoria de erros. 2. ed. São Paulo: Blucher, 1996.</p>
+</div>
+
+
+<script>
+// ─── READING PROGRESS ───
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+</script>
+<div class="encerramento">
+  <div class="fecho-frase">Terminamos por aqui, um abra&ccedil;o, e at&eacute; o pr&oacute;ximo encontro.</div>
+  <div class="fecho-acao">Continue a sua prepara&ccedil;&atilde;o: conhe&ccedil;a o <strong>Roteiro de Bancada (RB)</strong> da trilha antes da aula.</div>
+  <div class="fecho-links">
+    <a class="fecho-btn secundario" href="https://nidecop-jafb.github.io/fe1-oa/" target="_blank" rel="noopener">Voltar ao in&iacute;cio do site</a>
+  </div>
+  <div class="fecho-inst"><div class="fecho-marcas"><a href="https://ouropreto.ifmg.edu.br/ouropreto" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-36.75 -4 258.5 258.5" role="img" aria-label="Instituto Federal de Minas Gerais"> <title>Instituto Federal de Minas Gerais</title> <circle cx="27" cy="27" r="30" fill="#C8191E"/> <g fill="#32A041"> <rect x="65.5" y="0" width="54" height="54"/> <rect x="131" y="0" width="54" height="54"/> <rect x="0" y="65.5" width="54" height="54"/> <rect x="65.5" y="65.5" width="54" height="54"/> <rect x="0" y="131" width="54" height="54"/> <rect x="65.5" y="131" width="54" height="54"/> <rect x="131" y="131" width="54" height="54"/> <rect x="0" y="196.5" width="54" height="54"/> <rect x="65.5" y="196.5" width="54" height="54"/> </g> </svg></a><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos"> <title>NIDEC — Núcleo de Inovação e Desenvolvimento de Experimentos Científicos</title> <defs> <linearGradient id="nidec-o1" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-30 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o2" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-90 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <linearGradient id="nidec-o3" gradientUnits="userSpaceOnUse" x1="8" y1="100" x2="192" y2="100" gradientTransform="rotate(-150 100 100)"> <stop offset="0" stop-color="#4A1F95"/><stop offset=".38" stop-color="#2C5AA4"/> <stop offset=".70" stop-color="#2CC2A2"/><stop offset="1" stop-color="#2C9E41"/> </linearGradient> <radialGradient id="nidec-nucleo" cx="40%" cy="36%" r="70%"> <stop offset="0" stop-color="#A0EBE1"/> <stop offset=".45" stop-color="#2CC8C2"/> <stop offset="1" stop-color="#1E5DA5"/> </radialGradient> </defs> <g fill="none" stroke-width="8"> <g transform="rotate(30 100 100)" stroke="url(#nidec-o1)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o1)" stroke="none"/> </g> <g transform="rotate(90 100 100)" stroke="url(#nidec-o2)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="12" cy="100" r="8" fill="url(#nidec-o2)" stroke="none"/> </g> <g transform="rotate(150 100 100)" stroke="url(#nidec-o3)"> <ellipse cx="100" cy="100" rx="88" ry="31"/> <circle cx="188" cy="100" r="8" fill="url(#nidec-o3)" stroke="none"/> </g> </g> <circle cx="100" cy="100" r="23" fill="url(#nidec-nucleo)"/> </svg></div>IFMG &mdash; Campus Ouro Preto &middot; Coordenadoria da &Aacute;rea de F&iacute;sica (CODAFIS) &middot; N&uacute;cleo de Inova&ccedil;&atilde;o e Desenvolvimento de Experimentos Cient&iacute;ficos (NIDEC)</div>
+</div>
+
+<div class="footer-line">
+  T02 &middot; Est&aacute;tica do Ponto Material &middot; Texto Tem&aacute;tico (TT) &middot; Primeira edi&ccedil;&atilde;o &middot; 2026
+</div>
+
+</div><!-- fim .conteudo -->
+
+
+<script>
+// ==== CHROME PADRAO DO TT DIGITAL (portado do T08-TT-v1-digital.html) ====
+var STORAGE_KEY = 'FE-T02-TT-v2';
+window.addEventListener('beforeunload', function() {
+  try { localStorage.setItem(STORAGE_KEY + '-scroll', window.scrollY); } catch(e) {}
+});
+window.addEventListener('load', function() {
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY + '-scroll');
+    if (saved) { setTimeout(function() { window.scrollTo(0, parseInt(saved)); }, 100); }
+  } catch(e) {}
+});
+
+var fontSteps = [0.95, 1.05, 1.2];
+var fontIdx = 1;
+try {
+  var savedFont = localStorage.getItem(STORAGE_KEY + '-font');
+  if (savedFont !== null) fontIdx = parseInt(savedFont);
+} catch(e) {}
+function applyFontSize() {
+  document.documentElement.style.setProperty('--fs-base', fontSteps[fontIdx] + 'rem');
+  document.getElementById('btnFontMinus').classList.toggle('active', fontIdx === 0);
+  document.getElementById('btnFontReset').classList.toggle('active', fontIdx === 1);
+  document.getElementById('btnFontPlus').classList.toggle('active', fontIdx === 2);
+  try { localStorage.setItem(STORAGE_KEY + '-font', fontIdx); } catch(e) {}
+}
+applyFontSize();
+document.getElementById('btnFontMinus').addEventListener('click', function() { fontIdx = 0; applyFontSize(); });
+document.getElementById('btnFontReset').addEventListener('click', function() { fontIdx = 1; applyFontSize(); });
+document.getElementById('btnFontPlus').addEventListener('click', function() { fontIdx = 2; applyFontSize(); });
+
+function getTheme() {
+  try { var saved = localStorage.getItem(STORAGE_KEY + '-theme'); if (saved) return saved; } catch(e) {}
+  return 'dark';
+}
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  try { localStorage.setItem(STORAGE_KEY + '-theme', t); } catch(e) {}
+}
+setTheme(getTheme());
+document.getElementById('btnTheme').addEventListener('click', function() {
+  var current = document.documentElement.getAttribute('data-theme');
+  setTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+var metodoBtn = document.getElementById('metodoToggle');
+var metodoSidebar = document.getElementById('metodoSidebar');
+var musicaBtn = document.getElementById('musicaToggle');
+var musicaSidebar = document.getElementById('musicaSidebar');
+var ineditismoBtn = document.getElementById('ineditismoToggle');
+var ineditismoSidebar = document.getElementById('ineditismoSidebar');
+var projetoBtn = document.getElementById('projetoToggle');
+var projetoSidebar = document.getElementById('projetoSidebar');
+var creditosBtn = document.getElementById('creditosToggle');
+var creditosSidebar = document.getElementById('creditosSidebar');
+var abas = [
+  [metodoBtn, metodoSidebar], [musicaBtn, musicaSidebar],
+  [ineditismoBtn, ineditismoSidebar], [projetoBtn, projetoSidebar],
+  [creditosBtn, creditosSidebar]
+];
+abas.forEach(function(par) {
+  par[0].addEventListener('click', function() {
+    abas.forEach(function(outro) {
+      if (outro[1] === par[1]) { outro[1].classList.toggle('open'); }
+      else { outro[1].classList.remove('open'); }
+    });
+  });
+});
+document.addEventListener('click', function(e) {
+  abas.forEach(function(par) {
+    if (!par[1].contains(e.target) && e.target !== par[0]) { par[1].classList.remove('open'); }
+  });
+});
+var audioHint = document.getElementById('audioHint');
+if (audioHint) {
+  audioHint.addEventListener('click', function(e) {
+    e.stopPropagation();
+    abas.forEach(function(par) { par[1].classList.remove('open'); });
+    musicaSidebar.classList.add('open');
+  });
+}
+</script>
+<!-- ABA-SITE (injetada na publicacao — nao existe no OA canonico) -->
+<style>
+.aba-site-toggle { position: fixed; top: 56px; left: 0; z-index: 999; background: #1a1b1f; border: 1px solid #444; border-left: none; color: #bbb; font-size: .7rem; padding: 8px 10px; cursor: pointer; font-family: 'Courier New', Courier, monospace; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 1px; text-transform: uppercase; transition: color .15s; border-radius: 0; }
+.aba-site-toggle:hover { color: #E07B39; }
+.aba-site-painel { position: fixed; top: 0; left: 0; z-index: 1001; width: 330px; max-width: 86vw; height: 100vh; overflow-y: auto; background: #1a1b1f; border-right: 1px solid #444; padding: 24px 22px 24px 42px; transform: translateX(-100%); transition: transform .25s; font-family: 'Courier New', Courier, monospace; font-size: .92rem; color: #c4c4c4; line-height: 1.6; }
+.aba-site-painel.open { transform: translateX(0); }
+.aba-site-painel h3 { font-family: 'Courier New', Courier, monospace; font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: #E07B39; border-bottom: 1px solid #444; padding-bottom: 8px; margin: 0 0 14px; }
+.aba-site-painel a.aba-site-btn { display: block; margin: 10px 0; padding: 11px 14px; border: 1px solid #444; color: #e8e8e8; text-decoration: none; font-family: 'Courier New', Courier, monospace; font-size: .85rem; }
+.aba-site-painel a.aba-site-btn:hover { border-color: #E07B39; color: #E07B39; }
+/* Celular: a aba fica sobre o conteudo, porque em tela estreita o texto ocupa
+   a largura toda e o trilho e `position: fixed` na borda esquerda. Abrir uma
+   faixa no body empurra TUDO para a direita — vale para a aba Site e para o
+   trilho do TT (Musica/Ineditismo/Sumario/Creditos), todos em left: 0.
+   Com `box-sizing: border-box` (padrao nos OAs) nao cria rolagem lateral. */
+@media (max-width: 600px) {
+  body { padding-left: 30px; }
+  .aba-site-toggle { font-size: .6rem; padding: 6px 6px; }
+  .aba-site-painel { width: 86vw; }
+}
+@media print { .aba-site-toggle, .aba-site-painel { display: none !important; } }
+</style>
+<button class="aba-site-toggle" id="abaSiteToggle">Site</button>
+<aside class="aba-site-painel" id="abaSitePainel">
+  <h3>Site</h3>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fe1-oa/#t02">Ver todos os OAs da trilha</a>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fe1-oa/">Início do site</a>
+  <a class="aba-site-btn" href="https://nidecop-jafb.github.io/fc1-oa/">Disciplina irmã: FC1 — Física Conceitual 1</a>
+</aside>
+<script>
+(function () {
+  var t = document.getElementById('abaSiteToggle');
+  var p = document.getElementById('abaSitePainel');
+  var outras = '.metodo-sidebar,.musica-sidebar,.ineditismo-sidebar,.toc-sidebar,.projeto-sidebar,.creditos-sidebar,.figuras-sidebar';
+  t.addEventListener('click', function () {
+    p.classList.toggle('open');
+    document.querySelectorAll(outras).forEach(function (s) { s.classList.remove('open'); });
+  });
+  document.addEventListener('click', function (e) {
+    if (!p.contains(e.target) && e.target !== t) { p.classList.remove('open'); }
+  });
+})();
+</script>
+<!-- CONTADOR:INICIO -->
+<script src="../../contador-config.js"></script>
+<script src="../../acessos.js"></script>
+<!-- CONTADOR:FIM -->
+</body>
+</html>
